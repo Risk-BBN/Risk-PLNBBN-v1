@@ -267,6 +267,11 @@ table.mo tbody tr{cursor:pointer;transition:background .15s}table.mo tbody tr:ho
 @media(max-width:960px){.pf{grid-template-columns:1fr}.pfl{position:static;flex-direction:row;overflow-x:auto;padding:8px;border-radius:18px;scrollbar-width:none}.pfl::-webkit-scrollbar{display:none}.pfl .cap{display:none}.pli{width:auto;flex:none;white-space:nowrap}.pli .pc,.pli .lvt{display:none}.st4{grid-template-columns:repeat(2,minmax(0,1fr))}.dh{flex-wrap:wrap}.pfd .card{padding:20px 16px}}
 @media(max-width:520px){.st3 .sc{font-size:32px}.pfm .pane{padding:14px}}
 .used{background:#fff4b8!important;box-shadow:inset 0 0 0 1.5px #f5d44a}.usedn{display:flex;align-items:center;gap:7px;font-size:12px;color:#6e6e73;margin-top:8px}.usedn i{width:14px;height:14px;border-radius:4px;background:#fff4b8;box-shadow:inset 0 0 0 1.5px #f5d44a}
+.st3 .sv{font-size:26px;font-weight:600;letter-spacing:-.02em;line-height:1.15;margin:2px 0 4px}.st3 .sv b{font-weight:600}
+.st3.clk{cursor:pointer}.st3.clk:focus-visible{outline:4px solid rgba(0,113,227,.4)}.st3.clk.act{box-shadow:0 0 0 2px #1d1d1f}
+.mmg{position:relative}.mmt{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4;overflow:visible}
+.mmh{font-size:12px;color:#86868b;margin-top:8px;line-height:1.4}.mmh b{color:#1d1d1f;font-weight:600}
+@media(max-width:520px){.st3 .sv{font-size:21px}}
 </style>
 </head>
 <body>
@@ -494,7 +499,20 @@ function profTables(){
 }
 let CHT="sr";
 const ESCOL={AMAN:"#34c759",WASPADA:"#ffcc00",BAHAYA:"#ff3b30",NA:"#c7c7cc"},ESTX={AMAN:"#248a3d",WASPADA:"#8a6100",BAHAYA:"#d70015",NA:"#86868b"};
-function st3(lb,sc,extra){const lv=lvOf(sc);return `<div class="st3" style="--ac:${lv?HMC[lv]:"#d2d2d7"}"><div class="lb">${lb}</div><div class="sc">${sc==null?"–":sc}</div><div class="lv"><i style="background:${lv?SOLID[lv]:"#c7c7cc"}"></i>${lv||"–"}</div>${extra||""}</div>`;}
+function st3(lb,sc,extra,th){const lv=lvOf(sc);return `<div class="st3${th?" clk"+(TH===th?" act":""):""}" ${th?`data-th="${th}" role="button" tabindex="0" title="Klik untuk menampilkan arah benang di peta risiko"`:""} style="--ac:${lv?HMC[lv]:"#d2d2d7"}"><div class="lb">${lb}</div><div class="sv">${lv?lv+" <b>"+sc+"</b>":"–"}</div>${extra||""}</div>`;}
+let TH=null;
+function drawThread(){const g=$(".mmg"),sv=$(".mmt");if(!g||!sv)return;sv.innerHTML="";if(!TH)return;
+  const gr=g.getBoundingClientRect();sv.setAttribute("viewBox",`0 0 ${gr.width} ${gr.height}`);
+  const pos=t=>{const e=g.querySelector(`i[data-k="${t}"]`);if(!e)return null;const r=e.getBoundingClientRect();return [r.left-gr.left+r.width/2,r.top-gr.top+r.height/2]};
+  const a=pos("inh"),b=pos(TH);if(!a||!b||Math.hypot(b[0]-a[0],b[1]-a[1])<4)return;
+  const c=TH==="res"?"#ffffff":"#7030a0",halo=TH==="res",mk=TH==="res"?"mA":"mB";
+  const dx=b[0]-a[0],dy=b[1]-a[1],cx=(a[0]+b[0])/2-dy*.16,cy=(a[1]+b[1])/2+dx*.16;
+  const nrm=(x,y)=>{const l=Math.hypot(x,y)||1;return [x/l,y/l]};
+  const s0=nrm(cx-a[0],cy-a[1]),e0=nrm(b[0]-cx,b[1]-cy);
+  const d=`M${a[0]+s0[0]*13},${a[1]+s0[1]*13} Q${cx},${cy} ${b[0]-e0[0]*14},${b[1]-e0[1]*14}`;
+  sv.innerHTML=`<defs><marker id="mA" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L11,6 L1,10.5 L3.6,6 z" fill="#fff" stroke="#1d1d1f" stroke-width="1.1"/></marker><marker id="mB" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L11,6 L1,10.5 L3.6,6 z" fill="#7030a0"/></marker></defs>`+
+   (halo?`<path d="${d}" fill="none" stroke="#1d1d1f" stroke-opacity=".7" stroke-width="6.5" stroke-linecap="round"/>`:`<path d="${d}" fill="none" stroke="${c}" stroke-opacity=".25" stroke-width="7" stroke-linecap="round"/>`)+
+   `<path class="flow" d="${d}" fill="none" stroke="${c}" stroke-width="2.6" stroke-dasharray="7 6" stroke-linecap="round" marker-end="url(#${mk})"/>`;}
 function chgTxt(c){const t=String(c||"").toLowerCase();if(t.indexOf("turun")>=0)return `<span style="color:#248a3d">▼ Turun</span>`;if(t.indexOf("naik")>=0)return `<span style="color:#d70015">▲ Naik</span>`;return `<span>● ${esc(c)||"Tetap"}</span>`;}
 const KCAP=110,capv=v=>v==null?null:Math.min(v,KCAP);
 function riskList(){
@@ -511,7 +529,7 @@ function detBody(){
   const chart=CHT==="sr"?barChart(sr,lab,{cur:ci,pick:PERS,W:460,H:340}):lineChart(pcs.map(v=>v==null?null:Math.min(Math.max(v,0),KCAP)),lab,{cur:ci,unit:"%",ref:100,refLabel:"target 100%",pick:PERS,W:460,H:340,max:KCAP,raw:pcs});
   return `<div class="card"><div class="dh"><div><div class="eb">Risiko ${x.id} dari ${R.length}</div><h2>${esc(x.short)}</h2><div class="hint">${esc(x.nama)} · satuan ${esc(x.satuan)}</div></div>
     <div class="dnav"><span class="st ${es}">${es==="NA"?"–":es}</span><button data-nav="-1" aria-label="Risiko sebelumnya" ${ix<=0?"disabled":""}>‹</button><button data-nav="1" aria-label="Risiko berikutnya" ${ix>=R.length-1?"disabled":""}>›</button></div></div>
-    <div class="st4">${st3("Inheren",cur.si)}${st3("Target Residu",cur.st)}${st3("Residu aktual · "+SH[P-1],cur.sr,`<div class="sb">Perubahan: ${chgTxt(cur.ch)}</div>`)}
+    <div class="st4">${st3("Inheren",cur.si)}${st3("Target Residu",cur.st,"","tgt")}${st3("Residu aktual · "+SH[P-1],cur.sr,`<div class="sb">Perubahan: ${chgTxt(cur.ch)}</div>`,"res")}
       <div class="st3 kp" style="--ac:${ESCOL[es]}"><div class="lb">Pencapaian KPI</div><div class="sc" style="color:${ESTX[es]}">${fpc(pc)}</div><div class="lv"><i style="background:${ESCOL[es]}"></i>${es==="NA"?"–":es}</div><div class="sb">Target ${esc(cur.tg)||"–"} · Realisasi ${esc(cur.re)||"–"}</div></div></div>
     <div class="pfm"><div class="pane"><h3>Posisi pada peta risiko</h3>${miniMap()}</div>
       <div class="pane"><div class="ph"><h3>Tren per bulan</h3><div class="seg"><button data-c="sr" class="${CHT==="sr"?"on":""}">Skala risiko</button><button data-c="kpi" class="${CHT==="kpi"?"on":""}">Pencapaian KPI</button></div></div>${chart}<div class="hint" style="margin:6px 0 0;font-size:12px">Klik bulan pada grafik untuk berpindah periode.${CHT==="kpi"?" Sumbu dibatasi maks "+KCAP+"%.":""}</div></div></div>
@@ -529,6 +547,7 @@ function mxBody(){
 }
 
 let PSUB="peta";
+window.addEventListener("resize",()=>{if(typeof drawThread==="function")drawThread()});
 function pickRisk(id,keepFocus){const i=R.findIndex(z=>z.id===id);if(i<0)return;SELR=id;pageP1();
   const t=$(".pfd");if(t&&t.getBoundingClientRect().top<0)t.scrollIntoView({block:"start"});
   if(keepFocus){const b=$(".pli.on");if(b)b.focus({preventScroll:true});}}
@@ -549,6 +568,9 @@ function pageP1(){
     root.querySelectorAll(".dnav button").forEach(b=>b.onclick=()=>pickRisk(SELR+(+b.dataset.nav),false));
     root.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{CHT=b.dataset.c;pageP1();});
     root.querySelectorAll("[data-m]").forEach(e=>e.onclick=()=>{const m=+e.dataset.m;if(m&&m!==P){P=m;$("#per").value=P;render();}});
+    const tg=t=>{TH=TH===t?null:t;root.querySelectorAll(".st3.clk").forEach(e=>e.classList.toggle("act",e.dataset.th===TH));drawThread();};
+    root.querySelectorAll(".st3.clk").forEach(e=>{e.onclick=()=>tg(e.dataset.th);e.onkeydown=ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();tg(e.dataset.th)}}});
+    drawThread();
     const on=root.querySelector(".pli.on");if(on&&on.scrollIntoView)on.scrollIntoView({block:"nearest",inline:"center"});
   }
   $("#p-peta .pills").querySelectorAll("button").forEach(b=>b.onclick=()=>{PSUB=b.dataset.s;pageP1();});
@@ -561,10 +583,10 @@ function miniMap(){
   let g="";
   ["E","D","C","B","A"].forEach(k=>{g+=`<b class="ax">${k}</b>`;for(let d=1;d<=5;d++){const z=DATA.skala.find(q=>q.k===k&&q.d===d);
     const ds=[["inh",r.si,"#00b0f0","I","#03293a","#fff"],["tgt",r.st,"#7030a0","T","#fff","#fff"],["res",r.sr,"#ffffff","R","#1d1d1f","#1d1d1f"]].filter(o=>o[1]===z.s);
-    g+=`<div class="mmc${ds.length?"":" off"}" style="background:${HMC[z.lv]};color:${dark(z.lv)?"#fff":"#333"}" title="${z.lv} ${z.s} · Kemungkinan ${kn[k]} × Dampak ${dn[d-1]}${ds.length?" — "+ds.map(o=>nm[o[0]]).join(", "):""}"><span class="n">${z.s}</span>${ds.map(o=>`<i style="background:${o[2]};color:${o[4]};border-color:${o[5]}" title="${nm[o[0]]}">${o[3]}</i>`).join("")}</div>`;}});
+    g+=`<div class="mmc${ds.length?"":" off"}" style="background:${HMC[z.lv]};color:${dark(z.lv)?"#fff":"#333"}" title="${z.lv} ${z.s} · Kemungkinan ${kn[k]} × Dampak ${dn[d-1]}${ds.length?" — "+ds.map(o=>nm[o[0]]).join(", "):""}"><span class="n">${z.s}</span>${ds.map(o=>`<i data-k="${o[0]}" style="background:${o[2]};color:${o[4]};border-color:${o[5]}" title="${nm[o[0]]}">${o[3]}</i>`).join("")}</div>`;}});
   g+=`<span></span>`+[1,2,3,4,5].map(d=>`<b class="ax">${d}</b>`).join("");
-  return `<div class="mm"><div class="mmy">Kemungkinan</div><div class="mmg">${g}</div><span></span><div class="mmx">Dampak</div></div>
-  <div class="lrow mml"><span><i class="mk" style="background:#00b0f0"></i>I Inheren</span><span><i class="mk" style="background:#7030a0"></i>T Target</span><span><i class="mk" style="background:#fff;border:1.5px solid #1d1d1f;width:11px;height:11px"></i>R Residu</span></div>`;
+  return `<div class="mm"><div class="mmy">Kemungkinan</div><div class="mmg">${g}<svg class="mmt" preserveAspectRatio="none"></svg></div><span></span><div class="mmx">Dampak</div></div>
+  <div class="lrow mml"><span><i class="mk" style="background:#00b0f0"></i>I Inheren</span><span><i class="mk" style="background:#7030a0"></i>T Target</span><span><i class="mk" style="background:#fff;border:1.5px solid #1d1d1f;width:11px;height:11px"></i>R Residu</span></div><div class="mmh">Klik kartu <b>Target Residu</b> atau <b>Residu aktual</b> di atas untuk menampilkan arah benang dari Inheren.</div>`;
 }
 function pageRisk(){SUBR="mit";
   const pills=`<div class="pills"><button data-s="peta" class="${SUBR==="peta"?"on":""}">1. Peta Risiko</button><button data-s="mit" class="${SUBR==="mit"?"on":""}">2. Status Mitigasi</button></div>`;
