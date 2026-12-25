@@ -286,6 +286,13 @@ table.tq.dm td:nth-child(6),table.tq.dm th:nth-child(6){width:120px;white-space:
 table.tq.km td:last-child,table.tq.km th:last-child{width:150px;white-space:nowrap}
 table.tq td:nth-child(1),table.tq th:nth-child(1){width:70px}
 table.tq td:nth-child(2){min-width:130px}
+.hdc{background:#fff;border-radius:18px;margin:0 0 14px;padding:4px 20px}
+.hdc .hr{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;align-items:center;padding:13px 0;border-bottom:1px solid #ececf0}.hdc .hr:last-child{border-bottom:0}
+.hdc .hl{font-size:12px;font-weight:600;color:#86868b;text-transform:uppercase;letter-spacing:.06em}
+.hdc .hv{font-size:16px;font-weight:600;letter-spacing:-.01em;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.hdc .hv.dsc{font-size:17px;line-height:1.35}
+.hdc .idb{min-width:30px;height:30px;padding:0 10px;border-radius:999px;background:#1d1d1f;color:#fff;font-size:14px;font-weight:600;display:inline-flex;align-items:center;justify-content:center}
+.hdc .tg{font-size:13.5px;font-weight:600;border-radius:999px;padding:5px 13px;background:#f2f2f7;color:#6e6e73}.hdc .tg.b{background:#e8f2ff;color:#0071e3}
+@media(max-width:600px){.hdc{padding:2px 14px}.hdc .hr{grid-template-columns:1fr;gap:5px;padding:11px 0}}
 </style>
 </head>
 <body>
@@ -512,8 +519,10 @@ function profTables(){
   return raw.split('<div class="sec">').slice(1).map(part=>{const k=part.indexOf("</div>");const t=part.slice(0,k);return acc(t,part.slice(k+6),true);}).join("");
 }
 let CHT="sr";
-function hdrTbl(x){const h=(DATA.hdr||{})[x.id]||{};const rows=[["ID Risiko :",h.id||x.id],["Deskripsi Risiko :",h.desk||x.nama],["Sasaran Kinerja",h.sasaran||""]];
-  return `<table class="hdt"><tbody>${rows.filter(r=>r[1]).map(r=>`<tr><th>${r[0]}</th><td>${esc(r[1])}${r[0]==="Sasaran Kinerja"&&x.satuan?` <span class="sat">· satuan ${esc(x.satuan)}</span>`:""}</td></tr>`).join("")}</tbody></table>`;}
+function hdrTbl(x){const h=(DATA.hdr||{})[x.id]||{};
+  return `<div class="hdc"><div class="hr"><div class="hl">ID Risiko</div><div class="hv"><span class="idb">${esc(h.id||x.id)}</span></div></div>
+  <div class="hr"><div class="hl">Deskripsi Risiko</div><div class="hv dsc">${esc(h.desk||x.nama)}</div></div>
+  ${h.sasaran?`<div class="hr"><div class="hl">Sasaran Kinerja</div><div class="hv"><span class="tg b">${esc(h.sasaran)}</span>${x.satuan?`<span class="tg">Satuan ${esc(x.satuan)}</span>`:""}</div></div>`:""}</div>`;}
 const ESCOL={AMAN:"#34c759",WASPADA:"#ffcc00",BAHAYA:"#ff3b30",NA:"#c7c7cc"},ESTX={AMAN:"#248a3d",WASPADA:"#8a6100",BAHAYA:"#d70015",NA:"#86868b"};
 function st3(lb,sc,extra,th){const lv=lvOf(sc);return `<div class="st3${th?" clk"+(TH===th?" act":""):""}" ${th?`data-th="${th}" role="button" tabindex="0" title="Klik untuk menampilkan arah benang di peta risiko"`:""} style="--ac:${lv?HMC[lv]:"#d2d2d7"}"><div class="lb">${lb}</div><div class="sv">${lv?lv+" <b>"+sc+"</b>":"–"}</div>${extra||""}</div>`;}
 let TH=null;
