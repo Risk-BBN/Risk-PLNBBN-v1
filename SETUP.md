@@ -10,9 +10,10 @@ dan pemicu dari Apps Script (opsional, lihat bawah). Jika data Sheet tidak berub
 ## Setup satu kali
 1. **Akun layanan Google**: Google Cloud Console -> buat project -> aktifkan *Google Sheets API* ->
    IAM & Admin -> Service Accounts -> buat akun -> Keys -> Add key -> JSON (unduh).
-2. **Bagikan Sheet** ke email akun layanan (`...@...iam.gserviceaccount.com`) dengan akses **Viewer**.
+2. **Bagikan kedua Sheet** (EPI dan Kinerja Bulanan) ke email akun layanan (`...@...iam.gserviceaccount.com`) dengan akses **Viewer**.
 3. **GitHub Secrets** (Settings -> Secrets and variables -> Actions -> New repository secret):
    - `GOOGLE_SA_KEY` = seluruh isi file JSON dari langkah 1
+   - `PW_D1` = sandi Dashboard 1
    - `PW_D2` = sandi Dashboard 2
 4. Actions -> jalankan workflow sekali dengan **force** untuk uji.
 
@@ -35,5 +36,5 @@ function kePush() {
 ```
 
 ## Catatan
-- Dashboard 1 (EPI) masih blob terenkripsi statis `build/d1.enc.json`.
+- Dashboard 1 live untuk tab Export_Risiko, Export_Kinerja, Mitigasi_Detail, Teks_Laporan, Exec_Summary. Bagian lain tetap dari snapshot terenkripsi `build/d1_base.enc.json` (jangan dihapus; build memerlukan `PW_D1` untuk membukanya).
 - Mengubah tampilan Dashboard 2: edit `build/template_d2.html`, lalu jalankan workflow dengan *force*.

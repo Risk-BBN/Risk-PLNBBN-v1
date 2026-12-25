@@ -31,6 +31,7 @@ jobs:
       - name: Bangun index.html
         env:
           GOOGLE_SA_KEY: ${{ secrets.GOOGLE_SA_KEY }}
+          PW_D1: ${{ secrets.PW_D1 }}
           PW_D2: ${{ secrets.PW_D2 }}
         run: python build/build.py ${{ inputs.force && '--force' || '' }}
       - name: Commit jika berubah

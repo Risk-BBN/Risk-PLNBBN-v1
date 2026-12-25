@@ -17,14 +17,15 @@ RANGES = {'HTML_Bulanan':'A1:P400','HTML_KPI':'A1:L400','HTML_EWS':'A1:P60','HTM
 RANGES.update({k:'A1:AE600' for k in RISK_SHEETS})
 MON = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember']
 
-def fetch():
+def fetch(sheet_id=None, ranges=None):
+    sheet_id = sheet_id or SHEET_ID; ranges = ranges or RANGES
     from google.oauth2 import service_account
     from google.auth.transport.requests import AuthorizedSession
     cred = service_account.Credentials.from_service_account_info(
         json.loads(os.environ['GOOGLE_SA_KEY']), scopes=['https://www.googleapis.com/auth/spreadsheets.readonly'])
     s = AuthorizedSession(cred)
-    q = '&'.join('ranges=' + requests_quote("'%s'!%s" % (k, v)) for k, v in RANGES.items())
-    r = s.get('https://sheets.googleapis.com/v4/spreadsheets/%s/values:batchGet?%s' % (SHEET_ID, q))
+    q = '&'.join('ranges=' + requests_quote("'%s'!%s" % (k, v)) for k, v in ranges.items())
+    r = s.get('https://sheets.googleapis.com/v4/spreadsheets/%s/values:batchGet?%s' % (sheet_id, q))
     r.raise_for_status()
     raw = {}
     for vr in r.json()['valueRanges']:
@@ -104,6 +105,14 @@ def parse_prof(raw):
             for rid in ids: out.setdefault(rid, {})[m] = B
     return {str(k): {str(m): v for m, v in d.items()} for k, d in out.items()}
 
+def decrypt(E, pw):
+    from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
+    from cryptography.hazmat.primitives import hashes
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+    b = base64.b64decode
+    key = PBKDF2HMAC(hashes.SHA256(), 32, b(E['salt']), E['iter']).derive(pw.encode())
+    return AESGCM(key).decrypt(b(E['iv']), b(E['ct']), None).decode()
+
 def encrypt(html, pw, it=600000):
     from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
     from cryptography.hazmat.primitives import hashes
@@ -119,7 +128,7 @@ LOGIN_JS = open(os.path.join(HERE, 'login_tail.js')).read()
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--raw'); ap.add_argument('--force', action='store_true'); ap.add_argument('--out', default=os.path.join(ROOT, 'index.html'))
-    ap.add_argument('--dump-raw')
+    ap.add_argument('--dump-raw'); ap.add_argument('--raw1')
     a = ap.parse_args()
     raw = json.load(open(a.raw)) if a.raw else fetch()
     if a.dump_raw: json.dump(raw, open(a.dump_raw, 'w'), ensure_ascii=False)
@@ -127,7 +136,16 @@ def main():
     n_rows = sum(len(v) for v in data['rows'].values())
     if n_rows < 50 or len(data['prof']) < 11: sys.exit('Data tidak lengkap (rows=%d, prof=%d); build dibatalkan' % (n_rows, len(data['prof'])))
     blob = json.dumps(data, ensure_ascii=False, separators=(',', ':'))
-    digest = hashlib.sha256(blob.encode()).hexdigest()
+    # ---- Dashboard 1 ----
+    import d1_live
+    pw1 = os.environ.get('PW_D1')
+    d1_html = d1_blob = None; live = {}
+    if pw1:
+        raw1 = json.load(open(a.raw1)) if a.raw1 else fetch(d1_live.SHEET_ID, d1_live.RANGES)
+        live = d1_live.parse(raw1)
+        base = decrypt(json.load(open(os.path.join(HERE, 'd1_base.enc.json'))), pw1)
+        d1_html, d1_blob = d1_live.merge(base, live)
+    digest = hashlib.sha256((blob + json.dumps(live, sort_keys=True, ensure_ascii=False)).encode()).hexdigest()
     hp = os.path.join(HERE, 'data.sha256')
     if not a.force and os.path.exists(hp) and open(hp).read().strip() == digest and os.path.exists(a.out):
         print('Data tidak berubah; tidak ada yang dibangun.'); return
@@ -135,7 +153,7 @@ def main():
     assert tpl.count('/*__DATA__*/null') == 1
     d2 = tpl.replace('/*__DATA__*/null', blob)
     pw = os.environ['PW_D2']
-    E = [json.load(open(os.path.join(HERE, 'd1.enc.json'))), encrypt(d2, pw)]
+    E = [encrypt(d1_html, pw1) if d1_html else json.load(open(os.path.join(HERE, 'd1_base.enc.json'))), encrypt(d2, pw)]
     head = open(os.path.join(HERE, 'login_head.html')).read()
     open(a.out, 'w').write(head + '<script>\nconst ENC = ' + json.dumps(E, separators=(',', ':')) + ';\n' + LOGIN_JS)
     open(hp, 'w').write(digest + '\n')
