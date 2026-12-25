@@ -314,6 +314,12 @@ table.tq.km td:nth-child(4){min-width:160px}
 table.tq.km td:nth-child(5),table.tq.km th:nth-child(5){width:110px}
 .rd{font-size:13px;color:#3a3a3c;background:#f5f5f7;border-radius:12px;padding:9px 12px;margin:0 0 6px;line-height:1.45;min-height:22px}.rd b{font-weight:600;color:#1d1d1f}
 .pane{position:relative}.ctip{display:none;position:absolute;z-index:6;pointer-events:none;background:#fff;color:#1d1d1f;border-radius:12px;padding:10px 13px;font-size:13px;line-height:1.5;box-shadow:0 6px 24px rgba(0,0,0,.16),0 0 0 1px rgba(0,0,0,.06);white-space:nowrap}.ctip b{font-weight:600}
+.tband{position:relative;height:40px;margin:0 0 4px}
+.tidle{position:absolute;left:2px;top:12px;font-size:12px;color:#86868b;transition:opacity .2s var(--ease)}
+.tpill{position:absolute;top:0;left:0;opacity:0;transform:translateY(3px);transition:opacity .18s var(--ease),transform .18s var(--ease);pointer-events:none;white-space:nowrap;background:rgba(245,245,247,.9);-webkit-backdrop-filter:saturate(180%) blur(12px);backdrop-filter:saturate(180%) blur(12px);border-radius:10px;padding:4px 10px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.tpill.on{opacity:1;transform:none}
+.tpill .t1{font-size:12px;color:#1d1d1f;line-height:1.35}.tpill .t1 b{font-weight:600}
+.tpill .t2{font-size:11px;color:#6e6e73;line-height:1.35}.tpill .t2 b{font-weight:600;color:#3a3a3c}
 </style>
 </head>
 <body>
@@ -584,7 +590,7 @@ function detBody(){
     ${hdrTbl(x)}<div class="st4">${st3("Inheren",cur.si)}${st3("Target Residu",cur.st,"","tgt")}${st3("Residu aktual · "+SH[P-1],cur.sr,`<div class="sb">Perubahan: ${chgTxt(cur.ch)}</div>`,"res")}
       <div class="st3 kp" style="--ac:${ESCOL[es]}"><div class="lb">Pencapaian KPI</div><div class="sc" style="color:${ESTX[es]}">${fpc(pc)}</div><div class="lv"><i style="background:${ESCOL[es]}"></i>${es==="NA"?"–":es}</div><div class="sb">Target ${esc(cur.tg)||"–"} · Realisasi ${esc(cur.re)||"–"}</div></div></div>
     <div class="pfm"><div class="pane"><h3>Posisi pada peta risiko</h3>${miniMap()}</div>
-      <div class="pane"><div class="ph"><h3>Tren per bulan</h3><div class="seg"><button data-c="sr" class="${CHT==="sr"?"on":""}">Skala risiko</button><button data-c="kpi" class="${CHT==="kpi"?"on":""}">Pencapaian KPI</button></div></div>${chart}<div class="hint" style="margin:6px 0 0;font-size:12px">Klik bulan pada grafik untuk berpindah periode. Arahkan kursor ke bulan untuk melihat rincian.${CHT==="kpi"?" Sumbu dibatasi maks "+KCAP+"%.":""}</div></div></div>
+      <div class="pane"><div class="ph"><h3>Tren per bulan</h3><div class="seg"><button data-c="sr" class="${CHT==="sr"?"on":""}">Skala risiko</button><button data-c="kpi" class="${CHT==="kpi"?"on":""}">Pencapaian KPI</button></div></div><div class="tband"><span class="tidle">Arahkan kursor ke bulan untuk melihat rincian</span><div class="tpill"></div></div>${chart}<div class="hint" style="margin:6px 0 0;font-size:12px">Klik bulan pada grafik untuk berpindah periode.${CHT==="kpi"?" Sumbu dibatasi maks "+KCAP+"%.":""}</div></div></div>
     ${profTables()}</div>`;
 }
 function mxBody(){
@@ -624,10 +630,11 @@ function pageP1(){
     root.querySelectorAll(".st3.clk").forEach(e=>{e.onclick=()=>tg(e.dataset.th);e.onkeydown=ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();tg(e.dataset.th)}}});
     drawThread();
     const hs=root.querySelectorAll(".hit[data-rd]");
-    if(hs.length){const pane=hs[0].closest(".pane"),tip=document.createElement("div");tip.className="ctip";pane.appendChild(tip);
-      hs.forEach(h=>{h.onmousemove=e=>{const pr=pane.getBoundingClientRect();tip.innerHTML=h.dataset.rd;tip.style.display="block";
-        let x=e.clientX-pr.left+14,y=e.clientY-pr.top+16;const w=tip.offsetWidth;if(x+w>pr.width-8)x=Math.max(8,e.clientX-pr.left-w-14);tip.style.left=x+"px";tip.style.top=y+"px";};
-        h.onmouseleave=()=>{tip.style.display="none"};});}
+    if(hs.length){const band=hs[0].closest(".pane").querySelector(".tband"),pill=band.querySelector(".tpill"),idle=band.querySelector(".tidle");
+      hs.forEach(h=>{h.onmouseenter=()=>{const pt=h.dataset.rd.split("<br>");pill.innerHTML=`<div class="t1">${pt[0]} · ${pt[1]||""}</div><div class="t2">${pt.slice(2).join(" · ")}</div>`;
+        const br=band.getBoundingClientRect(),hr=h.getBoundingClientRect();pill.classList.add("on");idle.style.opacity=0;
+        const w=pill.offsetWidth;let x=hr.left+hr.width/2-br.left-w/2;x=Math.max(0,Math.min(br.width-w,x));pill.style.left=x+"px";};
+        h.onmouseleave=()=>{pill.classList.remove("on");idle.style.opacity=1};});}
     const on=root.querySelector(".pli.on");if(on&&on.scrollIntoView)on.scrollIntoView({block:"nearest",inline:"center"});
   }
   $("#p-peta .pills").querySelectorAll("button").forEach(b=>b.onclick=()=>{PSUB=b.dataset.s;pageP1();});
