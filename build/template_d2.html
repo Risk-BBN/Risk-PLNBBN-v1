@@ -6,13 +6,13 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Monitoring Risiko Berbasis Kinerja Bulanan PLNBBN</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%230071e3'/%3E%3Cpath d='M12 5l5 2v4c0 3.5-2.2 5.9-5 7-2.8-1.1-5-3.5-5-7V7l5-2z' fill='none' stroke='%23ffffff' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f5f5f7;--ink:#1d1d1f;--muted:#6e6e73;--line:#e5e5ea;--brand:#0071e3;
  --Low:#58b368;--LtM:#a9d94e;--Mod:#ffd84d;--MtH:#ff9a3d;--High:#ee5a51;--good:#248a3d;--warn:#b25000;--bad:#d70015}
 *{box-sizing:border-box}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:14.5px/1.5 "Plus Jakarta Sans","SF Pro Text",-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--ink);font:14.5px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue","Inter","Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
 .layout{display:grid;grid-template-columns:234px minmax(0,1fr);min-height:100vh}
 .side{background:#2f2f31;color:#fff;padding:24px 16px 18px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;overflow-y:auto}
 .side h1{font-size:17px;margin:0;font-weight:700;line-height:1.35}
@@ -70,7 +70,7 @@ nav.tabs svg{flex:none}
 .hm .cell.dk .cl{color:#fff}
 .hm .dots{display:flex;flex-wrap:wrap;gap:3px;justify-content:flex-start;margin-top:7px}
 .dot{width:21px;height:21px;border-radius:50%;font-size:10.5px;font-weight:700;color:#fff;display:flex;align-items:center;justify-content:center;border:1.5px solid #fff;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.35);transition:transform .12s}
-.dot:hover,.dot.sel{transform:scale(1.25);z-index:4}.dot.res{background:#f59e0b}.dot.tgt{background:#0a84ff}.dot.inh{background:#7c4dff}
+.dot:hover,.dot.sel{transform:scale(1.25);z-index:4}.dot.res{background:#0a84ff}.dot.tgt{background:#7c4dff}.dot.inh{background:#d92d20}
 .hmw .xt{grid-column:1/-1;text-align:center;font-size:12px;font-weight:700;letter-spacing:.5px;padding:8px;border-top:1px solid rgba(60,60,67,.18)}
 .ovl{position:absolute;pointer-events:none;left:0;top:0;width:100%;height:100%;z-index:3}
 .hmrel{position:relative}.hmrel.hov .cl{opacity:.22}
@@ -138,6 +138,45 @@ table.tq th{background:#2e75b6;color:#fff;text-align:center;font-size:12.5px}tab
 @media(max-width:760px){.layout{grid-template-columns:1fr}.side{position:fixed;inset:0 auto 0 0;width:260px;z-index:20;transform:translateX(-100%);transition:transform .2s}
  body.menu-open .side{transform:none}.hamb{display:flex;position:fixed;top:12px;right:12px;z-index:30;width:42px;height:42px;border-radius:12px;border:0;background:#2f2f31;color:#fff;font-size:20px;align-items:center;justify-content:center}
  .content{padding:16px 14px 40px}.pt{font-size:26px}.hm{grid-template-columns:22px 40px repeat(5,minmax(0,1fr));grid-template-rows:repeat(5,minmax(84px,auto)) auto auto 30px}.hm .yl span{display:none}.hm .cell .cl{font-size:10.5px}.hm .cell .cl b{font-size:12px}.hm .xw{font-size:9.5px}.dot{width:18px;height:18px;font-size:9.5px}.ewst{grid-template-columns:1fr}}
+
+/* ===== tema gaya Apple Store ===== */
+:root{--brand:#0071e3;--link:#0066cc}
+body{background:#f5f5f7;letter-spacing:-.011em;font-size:15px}
+.layout{display:block}
+.side{position:sticky;top:0;z-index:30;height:44px;width:auto;flex-direction:row;align-items:center;gap:6px 26px;padding:0 max(22px,calc((100vw - 1240px)/2 + 22px));background:rgba(22,22,23,.84);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);overflow:visible}
+.side h1{font-size:12px;font-weight:600;letter-spacing:0;color:#f5f5f7;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.side h1::before{content:"";width:16px;height:16px;border-radius:4px;background:#0071e3 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 5l5 2v4c0 3.5-2.2 5.9-5 7-2.8-1.1-5-3.5-5-7V7l5-2z' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E") center/12px no-repeat}
+nav.tabs{flex-direction:row;margin:0 auto 0 8px;gap:2px}
+nav.tabs button{font-size:12px;font-weight:400;padding:6px 14px;border-radius:999px;background:none;color:rgba(245,245,247,.8);letter-spacing:0}
+nav.tabs button:hover{background:rgba(255,255,255,.1);color:#fff}
+nav.tabs button[aria-selected=true]{background:rgba(255,255,255,.18);color:#fff;font-weight:600}
+nav.tabs svg{display:none}
+.bdg{margin-left:6px;font-size:10px;padding:0 6px;line-height:16px}
+.side-ctl{margin:0;border:0;padding:0;flex-direction:row;align-items:center;gap:8px}
+.side-ctl label{font-size:11px;font-weight:400;letter-spacing:0;text-transform:none;color:rgba(245,245,247,.7)}
+.side-ctl select{width:auto;font-size:12px;font-weight:500;padding:5px 26px 5px 12px;border-radius:999px;border:0;background-color:rgba(255,255,255,.16);color:#fff}
+.content{max-width:1240px;margin:0 auto;padding:44px 22px 56px}
+.pt{font-size:48px;font-weight:600;letter-spacing:-.03em;line-height:1.08}
+.ps{font-size:21px;font-weight:400;color:#6e6e73;margin:10px 0 30px;letter-spacing:-.01em}.ps b{color:var(--link);font-weight:400}
+.card{border-radius:28px;padding:30px 30px;box-shadow:none;margin-bottom:20px}
+.card h2{font-size:28px;font-weight:600;letter-spacing:-.02em;margin:0 0 10px}
+.card h2::before{display:none}
+.card h2 .r{font-size:14px;letter-spacing:0}
+.tile{border-radius:24px;padding:20px 20px 18px}
+.tile .n{font-size:44px;font-weight:600;letter-spacing:-.03em;line-height:1}
+.tile .l{font-size:15px;font-weight:600}
+.pills{background:#e8e8ed}
+.pills button{font-weight:500;padding:8px 22px}
+.hmw{border-radius:20px}
+.sc.tx{min-width:0;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap;display:inline-block}
+td.dsc{font-size:13px;line-height:1.35;min-width:200px}
+td.dsc b{display:inline-flex;width:22px;height:22px;border-radius:50%;background:#1d1d1f;color:#fff;font-size:11px;align-items:center;justify-content:center;margin-right:8px;vertical-align:middle}
+.foot{margin-top:36px;padding-top:14px;border-top:1px solid #d2d2d7;font-size:12px;color:#86868b}
+a,.link{color:var(--link)}
+@media(max-width:960px){.side{padding:0 16px;gap:4px 12px}.side h1{display:none}.pt{font-size:36px}.ps{font-size:17px}.card{padding:22px 18px;border-radius:22px}.content{padding:28px 14px 40px}}
+@media(max-width:760px){.layout{display:block}.side{position:sticky;inset:auto;width:auto;transform:none;height:auto;flex-wrap:wrap;padding:6px 12px}.hamb{display:none!important}body.menu-open .side{transform:none}.side-ctl label{display:none}nav.tabs{margin:0 auto 0 0}}
+.sumtbl{margin-top:26px}.sumtbl h3{font-size:22px;font-weight:600;letter-spacing:-.02em;margin:0 0 12px}
+.sumtbl table.t{width:100%}.sumtbl td.dsc{font-size:14px;min-width:360px}.sumtbl td.c .sc.tx{min-width:130px;text-align:center}
 </style>
 </head>
 <body>
@@ -149,7 +188,6 @@ table.tq th{background:#2e75b6;color:#fff;text-align:center;font-size:12.5px}tab
   <div class="side-ctl">
     <label for="per">Periode</label>
     <select id="per"></select>
-    <div class="src" id="src"></div>
   </div>
 </aside>
 <main class="content">
@@ -157,6 +195,7 @@ table.tq th{background:#2e75b6;color:#fff;text-align:center;font-size:12.5px}tab
   <section class="page" id="p-ews"></section>
   <section class="page" id="p-tren"></section>
   <section class="page" id="p-risk"></section>
+  <footer class="foot" id="src"></footer>
 </main>
 </div>
 <script>
@@ -189,7 +228,7 @@ function trend(m,i){const a=pcOf(rowOf(m,i)),pm=prevM(m),b=pm?pcOf(rowOf(pm,i)):
 function perLabel(m){return LAB[m-1]+" 2026";}
 function lvChip(lv,sc){return `<span class="pill" style="--cb:${LCB[lv]};--cc:${SOLID[lv]}">${lv}${sc!=null?` <b>${sc}</b>`:""}</span>`;}
 function lvCell(sc){const lv=lvOf(sc);if(!lv)return `<div class="lvc" style="background:#f2f2f7;color:#8e8e93">–</div>`;return `<div class="lvc" style="background:${HMC[lv]};color:${dark(lv)?"#fff":"#1d1d1f"}">${lv}<br>(${sc})</div>`;}
-function scCell(sc){const lv=lvOf(sc);return `<span class="sc" style="background:${lv?HMC[lv]:"#eee"};color:${lv&&dark(lv)?"#fff":"#1d1d1f"}">${sc==null?"–":sc}</span>`;}
+function scCell(sc,txt){const lv=lvOf(sc);return `<span class="sc${txt?" tx":""}" style="background:${lv?HMC[lv]:"#eee"};color:${lv&&dark(lv)?"#fff":"#1d1d1f"}">${sc==null?"–":(txt?lv+" "+sc:sc)}</span>`;}
 
 /* ---------- nav ---------- */
 const ICONS={peta:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/>',
@@ -237,19 +276,20 @@ function pagePeta(){
       hm+=`<div class="cell${dark(lv)?" dk":""}" data-s="${s.s}" style="background:${HMC[lv]};grid-row:${ri+1};grid-column:${d+2}"><span class="cl"><b>${s.s}</b>${LVID[lv]||lv}</span>${dots?`<div class="dots">${dots}</div>`:""}</div>`;}
   });
   hm+=`<div class="xs" style="grid-row:6/8;grid-column:1/3;border-top:1px solid #c9ccd3"></div>`+XN.map((n,i)=>`<div class="ax xn" style="grid-column:${i+3}">${i+1}</div><div class="ax xw" style="grid-column:${i+3}">${n}</div>`).join("")+`<div class="xt">TINGKAT DAMPAK</div></div>`;
-  const tbl=`<table class="t"><thead><tr><th>Risiko</th><th class="c">Inheren</th><th class="c">Target</th><th class="c">Residu</th></tr></thead><tbody>`+
-    R.map(x=>{const r=rowOf(m,x.id)||{};return `<tr data-i="${x.id}"><td>${x.id}. ${esc(x.short)}</td><td class="c">${scCell(r.si)}</td><td class="c">${scCell(r.st)}</td><td class="c">${scCell(r.sr)}</td></tr>`}).join("")+`</tbody></table>`;
+  const tbl=`<table class="t"><thead><tr><th>Deskripsi</th><th class="c">Inheren</th><th class="c">Target</th><th class="c">Residu</th></tr></thead><tbody>`+
+    R.map(x=>{const r=rowOf(m,x.id)||{};return `<tr data-i="${x.id}"><td class="dsc"><b>${x.id}</b>${esc(x.nama)}</td><td class="c">${scCell(r.si,1)}</td><td class="c">${scCell(r.st,1)}</td><td class="c">${scCell(r.sr,1)}</td></tr>`}).join("")+`</tbody></table>`;
   const leg=LV.map(l=>`<span class="chip" style="--cb:${LCB[l]};--cc:${SOLID[l]}">${l}</span>`).join("");
-  $("#p-peta").innerHTML=`<h1 class="pt">Peta Risiko Residual</h1><div class="ps">Periode ${perLabel(m)} · <b>${perhatian?perhatian+" hal perlu perhatian":"tidak ada risiko level tinggi"}</b></div>
+  $("#p-peta").innerHTML=`<h1 class="pt">Peta Risiko</h1><div class="ps">Periode ${perLabel(m)} · <b>${perhatian?perhatian+" hal perlu perhatian":"tidak ada risiko level tinggi"}</b></div>
   <div class="tiles">${tiles}</div>
-  <div class="card"><h2>Peta Risiko Residual<span class="r">Dekatkan kursor ke nomor risiko untuk melihat rincian dan arah benang</span></h2>
+  <div class="card"><h2>Peta Risiko<span class="r">Dekatkan kursor ke nomor risiko untuk melihat rincian dan arah benang</span></h2>
    <div class="mapgrid"><div><div class="hmw"><div class="hmrel" id="hmrel">${hm}<svg class="ovl" id="ovl"></svg></div></div></div>
    <div><div class="info" id="info"></div><div class="hintbox">Arahkan kursor ke sebuah titik pada peta untuk melihat nama risiko, level inheren, target, dan residu.</div>
-   <div class="card" style="padding:0;box-shadow:none;margin:0"><div class="sec" style="margin-top:0">Ringkasan Skor Level Risiko – ${MON[m-1]}</div>${tbl}</div></div></div>
+   </div></div>
+   <div class="sumtbl"><h3>Ringkasan Pemantauan – ${MON[m-1]}</h3>${tbl}</div>
    <div class="card" style="margin:16px 0 0;background:#f5f5f7"><div style="font-weight:700;margin-bottom:8px">Warna sel</div><div class="leg" style="margin:0 0 12px">${leg}</div>
    <div class="lrow"><b style="min-width:70px">Lapisan</b>
      <label><input type="checkbox" data-l="inh" ${LAYERS.inh?"checked":""}> Inheren</label><label><input type="checkbox" data-l="tgt" ${LAYERS.tgt?"checked":""}> Target</label><label><input type="checkbox" data-l="res" ${LAYERS.res?"checked":""}> Residu</label></div>
-   <div class="lrow"><b style="min-width:70px">Titik</b><span class="k" style="display:inline-flex;gap:6px;align-items:center;color:#6e6e73"><i style="width:17px;height:17px;border-radius:50%;background:#7c4dff;display:inline-block"></i>Inheren</span><span style="display:inline-flex;gap:6px;align-items:center;color:#6e6e73"><i style="width:17px;height:17px;border-radius:50%;background:#0a84ff;display:inline-block"></i>Target</span><span style="display:inline-flex;gap:6px;align-items:center;color:#6e6e73"><i style="width:17px;height:17px;border-radius:50%;background:#f59e0b;display:inline-block"></i>Residu (aktual)</span></div></div></div>`;
+   <div class="lrow"><b style="min-width:70px">Titik</b><span class="k" style="display:inline-flex;gap:6px;align-items:center;color:#6e6e73"><i style="width:17px;height:17px;border-radius:50%;background:#d92d20;display:inline-block"></i>Inheren</span><span style="display:inline-flex;gap:6px;align-items:center;color:#6e6e73"><i style="width:17px;height:17px;border-radius:50%;background:#7c4dff;display:inline-block"></i>Target</span><span style="display:inline-flex;gap:6px;align-items:center;color:#6e6e73"><i style="width:17px;height:17px;border-radius:50%;background:#0a84ff;display:inline-block"></i>Residu (aktual)</span></div></div></div>`;
   $("#p-peta").querySelectorAll("input[data-l]").forEach(c=>c.onchange=()=>{LAYERS[c.dataset.l]=c.checked;pageP1();});
   const rel=$("#hmrel");
   function pos(i,key){const b=rel.getBoundingClientRect();const el=[...rel.querySelectorAll(`.dot[data-i="${i}"][data-k="${key}"]`)][0];if(el){const a=el.getBoundingClientRect();return [a.left-b.left+a.width/2,a.top-b.top+a.height/2];}
@@ -257,20 +297,21 @@ function pagePeta(){
   function show(i){
     const x=R.find(z=>z.id==i),r=rowOf(m,i);const info=$("#info");
     info.innerHTML=`<div class="hd"><span class="no">${i}</span><span>${esc(x.nama)}</span></div>`+
-     [["Inheren",r.si,"#7c4dff"],["Target",r.st,"#0a84ff"],["Residu saat ini",r.sr,"#d97706"]].map(([n,s,c])=>`<div class="ln"><i style="background:${c};box-shadow:0 0 0 2px #fff inset"></i>${n}<em style="background:${HMC[lvOf(s)]||"#ddd"};color:${dark(lvOf(s)||"")?"#fff":"#1d1d1f"}">${lvOf(s)||"–"} · ${s==null?"–":s}</em></div>`).join("")+
+     [["Inheren",r.si,"#d92d20"],["Target",r.st,"#7c4dff"],["Residu saat ini",r.sr,"#0a84ff"]].map(([n,s,c])=>`<div class="ln"><i style="background:${c};box-shadow:0 0 0 2px #fff inset"></i>${n}<em style="background:${HMC[lvOf(s)]||"#ddd"};color:${dark(lvOf(s)||"")?"#fff":"#1d1d1f"}">${lvOf(s)||"–"} · ${s==null?"–":s}</em></div>`).join("")+
      `<div class="ln" style="opacity:.8;margin-top:8px">Pencapaian KPI ${fpc(pcOf(r))} · <b style="margin-left:4px">${ewsStatus(pcOf(r))}</b></div>`;
     info.classList.add("on");rel.classList.add("hov");
     const o=$("#ovl");const pr=pos(i,"res"),pi=pos(i,"inh"),pt=pos(i,"tgt");let h="";
-    const line=(a,b,c,mk)=>{if(!a||!b)return"";const dx=b[0]-a[0],dy=b[1]-a[1],dist=Math.hypot(dx,dy)||1;
+    const line=(a,b,c,mk,c0)=>{if(!a||!b)return"";const dx=b[0]-a[0],dy=b[1]-a[1],dist=Math.hypot(dx,dy)||1;
       const cx=(a[0]+b[0])/2-dy*0.18,cy=(a[1]+b[1])/2+dx*0.18*(dx<0?-1:1)-Math.abs(dx)*0.05;
       const tx=b[0]-cx,ty=b[1]-cy,tl=Math.hypot(tx,ty)||1,ex=b[0]-tx/tl*13,ey=b[1]-ty/tl*13;
       const sx=a[0]+(cx-a[0])/(Math.hypot(cx-a[0],cy-a[1])||1)*11,sy=a[1]+(cy-a[1])/(Math.hypot(cx-a[0],cy-a[1])||1)*11;
       const d=`M${sx},${sy} Q${cx},${cy} ${ex},${ey}`;
-      return `<path d="${d}" fill="none" stroke="${c}" stroke-opacity=".18" stroke-width="7" stroke-linecap="round"/><path class="flow" d="${d}" fill="none" stroke="${c}" stroke-width="2.6" stroke-dasharray="7 6" stroke-linecap="round" marker-end="url(#${mk})"/><circle r="4.2" fill="${c}" stroke="#fff" stroke-width="1.5"><animateMotion dur="1.7s" repeatCount="indefinite" path="${d}"/></circle>`};
-    h+=`<defs><marker id="ahA" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L11,6 L1,10.5 L3.6,6 z" fill="#d97706"/></marker><marker id="ahB" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L11,6 L1,10.5 L3.6,6 z" fill="#0a84ff"/></marker></defs>`;
-    if(pi){ if(pr)h+=line(pi,pr,"#d97706","ahA"); if(pt)h+=line(pi,pt,"#0a84ff","ahB"); }
+      const gid="g"+mk,sc=c0?`url(#${gid})`:c,gd=c0?`<linearGradient id="${gid}" gradientUnits="userSpaceOnUse" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"><stop offset="0" stop-color="${c0}"/><stop offset="1" stop-color="${c}"/></linearGradient>`:"";
+      return `${gd?`<defs>${gd}</defs>`:""}<path d="${d}" fill="none" stroke="${sc}" stroke-opacity=".2" stroke-width="7" stroke-linecap="round"/><path class="flow" d="${d}" fill="none" stroke="${sc}" stroke-width="2.6" stroke-dasharray="7 6" stroke-linecap="round" marker-end="url(#${mk})"/><circle r="4.2" fill="${c}" stroke="#fff" stroke-width="1.5"><animateMotion dur="1.7s" repeatCount="indefinite" path="${d}"/></circle>`};
+    h+=`<defs><marker id="ahA" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L11,6 L1,10.5 L3.6,6 z" fill="#0a84ff"/></marker><marker id="ahB" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L11,6 L1,10.5 L3.6,6 z" fill="#7c4dff"/></marker></defs>`;
+    if(pi){ if(pr)h+=line(pi,pr,"#0a84ff","ahA","#d92d20"); if(pt)h+=line(pi,pt,"#7c4dff","ahB"); }
     const gh=(p,c,t)=>p?`<circle cx="${p[0]}" cy="${p[1]}" r="10.5" fill="${c}" stroke="#fff" stroke-width="1.5"/><text x="${p[0]}" y="${p[1]+3.6}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">${i}</text>`:"";
-    h+=(LAYERS.inh?"":gh(pi,"#7c4dff"))+(LAYERS.tgt?"":gh(pt,"#0a84ff"))+(LAYERS.res?"":gh(pr,"#d97706"));
+    h+=(LAYERS.inh?"":gh(pi,"#d92d20"))+(LAYERS.tgt?"":gh(pt,"#7c4dff"))+(LAYERS.res?"":gh(pr,"#0a84ff"));
     o.innerHTML=h;
     rel.querySelectorAll(".dot").forEach(d=>d.classList.toggle("sel",d.dataset.i==i));
   }
@@ -391,9 +432,9 @@ let SUBR="peta",MF="all";
 function miniMap(){
   const r=rowOf(P,SELR)||{};let h=`<div class="chtt">Posisi pada peta risiko — ${MON[P-1]}</div><div class="mini">`;
   [["E",5],["D",4],["C",3],["B",2],["A",1]].forEach(([k])=>{for(let d=1;d<=5;d++){const z=DATA.skala.find(q=>q.k===k&&q.d===d);
-    const dots=[["inh",r.si,"#7c4dff","I"],["tgt",r.st,"#0a84ff","T"],["res",r.sr,"#f59e0b","R"]].filter(o=>o[1]===z.s).map(o=>`<i style="background:${o[2]}" title="${{inh:"Inheren",tgt:"Target",res:"Residu"}[o[0]]}">${o[3]}</i>`).join("");
+    const dots=[["inh",r.si,"#d92d20","I"],["tgt",r.st,"#7c4dff","T"],["res",r.sr,"#0a84ff","R"]].filter(o=>o[1]===z.s).map(o=>`<i style="background:${o[2]}" title="${{inh:"Inheren",tgt:"Target",res:"Residu"}[o[0]]}">${o[3]}</i>`).join("");
     h+=`<div style="background:${HMC[z.lv]};color:${dark(z.lv)?"#fff":"#333"}"><span>${z.s}</span>${dots}</div>`;}});
-  return h+`</div><div class="lrow" style="margin:8px 0 4px;font-size:12.5px;color:#6e6e73"><span><i class="mk" style="background:#7c4dff"></i>I = Inheren</span><span><i class="mk" style="background:#0a84ff"></i>T = Target</span><span><i class="mk" style="background:#f59e0b"></i>R = Residu</span><span>Sumbu: kemungkinan A–E (bawah–atas) × dampak 1–5</span></div>`;
+  return h+`</div><div class="lrow" style="margin:8px 0 4px;font-size:12.5px;color:#6e6e73"><span><i class="mk" style="background:#d92d20"></i>I = Inheren</span><span><i class="mk" style="background:#7c4dff"></i>T = Target</span><span><i class="mk" style="background:#0a84ff"></i>R = Residu</span><span>Sumbu: kemungkinan A–E (bawah–atas) × dampak 1–5</span></div>`;
 }
 function pageRisk(){SUBR="mit";
   const pills=`<div class="pills"><button data-s="peta" class="${SUBR==="peta"?"on":""}">1. Peta Risiko</button><button data-s="mit" class="${SUBR==="mit"?"on":""}">2. Status Mitigasi</button></div>`;
