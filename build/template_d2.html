@@ -320,6 +320,8 @@ table.tq.km td:nth-child(5),table.tq.km th:nth-child(5){width:110px}
 .tpill.on{opacity:1;transform:none}
 .tpill .t1{font-size:12px;color:#1d1d1f;line-height:1.35}.tpill .t1 b{font-weight:600}
 .tpill .t2{font-size:11px;color:#6e6e73;line-height:1.35}.tpill .t2 b{font-weight:600;color:#3a3a3c}
+.ctip{display:block!important;opacity:0;transition:opacity .15s var(--ease);padding:5px 10px!important;border-radius:10px!important;background:rgba(255,255,255,.88)!important;-webkit-backdrop-filter:saturate(180%) blur(12px);backdrop-filter:saturate(180%) blur(12px);box-shadow:0 4px 16px rgba(0,0,0,.12),0 0 0 1px rgba(0,0,0,.06)!important;line-height:1.35!important}
+.ctip.on{opacity:1}.ctip .t1{font-size:12px;color:#1d1d1f}.ctip .t1 b{font-weight:600}.ctip .t2{font-size:11px;color:#6e6e73}.ctip .t2 b{font-weight:600;color:#3a3a3c}
 </style>
 </head>
 <body>
@@ -590,7 +592,7 @@ function detBody(){
     ${hdrTbl(x)}<div class="st4">${st3("Inheren",cur.si)}${st3("Target Residu",cur.st,"","tgt")}${st3("Residu aktual · "+SH[P-1],cur.sr,`<div class="sb">Perubahan: ${chgTxt(cur.ch)}</div>`,"res")}
       <div class="st3 kp" style="--ac:${ESCOL[es]}"><div class="lb">Pencapaian KPI</div><div class="sc" style="color:${ESTX[es]}">${fpc(pc)}</div><div class="lv"><i style="background:${ESCOL[es]}"></i>${es==="NA"?"–":es}</div><div class="sb">Target ${esc(cur.tg)||"–"} · Realisasi ${esc(cur.re)||"–"}</div></div></div>
     <div class="pfm"><div class="pane"><h3>Posisi pada peta risiko</h3>${miniMap()}</div>
-      <div class="pane"><div class="ph"><h3>Tren per bulan</h3><div class="seg"><button data-c="sr" class="${CHT==="sr"?"on":""}">Skala risiko</button><button data-c="kpi" class="${CHT==="kpi"?"on":""}">Pencapaian KPI</button></div></div><div class="tband"><span class="tidle">Arahkan kursor ke bulan untuk melihat rincian</span><div class="tpill"></div></div>${chart}<div class="hint" style="margin:6px 0 0;font-size:12px">Klik bulan pada grafik untuk berpindah periode.${CHT==="kpi"?" Sumbu dibatasi maks "+KCAP+"%.":""}</div></div></div>
+      <div class="pane"><div class="ph"><h3>Tren per bulan</h3><div class="seg"><button data-c="sr" class="${CHT==="sr"?"on":""}">Skala risiko</button><button data-c="kpi" class="${CHT==="kpi"?"on":""}">Pencapaian KPI</button></div></div>${chart}<div class="hint" style="margin:6px 0 0;font-size:12px">Klik bulan pada grafik untuk berpindah periode. Arahkan kursor ke bulan untuk melihat rincian.${CHT==="kpi"?" Sumbu dibatasi maks "+KCAP+"%.":""}</div></div></div>
     ${profTables()}</div>`;
 }
 function mxBody(){
@@ -630,11 +632,10 @@ function pageP1(){
     root.querySelectorAll(".st3.clk").forEach(e=>{e.onclick=()=>tg(e.dataset.th);e.onkeydown=ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();tg(e.dataset.th)}}});
     drawThread();
     const hs=root.querySelectorAll(".hit[data-rd]");
-    if(hs.length){const band=hs[0].closest(".pane").querySelector(".tband"),pill=band.querySelector(".tpill"),idle=band.querySelector(".tidle");
-      hs.forEach(h=>{h.onmouseenter=()=>{const pt=h.dataset.rd.split("<br>");pill.innerHTML=`<div class="t1">${pt[0]} · ${pt[1]||""}</div><div class="t2">${pt.slice(2).join(" · ")}</div>`;
-        const br=band.getBoundingClientRect(),hr=h.getBoundingClientRect();pill.classList.add("on");idle.style.opacity=0;
-        const w=pill.offsetWidth;let x=hr.left+hr.width/2-br.left-w/2;x=Math.max(0,Math.min(br.width-w,x));pill.style.left=x+"px";};
-        h.onmouseleave=()=>{pill.classList.remove("on");idle.style.opacity=1};});}
+    if(hs.length){const pane=hs[0].closest(".pane"),tip=document.createElement("div");tip.className="ctip";pane.appendChild(tip);
+      hs.forEach(h=>{h.onmousemove=e=>{const pt=h.dataset.rd.split("<br>");tip.innerHTML=`<div class="t1">${pt[0]} · ${pt[1]||""}</div><div class="t2">${pt.slice(2).join(" · ")}</div>`;tip.classList.add("on");
+        const pr=pane.getBoundingClientRect(),w=tip.offsetWidth;let x=e.clientX-pr.left+12,y=e.clientY-pr.top+14;if(x+w>pr.width-6)x=Math.max(6,e.clientX-pr.left-w-12);tip.style.left=x+"px";tip.style.top=y+"px";};
+        h.onmouseleave=()=>tip.classList.remove("on");});}
     const on=root.querySelector(".pli.on");if(on&&on.scrollIntoView)on.scrollIntoView({block:"nearest",inline:"center"});
   }
   $("#p-peta .pills").querySelectorAll("button").forEach(b=>b.onclick=()=>{PSUB=b.dataset.s;pageP1();});
