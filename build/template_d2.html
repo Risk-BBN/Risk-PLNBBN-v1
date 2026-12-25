@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Monitoring Risiko Berbasis Kinerja Bulanan PLNBBN</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%230071e3'/%3E%3Cpath d='M12 5l5 2v4c0 3.5-2.2 5.9-5 7-2.8-1.1-5-3.5-5-7V7l5-2z' fill='none' stroke='%23ffffff' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f5f7;--ink:#1d1d1f;--muted:#6e6e73;--line:#e5e5ea;--brand:#0071e3;
+ --Low:#58b368;--LtM:#a9d94e;--Mod:#ffd84d;--MtH:#ff9a3d;--High:#ee5a51;--good:#248a3d;--warn:#b25000;--bad:#d70015}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:14.5px/1.5 "Plus Jakarta Sans","SF Pro Text",-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.layout{display:grid;grid-template-columns:234px minmax(0,1fr);min-height:100vh}
+.side{background:#2f2f31;color:#fff;padding:24px 16px 18px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;overflow-y:auto}
+.side h1{font-size:17px;margin:0;font-weight:700;line-height:1.35}
+.hamb{display:none}
+nav.tabs{display:flex;flex-direction:column;gap:7px;margin-top:22px}
+nav.tabs button{font:inherit;font-size:13.5px;font-weight:600;text-align:left;display:flex;align-items:center;gap:9px;padding:12px 14px;border-radius:13px;border:0;background:rgba(255,255,255,.07);color:rgba(255,255,255,.9);cursor:pointer;transition:background .15s}
+nav.tabs button:hover{background:rgba(255,255,255,.16)}
+nav.tabs button[aria-selected=true]{background:#fff;color:var(--brand)}
+nav.tabs svg{flex:none}
+.bdg{margin-left:auto;background:#d70015;color:#fff;border-radius:999px;font-size:10.5px;padding:1px 8px;font-weight:700}
+.bdg:empty{display:none}
+.side-ctl{margin-top:auto;border-top:1px solid rgba(255,255,255,.18);padding-top:16px;display:flex;flex-direction:column;gap:9px}
+.side-ctl label{font-size:12px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;opacity:.9}
+.side-ctl select{font:inherit;font-weight:600;font-size:13.5px;width:100%;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff}
+.side-ctl select option{color:#000}
+.side-ctl .src{font-size:11px;opacity:.6;line-height:1.4}
+.content{min-width:0;padding:22px 32px 48px}
+.page{display:none}.page.on{display:block}
+.pt{font-size:34px;font-weight:700;margin:0;letter-spacing:-.4px;line-height:1.15}
+.ps{color:var(--muted);margin:6px 0 18px;font-size:14.5px}.ps b{color:var(--brand);font-weight:600}
+.card{background:#fff;border-radius:20px;padding:22px 22px;margin-bottom:16px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.card h2{display:flex;align-items:center;gap:9px;font-size:20px;font-weight:700;margin:0 0 6px}
+.card h2::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--brand);flex:none}
+.card h2 .r{margin-left:auto;font-size:13px;font-weight:400;color:var(--muted)}
+.hint{color:var(--muted);font-size:13px;margin:0 0 12px}
+.pills{display:inline-flex;gap:2px;background:#e8e8ed;border-radius:999px;padding:3px;margin-bottom:16px;flex-wrap:wrap}
+.pills button{font:inherit;font-size:13.5px;font-weight:600;border:0;background:none;padding:8px 20px;border-radius:999px;cursor:pointer;color:#1d1d1f}
+.pills button.on{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.tile{background:#fff;border-radius:18px;padding:16px 16px 14px;position:relative}
+.tile .ic{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center}
+.tile .eq{position:absolute;right:14px;top:16px;font-size:11px;font-weight:700;background:#f2f2f7;color:#6e6e73;border-radius:999px;padding:3px 9px}
+.tile .eq.up{background:#fde3e3;color:#d70015}.tile .eq.dn{background:#def0e5;color:#248a3d}
+.tile .n{font-size:30px;font-weight:700;line-height:1;margin-top:10px}
+.tile .l{font-size:15px;font-weight:600;color:#3a3a3c;margin-top:2px}
+.tile .none{font-size:12px;color:var(--muted);margin-top:10px}
+.bub{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.bub span{width:26px;height:26px;border-radius:50%;border:2px solid var(--c);color:#1d1d1f;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;background:#fff}
+/* peta */
+.mapgrid{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:18px;align-items:start}
+.hmw{border:1px solid rgba(60,60,67,.28);border-radius:14px;overflow:hidden;background:#fff}
+.hm{display:grid;grid-template-columns:96px repeat(5,minmax(0,1fr));grid-template-rows:repeat(5,minmax(112px,auto)) auto}
+.hm .ax{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:11.5px;font-weight:600;background:#fff;padding:5px;line-height:1.2}
+.hm .yl{border-right:1px solid rgba(60,60,67,.28);border-bottom:1px solid rgba(60,60,67,.28)}
+.hm .xl{border-top:1px solid rgba(60,60,67,.28);font-size:11.5px}.hm .xl b{font-size:13.5px}
+.hm .cell{position:relative;border-right:1px solid rgba(255,255,255,.35);border-bottom:1px solid rgba(255,255,255,.35)}
+.hm .cell .cl{position:absolute;left:4px;right:4px;bottom:9px;text-align:center;font:400 14px/1.3 Arial,Helvetica,sans-serif;color:#333;pointer-events:none}
+.hm .cell.dk .cl{color:#fff}
+.hm .dots{position:absolute;left:6px;right:6px;top:7px;display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
+.dot{width:21px;height:21px;border-radius:50%;font-size:10.5px;font-weight:700;color:#fff;display:flex;align-items:center;justify-content:center;border:1.5px solid #fff;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .12s}
+.dot:hover,.dot.sel{transform:scale(1.25);z-index:4}
+.dot.res{background:#111827}.dot.tgt{background:#0a84ff}.dot.inh{background:#7c4dff}
+.hmw .xt{grid-column:1/-1;text-align:center;font-size:12px;font-weight:700;letter-spacing:.5px;padding:8px;border-top:1px solid rgba(60,60,67,.18)}
+.ovl{position:absolute;pointer-events:none;left:0;top:0;width:100%;height:100%;z-index:3}
+.hmrel{position:relative}.hmrel.hov .cl{opacity:.22}
+@keyframes dashflow{to{stroke-dashoffset:-26}}.flow{animation:dashflow .9s linear infinite}.hmcap{text-align:center;color:var(--muted);font-size:12.5px;margin-top:8px}
+.info{border-radius:14px;background:#1d1d1f;color:#fff;padding:14px 16px;margin-bottom:12px;font-size:13px;display:none}
+.info.on{display:block}.info .hd{display:flex;gap:9px;font-weight:700;font-size:14px;line-height:1.35;margin-bottom:8px}
+.info .no{flex:none;width:24px;height:24px;border-radius:50%;background:#fff;color:#1d1d1f;display:flex;align-items:center;justify-content:center;font-size:12px}
+.info .ln{display:flex;align-items:center;gap:8px;margin:3px 0}.info .ln i{width:10px;height:10px;border-radius:50%;flex:none}
+.info .ln em{margin-left:auto;font-style:normal;font-weight:700;border-radius:999px;padding:1px 9px;color:#1d1d1f;font-size:12px}
+.hintbox{border:1.5px dashed #c7c7cc;border-radius:14px;padding:14px 16px;font-size:13px;color:var(--muted);margin-bottom:12px}
+.info.on+.hintbox{display:none}
+table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:13px}
+table.t th{background:#f5f5f7;color:#6e6e73;font-weight:600;text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);font-size:12.5px}
+table.t td{padding:9px 10px;border-bottom:1px solid #f0f0f3;vertical-align:middle}
+table.t tr:last-child td{border-bottom:0}
+table.t td.c,table.t th.c{text-align:center}
+.sc{display:inline-block;min-width:48px;text-align:center;border-radius:4px;padding:6px 6px;font-weight:700;color:#1d1d1f}
+.lvc{border-radius:8px;text-align:center;padding:7px 4px;font-weight:700;font-size:12.5px;line-height:1.2}
+.leg{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.chip{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:4px 14px;font-size:13px;font-weight:600;background:var(--cb);color:#1d1d1f}
+.chip::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--cc)}
+.lay{display:flex;align-items:center;gap:18px;flex-wrap:wrap;font-size:13px;margin-top:14px;color:#3a3a3c}
+.lay b{font-weight:700;min-width:60px}.lay label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;color:var(--muted)}
+.lay .k{display:inline-flex;align-items:center;gap:6px;color:var(--muted)}.lay .k i{width:17px;height:17px;border-radius:50%;border:1.5px solid #fff;box-shadow:0 0 0 1px #ccc}
+.lrow{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:8px}
+/* EWS */
+.st{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 12px;font-weight:700;font-size:12px;white-space:nowrap}
+.st.AMAN{background:#def0e5;color:#248a3d}.st.WASPADA{background:#fff1c9;color:#8a6100}.st.BAHAYA{background:#fde3e3;color:#d70015}.st.NA{background:#f2f2f7;color:#6e6e73}
+.ewst{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.ewst .tile.AMAN{border-top:4px solid #34c759}.ewst .tile.WASPADA{border-top:4px solid #ffcc00}.ewst .tile.BAHAYA{border-top:4px solid #ff3b30}
+.tr{font-weight:700;white-space:nowrap}.tr.up{color:#248a3d}.tr.dn{color:#d70015}.tr.eq{color:#6e6e73}
+.scroll{overflow-x:auto}
+table.t td.nm{min-width:200px}#p-ews table.t{font-size:12.5px}#p-ews table.t td.c{max-width:130px;font-size:12px}
+.pcb{display:flex;align-items:center;gap:8px}.pcb .b{flex:1;min-width:34px;max-width:60px;height:7px;border-radius:4px;background:#ececf1;overflow:hidden}.pcb .b i{display:block;height:100%;border-radius:4px}
+.mtg td.em{color:#a1a1a6;font-style:italic}
+/* matriks bulanan */
+.mx td,.mx th{white-space:nowrap}
+.mx td.cc{text-align:center;padding:5px 3px;min-width:46px}
+.mx .cl2{display:block;border-radius:6px;padding:6px 2px;font-weight:700;font-size:12.5px;color:#1d1d1f}
+.mx tr.cur td,.mx th.cur{box-shadow:inset 0 0 0 0}
+.mx th.cur{background:#dbeaff;color:#0058b8}
+.mx td.nmm{white-space:normal;min-width:150px}
+/* detail */
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
+.chips button{font:inherit;font-size:13px;font-weight:600;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;cursor:pointer;color:#1d1d1f}
+.chips button.on{background:#0071e3;color:#fff;border-color:#0071e3}
+.kv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:10px 0 16px}
+.kv .b{background:#f5f5f7;border-radius:14px;padding:12px 14px;min-height:96px}
+.kv .b h4{margin:0 0 7px;font-size:13px;font-weight:600;color:#3a3a3c}
+.pill{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:5px 12px;font-weight:600;font-size:14px;background:var(--cb,#eee)}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--cc,#888)}
+.pill b{border-left:1px solid rgba(0,0,0,.18);padding-left:8px}
+.kv .sub{font-size:12px;color:var(--muted);margin-top:7px}
+.chtt{font-size:13px;font-weight:700;margin:6px 0 4px}
+svg.ch{width:100%;height:auto;display:block;overflow:visible}
+svg.ch text{font-family:inherit}
+.sec{font-weight:700;font-size:14px;padding:0 0 9px;margin:20px 0 10px;border-bottom:1px solid var(--line)}
+.mini{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));max-width:420px;border-radius:10px;overflow:hidden;margin:6px 0}.mini>div{aspect-ratio:1.5;position:relative;font-size:11px;display:flex;align-items:flex-start;justify-content:flex-start;padding:4px 6px;gap:3px;flex-wrap:wrap;border:.5px solid rgba(255,255,255,.4)}.mini>div span{opacity:.7;width:100%;font-weight:600}.mini i{font-style:normal;width:19px;height:19px;border-radius:50%;color:#fff;font-weight:700;font-size:10px;display:flex;align-items:center;justify-content:center;border:1.5px solid #fff}.mk{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.em{color:#a1a1a6;font-style:italic}
+table.nv th{background:#1f3864;color:#fff;text-align:center;border:1px solid #fff2;font-size:12.5px}table.nv th.kri{background:#10243f}table.nv tr.fm th{background:#0f2a4d;font-weight:500;font-style:italic;font-size:12px}table.nv td{border:1px solid #e5e8f0}
+table.nv td.bl{color:#0000d0;font-weight:700}td.note{color:#1a1ad8;font-weight:700;font-size:12px;line-height:1.45;min-width:260px}
+table.tq th{background:#2e75b6;color:#fff;text-align:center;font-size:12.5px}table.tq td{border:1px solid #e1e8f4;font-size:12.5px}
+/* mobile */
+@media(max-width:960px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.mapgrid{grid-template-columns:1fr}.kv{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.side{position:fixed;inset:0 auto 0 0;width:260px;z-index:20;transform:translateX(-100%);transition:transform .2s}
+ body.menu-open .side{transform:none}.hamb{display:flex;position:fixed;top:12px;right:12px;z-index:30;width:42px;height:42px;border-radius:12px;border:0;background:#2f2f31;color:#fff;font-size:20px;align-items:center;justify-content:center}
+ .content{padding:16px 14px 40px}.pt{font-size:26px}.hm{grid-template-columns:44px repeat(5,minmax(0,1fr));grid-template-rows:repeat(5,minmax(78px,auto)) auto}.hm .yl span{display:none}.hm .cell .cl{font-size:10.5px}.dot{width:17px;height:17px;font-size:9px}.ewst{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<button class="hamb" id="hamb" type="button" aria-label="Menu">☰</button>
+<div class="layout">
+<aside class="side">
+  <h1>Monitoring Risiko Berbasis Kinerja Bulanan PLNBBN</h1>
+  <nav class="tabs" role="tablist" id="nav"></nav>
+  <div class="side-ctl">
+    <label for="per">Periode</label>
+    <select id="per"></select>
+    <div class="src" id="src"></div>
+  </div>
+</aside>
+<main class="content">
+  <section class="page on" id="p-peta"></section>
+  <section class="page" id="p-ews"></section>
+  <section class="page" id="p-tren"></section>
+  <section class="page" id="p-risk"></section>
+</main>
+</div>
+<script>
+const DATA = /*__DATA__*/null;
+const LV=["Low","Low to Moderate","Moderate","Moderate to High","High"];
+const HMC={"Low":"#58b368","Low to Moderate":"#a9d94e","Moderate":"#ffd84d","Moderate to High":"#ff9a3d","High":"#ee5a51"};
+const LCB={"Low":"#def0e5","Low to Moderate":"#eaf5d0","Moderate":"#fff1c9","Moderate to High":"#ffe3cc","High":"#fde3e3"};
+const SOLID={"Low":"#3aa564","Low to Moderate":"#a9d94e","Moderate":"#f2c200","Moderate to High":"#ff9a3d","High":"#e15554"};
+const MON=DATA.mon, SK={}; DATA.skala.forEach(x=>SK[x.s]=x);
+const LAB=["Januari","Februari","Maret (TW I)","April","Mei","Juni (TW II)","Juli","Agustus","September","Oktober","November","Desember"];
+const SH=["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
+const R=DATA.risks;
+const rowsOf=m=>Object.values(DATA.rows[m]||{});
+const rowOf=(m,i)=>(DATA.rows[m]||{})[i]||null;
+const hasData=m=>rowsOf(m).filter(r=>r.sr!=null).length>=6;
+const PERS=[]; for(let m=1;m<=12;m++) if(hasData(m)) PERS.push(m);
+let P=PERS[PERS.length-1], PAGE="peta", SELR=0, SELK=0, SUB="mx";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const pn=s=>{if(s==null)return null;const t=String(s).replace(/,/g,"").replace("%","").trim();if(t===""||isNaN(+t))return null;return +t;};
+const fpc=v=>v==null?"–":(Math.round(v*10)/10).toFixed(1).replace(".",",")+"%";
+const lvOf=sc=>sc!=null&&SK[sc]?SK[sc].lv:null;
+const dark=lv=>lv==="High"||lv==="Low";
+function pcOf(r){return r?pn(r.pc):null;}
+function ewsStatus(p){if(p==null)return "NA";return p>=100?"AMAN":p>=96?"WASPADA":"BAHAYA";}
+function prevM(m){for(let k=m-1;k>=1;k--) if(hasData(k)) return k;return null;}
+function trend(m,i){const a=pcOf(rowOf(m,i)),pm=prevM(m),b=pm?pcOf(rowOf(pm,i)):null;
+  if(a==null||b==null)return {t:"Stabil",c:"eq",ic:"→"};const d=a-b;
+  if(Math.abs(d)<0.05)return {t:"Stabil",c:"eq",ic:"→"};return d>0?{t:"Membaik",c:"up",ic:"↑"}:{t:"Memburuk",c:"dn",ic:"↓"};}
+function perLabel(m){return LAB[m-1]+" 2026";}
+function lvChip(lv,sc){return `<span class="pill" style="--cb:${LCB[lv]};--cc:${SOLID[lv]}">${lv}${sc!=null?` <b>${sc}</b>`:""}</span>`;}
+function lvCell(sc){const lv=lvOf(sc);if(!lv)return `<div class="lvc" style="background:#f2f2f7;color:#8e8e93">–</div>`;return `<div class="lvc" style="background:${HMC[lv]};color:${dark(lv)?"#fff":"#1d1d1f"}">${lv}<br>(${sc})</div>`;}
+function scCell(sc){const lv=lvOf(sc);return `<span class="sc" style="background:${lv?HMC[lv]:"#eee"};color:${lv&&dark(lv)?"#fff":"#1d1d1f"}">${sc==null?"–":sc}</span>`;}
+
+/* ---------- nav ---------- */
+const ICONS={peta:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/>',
+ mit:'<path d="M12 3 2 20h20L12 3z"/><path d="M12 10v5M12 18v.01"/>',
+ tren:'<path d="M3 3v18h18"/><path d="m7 15 4-5 3 3 5-7"/>',
+ risk:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>'};
+const TABS=[["peta","Peta Risiko"],["mit","Status Mitigasi"]];
+function renderNav(){
+  const nb=countBahaya();
+  $("#nav").innerHTML=TABS.map(([k,t])=>`<button role="tab" data-t="${k}" aria-selected="${k===PAGE}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">${ICONS[k]}</svg>${t}${k==="mit"?`<span class="bdg">${nb||""}</span>`:""}</button>`).join("");
+  $("#nav").querySelectorAll("button").forEach(b=>b.onclick=()=>{PAGE=b.dataset.t;document.body.classList.remove("menu-open");render();window.scrollTo(0,0)});
+}
+function countBahaya(){return R.filter(x=>ewsStatus(pcOf(rowOf(P,x.id)))==="BAHAYA").length;}
+
+/* ---------- Peta ---------- */
+function marks(m){
+  const out={inh:{},tgt:{},res:{}};
+  R.forEach(x=>{const r=rowOf(m,x.id);if(!r)return;
+    [["inh",r.si],["tgt",r.st],["res",r.sr]].forEach(([k,s])=>{if(s!=null)(out[k][s]=out[k][s]||[]).push(x.id)});});
+  return out;
+}
+let LAYERS={inh:false,tgt:false,res:true};
+function pagePeta(){
+  const m=P, rs=R.map(x=>({x,r:rowOf(m,x.id)})).filter(o=>o.r&&o.r.sr!=null);
+  const cnt={};LV.forEach(l=>cnt[l]=[]);rs.forEach(o=>cnt[lvOf(o.r.sr)].push(o.x.id));
+  const pm=prevM(m);const pc={};LV.forEach(l=>pc[l]=0);
+  if(pm)R.forEach(x=>{const r=rowOf(pm,x.id);if(r&&r.sr!=null)pc[lvOf(r.sr)]++;});
+  const perhatian=cnt["High"].length+cnt["Moderate to High"].length;
+  const tiles=[...LV].reverse().map(l=>{const n=cnt[l].length,d=pm?n-pc[l]:0;
+    const bad=(l==="High"||l==="Moderate to High");
+    const cls=!pm||d===0?"":((d>0)===bad?"up":"dn");
+    return `<div class="tile"><div class="ic" style="background:${LCB[l]}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="${SOLID[l]}" stroke-width="2"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/></svg></div>
+    <span class="eq ${cls}">${!pm||d===0?"=":(d>0?"▲ +"+d:"▼ "+d)}</span><div class="n">${n}</div><div class="l">${l}</div>
+    ${n?`<div class="bub" style="--c:${SOLID[l]}">${cnt[l].map(i=>`<span style="--c:${SOLID[l]}">${i}</span>`).join("")}</div>`:`<div class="none">tidak ada</div>`}</div>`}).join("");
+  const mk=marks(m);
+  let hm=`<div class="hm">`;
+  const YN=[["E","Hampir Pasti Terjadi"],["D","Sangat Mungkin Terjadi"],["C","Bisa Terjadi"],["B","Jarang Terjadi"],["A","Sangat Jarang Terjadi"]];
+  const XN=["Sangat Rendah","Rendah","Moderat","Tinggi","Sangat Tinggi"];
+  YN.forEach(([k,nm],ri)=>{const kk=5-ri;
+    hm+=`<div class="ax yl"><span>${nm}</span></div>`;
+    for(let d=1;d<=5;d++){const s=DATA.skala.find(z=>z.k===k&&z.d===d);const lv=s.lv;
+      let dots="";
+      [["inh","inh"],["tgt","tgt"],["res","res"]].forEach(([key,cl])=>{ if(!LAYERS[key])return; (mk[key][s.s]||[]).forEach(i=>{dots+=`<span class="dot ${cl}" data-i="${i}" data-k="${key}">${i}</span>`;});});
+      const words=lv.split(" ");const last=words.pop();
+      const label=(words.length?words.join(" ")+" ":"")+`<span style="white-space:nowrap">${last} ${s.s}</span>`;
+      hm+=`<div class="cell${dark(lv)?" dk":""}" data-s="${s.s}" style="background:${HMC[lv]}"><div class="dots">${dots}</div><span class="cl">${label}</span></div>`;}
+  });
+  hm+=`<div class="ax"></div>`+XN.map((n,i)=>`<div class="ax xl"><b>${i+1}</b>${n}</div>`).join("")+`<div class="xt">TINGKAT DAMPAK</div></div>`;
+  const tbl=`<table class="t"><thead><tr><th>Risiko</th><th class="c">Inheren</th><th class="c">Target</th><th class="c">Residu</th></tr></thead><tbody>`+
+    R.map(x=>{const r=rowOf(m,x.id)||{};return `<tr data-i="${x.id}"><td>${x.id}. ${esc(x.short)}</td><td class="c">${scCell(r.si)}</td><td class="c">${scCell(r.st)}</td><td class="c">${scCell(r.sr)}</td></tr>`}).join("")+`</tbody></table>`;
+  const leg=LV.map(l=>`<span class="chip" style="--cb:${LCB[l]};--cc:${SOLID[l]}">${l}</span>`).join("");
+  $("#p-peta").innerHTML=`<h1 class="pt">Peta Risiko Residual</h1><div class="ps">Periode ${perLabel(m)} · <b>${perhatian?perhatian+" hal perlu perhatian":"tidak ada risiko level tinggi"}</b></div>
+  <div class="tiles">${tiles}</div>
+  <div class="card"><h2>Peta Risiko Residual<span class="r">Dekatkan kursor ke nomor risiko untuk melihat rincian dan arah benang</span></h2>
+   <div class="mapgrid"><div><div class="hmw"><div class="hmrel" id="hmrel">${hm}<svg class="ovl" id="ovl"></svg></div></div><div class="hmcap">Sumbu vertikal: Tingkat Kemungkinan</div></div>
+   <div><div class="info" id="info"></div><div class="hintbox">Arahkan kursor ke sebuah titik pada peta untuk melihat nama risiko, level inheren, target, dan residu.</div>
+   <div class="card" style="padding:0;box-shadow:none;margin:0"><div class="sec" style="margin-top:0">Ringkasan Skor Level Risiko – ${MON[m-1]}</div>${tbl}</div></div></div>
+   <div class="card" style="margin:16px 0 0;background:#f5f5f7"><div style="font-weight:700;margin-bottom:8px">Warna sel</div><div class="leg" style="margin:0 0 12px">${leg}</div>
+   <div class="lrow"><b style="min-width:70px">Lapisan</b>
+     <label><input type="checkbox" data-l="inh" ${LAYERS.inh?"checked":""}> Inheren</label><label><input type="checkbox" data-l="tgt" ${LAYERS.tgt?"checked":""}> Target</label><label><input type="checkbox" data-l="res" ${LAYERS.res?"checked":""}> Residu</label></div>
+   <div class="lrow"><b style="min-width:70px">Titik</b><span class="k" style="display:inline-flex;gap:6px;align-items:center;color:#6e6e73"><i style="width:17px;height:17px;border-radius:50%;background:#7c4dff;display:inline-block"></i>Inheren</span><span style="display:inline-flex;gap:6px;align-items:center;color:#6e6e73"><i style="width:17px;height:17px;border-radius:50%;background:#0a84ff;display:inline-block"></i>Target</span><span style="display:inline-flex;gap:6px;align-items:center;color:#6e6e73"><i style="width:17px;height:17px;border-radius:50%;background:#111827;display:inline-block"></i>Residu (aktual)</span></div></div></div>`;
+  $("#p-peta").querySelectorAll("input[data-l]").forEach(c=>c.onchange=()=>{LAYERS[c.dataset.l]=c.checked;pageP1();});
+  const rel=$("#hmrel");
+  function pos(i,key){const b=rel.getBoundingClientRect();const el=[...rel.querySelectorAll(`.dot[data-i="${i}"][data-k="${key}"]`)][0];if(el){const a=el.getBoundingClientRect();return [a.left-b.left+a.width/2,a.top-b.top+a.height/2];}
+    const r=rowOf(m,i);const sc={inh:r.si,tgt:r.st,res:r.sr}[key];const c=rel.querySelector(`.cell[data-s="${sc}"]`);if(!c)return null;const a=c.getBoundingClientRect();return [a.left-b.left+a.width/2,a.top-b.top+20];}
+  function show(i){
+    const x=R.find(z=>z.id==i),r=rowOf(m,i);const info=$("#info");
+    info.innerHTML=`<div class="hd"><span class="no">${i}</span><span>${esc(x.nama)}</span></div>`+
+     [["Inheren",r.si,"#7c4dff"],["Target",r.st,"#0a84ff"],["Residu saat ini",r.sr,"#111827"]].map(([n,s,c])=>`<div class="ln"><i style="background:${c};box-shadow:0 0 0 2px #fff inset"></i>${n}<em style="background:${HMC[lvOf(s)]||"#ddd"};color:${dark(lvOf(s)||"")?"#fff":"#1d1d1f"}">${lvOf(s)||"–"} · ${s==null?"–":s}</em></div>`).join("")+
+     `<div class="ln" style="opacity:.8;margin-top:8px">Pencapaian KPI ${fpc(pcOf(r))} · <b style="margin-left:4px">${ewsStatus(pcOf(r))}</b></div>`;
+    info.classList.add("on");rel.classList.add("hov");
+    const o=$("#ovl");const pr=pos(i,"res"),pi=pos(i,"inh"),pt=pos(i,"tgt");let h="";
+    const line=(a,b,c,mk)=>{if(!a||!b)return"";const dx=b[0]-a[0],dy=b[1]-a[1],dist=Math.hypot(dx,dy)||1;
+      const cx=(a[0]+b[0])/2-dy*0.18,cy=(a[1]+b[1])/2+dx*0.18*(dx<0?-1:1)-Math.abs(dx)*0.05;
+      const tx=b[0]-cx,ty=b[1]-cy,tl=Math.hypot(tx,ty)||1,ex=b[0]-tx/tl*13,ey=b[1]-ty/tl*13;
+      const sx=a[0]+(cx-a[0])/(Math.hypot(cx-a[0],cy-a[1])||1)*11,sy=a[1]+(cy-a[1])/(Math.hypot(cx-a[0],cy-a[1])||1)*11;
+      const d=`M${sx},${sy} Q${cx},${cy} ${ex},${ey}`;
+      return `<path d="${d}" fill="none" stroke="${c}" stroke-opacity=".18" stroke-width="7" stroke-linecap="round"/><path class="flow" d="${d}" fill="none" stroke="${c}" stroke-width="2.6" stroke-dasharray="7 6" stroke-linecap="round" marker-end="url(#${mk})"/><circle r="4.2" fill="${c}" stroke="#fff" stroke-width="1.5"><animateMotion dur="1.7s" repeatCount="indefinite" path="${d}"/></circle>`};
+    h+=`<defs><marker id="ahA" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L11,6 L1,10.5 L3.6,6 z" fill="#111827"/></marker><marker id="ahB" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L11,6 L1,10.5 L3.6,6 z" fill="#0a84ff"/></marker></defs>`;
+    if(pi){ if(pr)h+=line(pi,pr,"#111827","ahA"); if(pt)h+=line(pi,pt,"#0a84ff","ahB"); }
+    const gh=(p,c,t)=>p?`<circle cx="${p[0]}" cy="${p[1]}" r="10.5" fill="${c}" stroke="#fff" stroke-width="1.5"/><text x="${p[0]}" y="${p[1]+3.6}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">${i}</text>`:"";
+    h+=(LAYERS.inh?"":gh(pi,"#7c4dff"))+(LAYERS.tgt?"":gh(pt,"#0a84ff"))+(LAYERS.res?"":gh(pr,"#111827"));
+    o.innerHTML=h;
+    rel.querySelectorAll(".dot").forEach(d=>d.classList.toggle("sel",d.dataset.i==i));
+  }
+  function hide(){rel.classList.remove("hov");$("#info").classList.remove("on");$("#ovl").innerHTML="";rel.querySelectorAll(".dot.sel").forEach(d=>d.classList.remove("sel"));}
+  rel.querySelectorAll(".dot").forEach(d=>{d.onmouseenter=()=>show(d.dataset.i);d.onmouseleave=hide;d.onclick=()=>{SELR=+d.dataset.i;PAGE="peta";PSUB="profil";render();window.scrollTo(0,0)}});
+  $("#p-peta").querySelectorAll("tr[data-i]").forEach(t=>{t.onmouseenter=()=>show(t.dataset.i);t.onmouseleave=hide;});
+}
+
+/* ---------- EWS ---------- */
+function pageEws(){
+  const m=P,pm=prevM(m);
+  const rows=R.map(x=>{const r=rowOf(m,x.id)||{},p=pcOf(r),pp=pm?pcOf(rowOf(pm,x.id)):null,st=ewsStatus(p),tr=trend(m,x.id);
+    return {x,r,p,pp,st,tr};});
+  const cn={AMAN:0,WASPADA:0,BAHAYA:0};rows.forEach(o=>{if(cn[o.st]!=null)cn[o.st]++;});
+  const icn={AMAN:"🟢",WASPADA:"🟡",BAHAYA:"🔴"},ds={AMAN:"Hijau (≥100%) – risiko terkendali",WASPADA:"Kuning (96–<100%) – mendekati ambang, perlu perhatian",BAHAYA:"Merah (<96%) – target berpotensi tidak tercapai, perlu tindakan korektif segera"};
+  const rek={AMAN:"Terkendali",WASPADA:"Mendekati ambang – perlu perhatian",BAHAYA:"Bahaya - tindakan korektif segera",NA:"Data belum tersedia"};
+  const bar=(p)=>{const w=p==null?0:Math.max(2,Math.min(100,p));const c=p==null?"#ccc":p>=100?"#34c759":p>=96?"#ffcc00":"#ff3b30";return `<div class="pcb"><span style="min-width:52px">${fpc(p)}</span><div class="b"><i style="width:${w}%;background:${c}"></i></div></div>`};
+  const body=rows.map(({x,r,p,pp,st,tr})=>`<tr><td class="c">${x.id}</td><td class="nm">${esc(x.nama)}</td><td>${esc(x.short)}<div style="font-size:11px;color:#8e8e93">${esc(x.satuan)}</div></td><td class="c">${esc(r.tg)||"–"}</td><td class="c">${esc(r.re)||"–"}</td><td>${bar(pp)}</td><td>${bar(p)}</td><td><span class="tr ${tr.c}">${tr.ic} ${tr.t}</span></td><td>${lvCell(r.sr)}</td><td><span class="st ${st}">${st==="NA"?"–":icn[st]+" "+st}</span></td><td style="min-width:120px">${rek[st]}</td></tr>`).join("");
+  const bad=rows.filter(o=>o.st==="BAHAYA"||o.st==="WASPADA");
+  const mt=DATA.mit,isNov=(m===11);
+  const mrows=bad.length?bad.map(({x,r,p,st})=>{const d=isNov?mt.find(z=>+z.no&&z.kpi===x.short):null;
+    const E=v=>v?esc(v):`<span class="em">belum diisi di Sheet</span>`;
+    return `<tr class="mtg"><td class="c">${x.id}</td><td class="nm">${esc(x.nama)}</td><td>${esc(x.short)}</td><td class="c">${fpc(p)}</td><td><span class="st ${st}">${icn[st]} ${st}</span></td><td class="${d&&d.penyebab?"":"em"}">${d&&d.penyebab?esc(d.penyebab):"belum diisi di Sheet"}</td><td class="${d&&d.rencana?"":"em"}">${d&&d.rencana?esc(d.rencana):"belum diisi di Sheet"}</td><td class="${d&&d.pic?"":"em"}">${d&&d.pic?esc(d.pic):"–"}</td><td class="${d&&d.waktu?"":"em"}">${d&&d.waktu?esc(d.waktu):"–"}</td></tr>`}).join(""):`<tr><td colspan="9" style="color:#6e6e73;padding:16px">Tidak ada risiko berstatus BAHAYA / WASPADA pada periode ini.</td></tr>`;
+  $("#p-ews").innerHTML=`<h1 class="pt">Status Mitigasi</h1><div class="ps">Early Warning System · deteksi potensi terjadinya risiko berdasarkan kinerja KPI${pm?` (perbandingan ${MON[pm-1]} → ${MON[m-1]})`:""} · <b>${cn.BAHAYA} bahaya, ${cn.WASPADA} waspada</b></div>
+  <div class="ewst">${["AMAN","WASPADA","BAHAYA"].map(k=>`<div class="tile ${k}"><div class="l" style="margin:0">${icn[k]} ${k}</div><div class="n">${cn[k]}</div><div class="none" style="margin-top:8px">${ds[k]}</div></div>`).join("")}</div>
+  <div class="card"><h2>Monitoring KPI & Status EWS — ${MON[m-1]}</h2><div class="hint">Status berdasarkan pencapaian KPI bulan berjalan terhadap target. Tren dibandingkan dengan ${pm?MON[pm-1]:"bulan sebelumnya"}.</div>
+  <div class="scroll"><table class="t"><thead><tr><th class="c">No.</th><th>Risiko</th><th>KPI</th><th class="c">Target</th><th class="c">Realisasi</th><th>Pencapaian ${pm?MON[pm-1]:"lalu"}</th><th>Pencapaian ${MON[m-1]}</th><th>Tren</th><th class="c">Level Residu</th><th>Status EWS</th><th>Rekomendasi</th></tr></thead><tbody>${body}</tbody></table></div></div>
+`;
+}
+
+/* ---------- charts ---------- */
+function lineChart(vals,labels,opt){ // vals: array of numbers|null
+  const W=760,H=240,L=44,Rr=14,T=16,Bm=30;const nums=vals.filter(v=>v!=null);
+  if(!nums.length)return `<div class="hint">Belum ada data.</div>`;
+  let hi=Math.max(...nums,opt.ref||0),lo=Math.min(...nums,opt.ref==null?hi:opt.ref);const step=(hi-lo)>140?40:20;
+  const mx=Math.ceil(hi/step)*step+(hi%step===0?step:0),mn=Math.max(0,Math.floor(lo/step)*step-(lo%step===0?step:0));
+  const X=i=>L+(W-L-Rr)*i/(vals.length-1),Y=v=>T+(H-T-Bm)*(1-(v-mn)/(mx-mn));
+  let g="";for(let v=mn;v<=mx;v+=step){g+=`<line x1="${L}" x2="${W-Rr}" y1="${Y(v)}" y2="${Y(v)}" stroke="#ececf1"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end" font-size="10" fill="#8e8e93">${v}${opt.unit||""}</text>`;}
+  if(opt.ref!=null)g+=`<line x1="${L}" x2="${W-Rr}" y1="${Y(opt.ref)}" y2="${Y(opt.ref)}" stroke="#34c759" stroke-dasharray="5 4"/><text x="${W-Rr}" y="${Y(opt.ref)-4}" text-anchor="end" font-size="10" fill="#248a3d">${opt.refLabel||""}</text>`;
+  let path="",seg=false;vals.forEach((v,i)=>{if(v==null){seg=false;return}path+=(seg?"L":"M")+X(i)+","+Y(v);seg=true;});
+  const pts=vals.map((v,i)=>v==null?"":`<circle cx="${X(i)}" cy="${Y(v)}" r="${i===opt.cur?6:4}" fill="${i===opt.cur?"#0071e3":"#fff"}" stroke="#0071e3" stroke-width="2"><title>${labels[i]}: ${Math.round(v*10)/10}${opt.unit||""}</title></circle>`).join("");
+  const xl=labels.map((l,i)=>`<text x="${X(i)}" y="${H-10}" text-anchor="middle" font-size="10.5" fill="${i===opt.cur?"#0071e3":"#8e8e93"}" font-weight="${i===opt.cur?700:400}">${l}</text>`).join("");
+  return `<svg class="ch" viewBox="0 0 ${W} ${H}">${g}<path d="${path}" fill="none" stroke="#0071e3" stroke-width="2.4"/>${pts}${xl}</svg>`;
+}
+function barChart(vals,labels,opt){ // risk score bars colored by level
+  const W=760,H=220,L=36,Rr=10,T=20,Bm=28,mx=25;const n=vals.length,bw=(W-L-Rr)/n;
+  const Y=v=>T+(H-T-Bm)*(1-v/mx);let g="";[5,10,15,20,25].forEach(v=>g+=`<line x1="${L}" x2="${W-Rr}" y1="${Y(v)}" y2="${Y(v)}" stroke="#ececf1"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end" font-size="10" fill="#8e8e93">${v}</text>`);
+  const bars=vals.map((v,i)=>{const x=L+i*bw+bw*.15,w=bw*.7;if(v==null)return `<rect x="${x}" y="${Y(0)-2}" width="${w}" height="2" rx="1" fill="#e5e5ea"/><text x="${x+w/2}" y="${H-10}" text-anchor="middle" font-size="10.5" fill="#c7c7cc">${labels[i]}</text>`;
+    const lv=lvOf(v),h=Math.max(3,Y(0)-Y(v));return `<rect x="${x}" y="${Y(v)}" width="${w}" height="${h}" rx="4" fill="${HMC[lv]}" ${i===opt.cur?'stroke="#1d1d1f" stroke-width="2.5"':""}><title>${labels[i]}: ${lv} (${v})</title></rect><text x="${x+w/2}" y="${Y(v)-5}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d1d1f">${v}</text><text x="${x+w/2}" y="${H-10}" text-anchor="middle" font-size="10.5" fill="${i===opt.cur?"#0071e3":"#8e8e93"}" font-weight="${i===opt.cur?700:400}">${labels[i]}</text>`}).join("");
+  return `<svg class="ch" viewBox="0 0 ${W} ${H}">${g}${bars}</svg>`;
+}
+
+/* ---------- Tren ---------- */
+
+const KD=[["Sangat Rendah","X ≤ 10% dari Batasan Risiko","Dampak sangat rendah yang dapat mengakibatkan kerusakan/ kerugian/ penurunan kurang dari 10% dari nilai Batasan Risiko",0,.10],["Rendah","10% < X ≤ 15% dari Batasan Risiko","Dampak rendah yang dapat mengakibatkan kerusakan/kerugian/penurunan 10%-15% dari nilai Batasan Risiko",.10,.15],["Moderat","15% < X ≤ 20% dari Batasan Risiko","Dampak kritis yang dapat mengakibatkan kerusakan/kerugian/penurunan 15%-20% dari nilai Batasan Risiko",.15,.20],["Tinggi","20% < X ≤ 25% dari Batasan Risiko","Dampak disruptif yang dapat mengakibatkan kerusakan/ kerugian/ penurunan 20%-25% dari nilai Batasan Risiko",.20,.25],["Sangat Tinggi","X > 25% dari Batasan Risiko","Dampak katastrofe yang dapat mengakibatkan kerusakan/ kerugian/ penurunan > 25% dari nilai Batasan Risiko",.25,null]];
+const KK=[["Sangat Jarang Terjadi","Jarang Terjadi","Bisa Terjadi","Sangat Mungkin Terjadi","Hampir Pasti Terjadi"],
+ ["Kemungkinan terjadi",["Risiko mungkin terjadi sangat jarang, paling banyak satu kali dalam setahun","Risiko mungkin terjadi hanya sekali dalam 6 bulan","Risiko pernah terjadi namun tidak sering, sekali dalam 4 bulan","Risiko pernah terjadi sekali dalam 2 bulan","Risiko pernah terjadi sekali dalam 1 bulan"]],
+ ["Frekuensi kejadian",["< 1 permil dari frekuensi kejadian / jumlah transaksi","Dari 1 permil s/d 1% dari frekuensi kejadian / jumlah transaksi","Diatas 1% s/d 5% dari frekuensi kejadian / jumlah transaksi","Diatas 5 s/d 10% dari frekuensi kejadian / jumlah transaksi","> 10% dari frekuensi kejadian / jumlah transaksi"]],
+ ["Persentase",["Probabilitas kejadian Risiko di bawah 20%","Probabilitas kejadian Risiko dari 20% sampai dengan 40%","Probabilitas kejadian Risiko antara 40% sampai dengan 60%","Probabilitas kejadian Risiko antara 60% sampai dengan 80%","Probabilitas kejadian Risiko antara 80% sampai dengan 100%"]]];
+function lvTxt(t){const m=String(t||"").match(/\((\d+)\)/);return m?lvCell(+m[1]):`<div class="lvc" style="background:#f2f2f7;color:#8e8e93">${esc(String(t||"–").replace(/\n/g," "))}</div>`;}
+function nfmt(v){if(v==null||isNaN(v))return"–";const a=Math.abs(v);let t=a>=100?v.toLocaleString("id-ID",{maximumFractionDigits:0}):a>=1?(Math.round(v*100)/100).toString():(+v.toPrecision(4)).toString();return t.replace(".",",");}
+function profTables(){
+  const B=((DATA.prof||{})[SELR]||{})[P];if(!B)return `<div class="hint">Data profil bulan ini belum tersedia di Sheet.</div>`;
+  const idx=Math.max(0,[6,7,8].indexOf(SELR)),mr=B.main[idx]||B.main[0]||[];
+  const mname=LAB[P-1].replace(/ \(.*\)/,"");
+  let h=`<div class="sec">Level Risiko & KRI — ${MON[P-1]}</div><div class="scroll"><table class="t nv"><thead><tr><th rowspan="2">No.</th><th rowspan="2" style="min-width:200px">Deskripsi Risiko</th><th colspan="3">Level Risiko</th><th rowspan="2">Perubahan</th><th colspan="3" class="kri">KRI</th></tr><tr><th>Inheren</th><th>Target</th><th>TW</th><th class="kri">Target</th><th class="kri">Realisasi</th><th class="kri">Pencapaian</th></tr></thead><tbody><tr><td class="c">${SELR}</td><td>${esc(mr[0]||"")}</td><td>${lvTxt(mr[1])}</td><td>${lvTxt(mr[2])}</td><td>${lvTxt(mr[3])}</td><td class="c" style="font-weight:700">${esc(mr[4]||"–")}</td><td class="c">${esc(mr[5]||"–")}</td><td class="c">${esc(mr[6]||"–")}</td><td class="c"><b>${esc(mr[7]||"–")}</b></td></tr></tbody></table></div>`;
+  if(B.real.length){h+=`<div class="sec">Realisasi level risiko</div><div class="scroll"><table class="t nv"><thead><tr><th rowspan="2">No.</th><th rowspan="2">Realisasi level risiko</th><th colspan="2">Tingkat Kemungkinan</th><th colspan="2">Tingkat Dampak</th><th colspan="2">Tingkat Risiko</th></tr><tr><th>Nilai</th><th>Skala</th><th>Nilai</th><th>Skala</th><th>Nilai</th><th>Skala</th></tr></thead><tbody>`+
+    B.real.map((r,i)=>{const lv=LV.find(l=>l===r[6]);return `<tr><td class="c">${i+1}</td><td>${esc(r[0])}</td><td class="c bl">${esc(r[1])}</td><td class="c bl">${esc(r[2])}</td><td class="c bl">${esc(r[3])}</td><td class="c bl">${esc(r[4])}</td><td class="c bl" style="background:#dbe8f7">${esc(r[5])}</td><td class="c" style="background:${lv?HMC[lv]:"#dbe8f7"};color:${lv&&dark(lv)?"#fff":"#1d1d1f"};font-weight:700">${esc(r[6])}</td></tr>`}).join("")+`</tbody></table></div>`;}
+  const cons=(title,hd,h2,rows)=>{if(!rows.length)return"";return `<div class="sec">${title}</div><div class="scroll"><table class="t nv bl2"><thead><tr>${hd.map((x,i)=>`<th${i===6?' style="min-width:280px"':""}>${esc(x)}</th>`).join("")}</tr><tr class="fm"><th></th>${h2.map(x=>`<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>`+rows.map(r=>`<tr>${r.map((x,i)=>i===0?`<td class="c"><b>${esc(x)}</b></td>`:i===6?`<td class="note">${esc(x)||"–"}</td>`:`<td class="c">${esc(x)||"–"}</td>`).join("")}</tr>`).join("")+`</tbody></table></div>`};
+  h+=cons("Pertimbangan Tingkat Kemungkinan",B.kh,B.kh2||[],B.k)+cons("Pertimbangan Tingkat Dampak",B.dh,B.dh2||[],B.d);
+  if(B.unit)h+=`<div class="hint" style="margin-top:8px;font-style:italic">* ${esc(B.unit)}</div>`;
+  const bt=pn(String(B.batas).replace(/\s/g,""));
+  if(B.crit.length&&bt!=null){h+=`<div class="sec">Kriteria Tingkat Dampak</div><div class="hint"><b style="color:#0071e3;font-size:15px">${nfmt(bt)}</b> &nbsp;<i>Batasan Risiko (Target) — diambil dari target KRI bulanan${B.unit?" ("+esc(B.unit)+")":""}</i></div><div class="scroll"><table class="t tq"><thead><tr><th class="c">Skala</th><th>Kriteria Dampak</th><th>Range Dampak Finansial</th><th>Deskripsi Dampak</th><th class="c">Rentang Nilai${B.unit?" ("+esc(B.unit.replace(/^dalam /,""))+")":""}</th><th class="c">% Batas</th></tr></thead><tbody>`+
+    KD.map((k,i)=>{const lo=bt*k[3],hi=k[4]==null?null:bt*k[4];const cur=(B.real[0]&&String(B.real[0][4])===String(i+1));return `<tr${cur?' style="background:#fff8d6"':""}><td class="c">${i+1}</td><td class="c">${k[0]}</td><td class="c" style="font-style:italic;font-size:12px">${k[1]}</td><td>${k[2]}</td><td class="c">${hi==null?"> "+nfmt(lo):nfmt(lo)+" – "+nfmt(hi)}</td><td class="c">${k[4]==null?"> 25%":(k[3]*100)+"–"+(k[4]*100)+"%"}</td></tr>`}).join("")+`</tbody></table></div>`;}
+  h+=`<div class="sec">Kriteria Tingkat Kemungkinan</div><div class="scroll"><table class="t tq"><thead><tr><th rowspan="2" class="c">Parameter</th><th colspan="5" class="c">Skala</th></tr><tr>${KK[0].map((x,i)=>`<th class="c">${i+1}<br>${x}</th>`).join("")}</tr></thead><tbody>`+KK.slice(1).map(r=>`<tr><td><b>${r[0]}</b></td>${r[1].map(x=>`<td style="font-size:12px">${x}</td>`).join("")}</tr>`).join("")+`</tbody></table></div>`;
+  return h;
+}
+function detBody(){
+  let body="";
+    const x=R.find(z=>z.id===SELR),cur=rowOf(P,SELR)||{};
+    const chips=`<div class="chips">${R.map(z=>`<button data-r="${z.id}" class="${z.id===SELR?"on":""}">${z.id}. ${esc(z.short)}</button>`).join("")}</div>`;
+    const lab=PERS.map(m=>SH[m-1]);
+    const sr=PERS.map(m=>{const r=rowOf(m,SELR);return r&&r.sr!=null?r.sr:null}),pcs=PERS.map(m=>{const r=rowOf(m,SELR);return r?pcOf(r):null});
+    const ci=PERS.indexOf(P);
+    const tb=PERS.map(m=>{const r=rowOf(m,SELR)||{};const p=pcOf(r),st=ewsStatus(p);return `<tr${m===P?' style="background:#f0f6ff"':""}><td>${LAB[m-1]}</td><td class="c">${esc(r.tg)||"–"}</td><td class="c">${esc(r.re)||"–"}</td><td class="c">${fpc(p)}</td><td><span class="st ${st}">${st==="NA"?"–":st}</span></td><td>${lvCell(r.si)}</td><td>${lvCell(r.st)}</td><td>${lvCell(r.sr)}</td><td class="c">${esc(r.ch)||"–"}</td></tr>`}).join("");
+    body=`<div class="card"><h2>${x.id} · ${esc(x.short)}</h2><div class="hint">${esc(x.nama)} · satuan ${esc(x.satuan)}</div>
+    <div class="kv"><div class="b"><h4>Inheren</h4>${lvChip(lvOf(cur.si),cur.si)}</div><div class="b"><h4>Target Residu</h4>${lvChip(lvOf(cur.st),cur.st)}</div><div class="b"><h4>Residu (aktual) — ${MON[P-1]}</h4>${lvChip(lvOf(cur.sr),cur.sr)}<div class="sub">Perubahan: ${esc(cur.ch)||"–"}</div></div><div class="b"><h4>Pencapaian KPI</h4><span class="pill" style="--cb:${{AMAN:"#def0e5",WASPADA:"#fff1c9",BAHAYA:"#fde3e3",NA:"#eee"}[ewsStatus(pcOf(cur))]};--cc:${{AMAN:"#34c759",WASPADA:"#ffcc00",BAHAYA:"#ff3b30",NA:"#aaa"}[ewsStatus(pcOf(cur))]}">${ewsStatus(pcOf(cur))==="NA"?"–":ewsStatus(pcOf(cur))} <b>${fpc(pcOf(cur))}</b></span><div class="sub">Target ${esc(cur.tg)||"–"} · Realisasi ${esc(cur.re)||"–"}</div></div></div>
+    ${miniMap()}<div class="chtt">Tren skala risiko residu per bulan</div>${barChart(sr,lab,{cur:ci})}
+    <div class="chtt" style="margin-top:14px">Tren pencapaian KPI per bulan (%)</div>${lineChart(pcs.map(v=>v==null?null:Math.max(v,-0)),lab,{cur:ci,unit:"%",ref:100,refLabel:"target 100%"})}
+    <div class="sec">Realisasi level risiko per bulan</div><div class="scroll"><table class="t"><thead><tr><th>Periode</th><th class="c">Target KPI</th><th class="c">Realisasi KPI</th><th class="c">Pencapaian</th><th>Status</th><th class="c">Inheren</th><th class="c">Target</th><th class="c">Residu</th><th class="c">Perubahan</th></tr></thead><tbody>${tb}</tbody></table></div>${profTables()}</div>`;
+  return body;
+}
+function mxBody(){
+  let body="";
+    const hd=PERS.map(m=>`<th class="c ${m===P?"cur":""}">${SH[m-1]}</th>`).join("");
+    const rows=R.map(x=>`<tr><td class="c">${x.id}</td><td class="nmm">${esc(x.short)}</td><td class="cc">${(()=>{const r=rowOf(P,x.id)||{};return `<span class="cl2" style="background:${HMC[lvOf(r.si)]||"#eee"};color:${dark(lvOf(r.si)||"")?"#fff":"#1d1d1f"}">${r.si??"–"}</span>`})()}</td>`+
+      PERS.map(m=>{const r=rowOf(m,x.id)||{};const lv=lvOf(r.sr);return `<td class="cc"><span class="cl2" title="${esc(x.short)} · ${MON[m-1]}: ${lv||"–"}" style="background:${lv?HMC[lv]:"#f2f2f7"};color:${lv&&dark(lv)?"#fff":"#1d1d1f"};${m===P?"outline:2.5px solid #1d1d1f;outline-offset:1px":""}">${r.sr==null?"–":r.sr}</span></td>`}).join("")+`</tr>`).join("");
+    body=`<div class="card"><h2>Matriks Level Risiko Residu per Bulan</h2><div class="hint">Skor risiko residu tiap bulan; warna mengikuti level risiko. Bulan terpilih diberi bingkai. Klik baris untuk membuka detail risiko.</div>
+    <div class="scroll"><table class="t mx"><thead><tr><th class="c">No.</th><th>Risiko</th><th class="c">Inheren</th>${hd}</tr></thead><tbody>${rows}</tbody></table></div>
+    <div class="leg">${LV.map(l=>`<span class="chip" style="--cb:${LCB[l]};--cc:${SOLID[l]}">${l}</span>`).join("")}</div></div>`;
+  return body;
+}
+
+let PSUB="peta";
+function pageP1(){
+  const pills=`<div class="pills"><button data-s="peta" class="${PSUB==="peta"?"on":""}">Peta Risiko</button><button data-s="profil" class="${PSUB==="profil"?"on":""}">Profil Risiko</button></div>`;
+  if(PSUB==="peta"){pagePeta();$("#p-peta").insertAdjacentHTML("beforeend",mxBody());
+    $("#p-peta .ps").insertAdjacentHTML("afterend",pills);
+    $("#p-peta").querySelectorAll(".mx tbody tr").forEach((t,i)=>{t.style.cursor="pointer";t.onclick=()=>{SELR=R[i].id;PSUB="profil";pageP1();window.scrollTo(0,0)}});}
+  else{
+    if(!SELR)SELR=1;
+    $("#p-peta").innerHTML=`<h1 class="pt">Profil Risiko</h1><div class="ps">Detail tiap risiko · Periode ${perLabel(P)}</div>${pills}<div class="chips" id="rbar">${R.map(z=>`<button data-r="${z.id}" class="${z.id===SELR?"on":""}">${z.id}. ${esc(z.short)}</button>`).join("")}</div>${detBody()}`;
+    $("#rbar").querySelectorAll("button").forEach(b=>b.onclick=()=>{SELR=+b.dataset.r;pageP1();});
+  }
+  $("#p-peta .pills").querySelectorAll("button").forEach(b=>b.onclick=()=>{PSUB=b.dataset.s;pageP1();});
+}
+let SUBR="peta",MF="all";
+function miniMap(){
+  const r=rowOf(P,SELR)||{};let h=`<div class="chtt">Posisi pada peta risiko — ${MON[P-1]}</div><div class="mini">`;
+  [["E",5],["D",4],["C",3],["B",2],["A",1]].forEach(([k])=>{for(let d=1;d<=5;d++){const z=DATA.skala.find(q=>q.k===k&&q.d===d);
+    const dots=[["inh",r.si,"#7c4dff","I"],["tgt",r.st,"#0a84ff","T"],["res",r.sr,"#111827","R"]].filter(o=>o[1]===z.s).map(o=>`<i style="background:${o[2]}" title="${{inh:"Inheren",tgt:"Target",res:"Residu"}[o[0]]}">${o[3]}</i>`).join("");
+    h+=`<div style="background:${HMC[z.lv]};color:${dark(z.lv)?"#fff":"#333"}"><span>${z.s}</span>${dots}</div>`;}});
+  return h+`</div><div class="lrow" style="margin:8px 0 4px;font-size:12.5px;color:#6e6e73"><span><i class="mk" style="background:#7c4dff"></i>I = Inheren</span><span><i class="mk" style="background:#0a84ff"></i>T = Target</span><span><i class="mk" style="background:#111827"></i>R = Residu</span><span>Sumbu: kemungkinan A–E (bawah–atas) × dampak 1–5</span></div>`;
+}
+function pageRisk(){SUBR="mit";
+  const pills=`<div class="pills"><button data-s="peta" class="${SUBR==="peta"?"on":""}">1. Peta Risiko</button><button data-s="mit" class="${SUBR==="mit"?"on":""}">2. Status Mitigasi</button></div>`;
+  let body="";
+  if(SUBR==="peta"){ body=detBody(); }
+  else {
+    const icn={AMAN:"🟢",WASPADA:"🟡",BAHAYA:"🔴"},mt=DATA.mit,isNov=(P===11);
+    const all=R.map(x=>{const r=rowOf(P,x.id)||{},p=pcOf(r);return {x,r,p,st:ewsStatus(p),d:isNov?mt.find(z=>z.kpi===x.short):null}});
+    const cn={all:all.length,BAHAYA:0,WASPADA:0,AMAN:0};all.forEach(o=>{if(cn[o.st]!=null)cn[o.st]++});
+    const list=all.filter(o=>MF==="all"||o.st===MF);
+    const f=[["all","Semua"],["BAHAYA","🔴 Bahaya"],["WASPADA","🟡 Waspada"],["AMAN","🟢 Aman"]].map(([k,t])=>`<button data-f="${k}" class="${MF===k?"on":""}">${t} (${cn[k]})</button>`).join("");
+    const em=v=>v?esc(v):`<span class="em">belum diisi</span>`;
+    const rows=list.map(({x,r,p,st,d})=>`<tr class="mtg"><td class="c">${x.id}</td><td class="nm">${esc(x.nama)}<div style="font-size:11px;color:#8e8e93">${esc(x.short)}</div></td><td class="c">${fpc(p)}</td><td><span class="st ${st}">${st==="NA"?"–":icn[st]+" "+st}</span></td><td>${lvCell(r.sr)}</td><td>${st==="AMAN"?'<span class="em">tidak perlu mitigasi</span>':em(d&&d.penyebab)}</td><td>${st==="AMAN"?'<span class="em">–</span>':em(d&&d.rencana)}</td><td>${st==="AMAN"?"–":em(d&&d.pic)}</td><td>${st==="AMAN"?"–":em(d&&d.waktu)}</td></tr>`).join("")||`<tr><td colspan="9" style="padding:16px;color:#6e6e73">Tidak ada risiko pada filter ini.</td></tr>`;
+    body=`<div class="card"><h2>Status Mitigasi Risiko — ${MON[P-1]}</h2><div class="hint">Status mengikuti pencapaian KPI (AMAN ≥100%, WASPADA 96–&lt;100%, BAHAYA &lt;96%). Penyebab, rencana mitigasi, PIC, dan target waktu diambil dari tab HTML_Mitigasi pada Google Sheet.</div>
+    <div class="chips">${f}</div><div class="scroll"><table class="t"><thead><tr><th class="c">No.</th><th>Risiko</th><th class="c">Pencapaian</th><th>Status</th><th class="c">Level Residu</th><th>Penyebab</th><th>Rencana Mitigasi</th><th>PIC</th><th>Target Waktu</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+  }
+  $("#p-risk").innerHTML=body;
+  $("#p-risk").querySelectorAll(".chips button[data-f]").forEach(b=>b.onclick=()=>{MF=b.dataset.f;pageRisk()});
+}
+
+/* ---------- KPI ---------- */
+function trChart(t,r,ms){
+  const W=760,H=250,L=54,Rr=14,T=30,Bm=30;const all=[...t,...r].filter(v=>v!=null);if(!all.length)return"";
+  let hi=Math.max(...all),lo=Math.min(0,...all);const raw=(hi-lo)/4,pw=Math.pow(10,Math.floor(Math.log10(raw||1)));const step=[1,2,2.5,5,10].map(f=>f*pw).find(v=>v>=raw)||raw;
+  const mx=Math.ceil(hi/step)*step,mn=Math.floor(lo/step)*step;
+  const X=i=>L+(W-L-Rr)*i/(t.length-1),Y=v=>T+(H-T-Bm)*(1-(v-mn)/(mx-mn));
+  const fm=v=>Math.abs(v)>=1000?Math.round(v).toLocaleString("id-ID"):(Math.round(v*100)/100).toString().replace(".",",");
+  let g="";for(let v=mn;v<=mx+step/1e6;v+=step){g+=`<line x1="${L}" x2="${W-Rr}" y1="${Y(v)}" y2="${Y(v)}" stroke="#ececf1"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end" font-size="10" fill="#8e8e93">${fm(v)}</text>`;}
+  const mk=(a,c,dash)=>{let p="",s=false;a.forEach((v,i)=>{if(v==null){s=false;return}p+=(s?"L":"M")+X(i)+","+Y(v);s=true});return `<path d="${p}" fill="none" stroke="${c}" stroke-width="2.4" ${dash?'stroke-dasharray="6 4"':""}/>`+a.map((v,i)=>v==null?"":`<circle cx="${X(i)}" cy="${Y(v)}" r="3.5" fill="${c}"><title>${SH[i]}: ${fm(v)}</title></circle>`).join("")};
+  const xl=ms.map((m,i)=>`<text x="${X(i)}" y="${H-10}" text-anchor="middle" font-size="10.5" fill="${m===P?"#0071e3":"#8e8e93"}" font-weight="${m===P?700:400}">${SH[m-1]}</text>`).join("");
+  return `<svg class="ch" viewBox="0 0 ${W} ${H}">${g}${mk(t,"#8e8e93",true)}${mk(r,"#0071e3",false)}${xl}<g font-size="11"><line x1="${L}" x2="${L+22}" y1="8" y2="8" stroke="#8e8e93" stroke-width="2.4" stroke-dasharray="6 4"/><text x="${L+28}" y="12" fill="#6e6e73">Target</text><line x1="${L+80}" x2="${L+102}" y1="8" y2="8" stroke="#0071e3" stroke-width="2.4"/><text x="${L+108}" y="12" fill="#6e6e73">Realisasi</text></g></svg>`;
+}
+
+/* ---------- main ---------- */
+function render(){
+  const on=PAGE==="peta"?["p-peta"]:["p-ews","p-risk"];
+  document.querySelectorAll(".page").forEach(p=>p.classList.toggle("on",on.includes(p.id)));
+  renderNav();
+  if(PAGE==="peta")pageP1();else{pageEws();pageRisk();}
+}
+$("#per").innerHTML=PERS.map(m=>`<option value="${m}">${LAB[m-1].replace(" (TW I)","").replace(" (TW II)","")} 2026</option>`).join("");
+$("#per").value=P;
+$("#per").onchange=e=>{P=+e.target.value;render()};
+$("#src").textContent="Sumber: Google Sheet "+DATA.src;
+$("#hamb").onclick=()=>document.body.classList.toggle("menu-open");
+render();
+</script>
+</body>
+</html>
