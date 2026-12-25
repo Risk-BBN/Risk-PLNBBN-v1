@@ -280,7 +280,6 @@ table.hdt .sat{font-weight:400;color:#6e6e73}
 /* lebih lebar + kolom kriteria rapi */
 .content{max-width:1280px}.side{padding-left:max(22px,calc((100vw - 1280px)/2 + 22px));padding-right:max(22px,calc((100vw - 1280px)/2 + 22px))}
 table.tq{table-layout:auto}table.tq th,table.tq td{padding:11px 14px}
-table.tq td:nth-last-child(2),table.tq th:nth-last-child(2){white-space:nowrap}
 table.tq.dm td:nth-child(5),table.tq.dm th:nth-child(5){width:150px;white-space:nowrap}table.tq.dm td:nth-child(3),table.tq.dm th:nth-child(3){min-width:125px}table.tq.dm td:nth-child(4){min-width:230px}
 table.tq.dm td:nth-child(6),table.tq.dm th:nth-child(6){width:90px;white-space:nowrap}
 table.tq.km td:last-child,table.tq.km th:last-child{width:150px;white-space:nowrap}
@@ -293,6 +292,26 @@ table.tq td:nth-child(2){min-width:110px}
 .hdc .idb{min-width:30px;height:30px;padding:0 10px;border-radius:999px;background:#1d1d1f;color:#fff;font-size:14px;font-weight:600;display:inline-flex;align-items:center;justify-content:center}
 .hdc .tg{font-size:13.5px;font-weight:600;border-radius:999px;padding:5px 13px;background:#f2f2f7;color:#6e6e73}.hdc .tg.b{background:#e8f2ff;color:#0071e3}
 @media(max-width:600px){.hdc{padding:2px 14px}.hdc .hr{grid-template-columns:1fr;gap:5px;padding:11px 0}}
+.mapgrid{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:24px}
+.mapgrid>div:last-child{position:sticky;top:64px}
+.legp{background:#fff;border-radius:18px;padding:18px 20px;margin-top:14px}
+.legp .leg{gap:6px}.legp .lrow{margin-top:10px}
+.legp .lrow b,.legp>div:first-child{font-size:14px}
+.tile{padding:18px 18px 16px;border-radius:24px}.tile .n{font-size:44px}.tile .l{font-size:15px}
+.hintbox{background:#fff;border:0;border-radius:18px;padding:16px 18px;font-size:14px;line-height:1.45}
+.info{border-radius:18px}
+.sumtbl{margin-top:34px}.sumtbl h3{font-size:24px}
+table.tq.km td:nth-child(3),table.tq.km th:nth-child(3){min-width:170px}
+table.tq.km td:nth-child(2),table.tq.km th:nth-child(2){min-width:120px}
+table.tq.km td:nth-child(5),table.tq.km th:nth-child(5){width:120px;white-space:nowrap}
+table.tq.km td:nth-child(4){min-width:190px}
+@media(max-width:960px){.mapgrid>div:last-child{position:static}}
+table.tq.km th,table.tq.km td{padding:10px 10px}
+table.tq.km td:nth-child(1),table.tq.km th:nth-child(1){width:56px}
+table.tq.km td:nth-child(2),table.tq.km th:nth-child(2){min-width:105px}
+table.tq.km td:nth-child(3),table.tq.km th:nth-child(3){min-width:150px}
+table.tq.km td:nth-child(4){min-width:160px}
+table.tq.km td:nth-child(5),table.tq.km th:nth-child(5){width:110px}
 </style>
 </head>
 <body>
@@ -401,12 +420,13 @@ function pagePeta(){
   <div class="card"><h2>Peta Risiko<span class="r">Dekatkan kursor ke nomor risiko untuk melihat rincian dan arah benang</span></h2>
    <div class="mapgrid"><div><div class="hmw"><div class="hmrel" id="hmrel">${hm}<svg class="ovl" id="ovl"></svg></div></div></div>
    <div><div class="info" id="info"></div><div class="hintbox">Arahkan kursor ke sebuah titik pada peta untuk melihat nama risiko, level inheren, target, dan residu.</div>
-   </div></div>
-   <div class="sumtbl"><h3>Ringkasan Pemantauan – ${MON[m-1]}</h3>${tbl}</div>
-   <div class="card" style="margin:16px 0 0;background:#f5f5f7"><div style="font-weight:700;margin-bottom:8px">Warna sel</div><div class="leg" style="margin:0 0 12px">${leg}</div>
+   <div class="legp"><div style="font-weight:700;margin-bottom:8px">Warna sel</div><div class="leg" style="margin:0 0 12px">${leg}</div>
    <div class="lrow"><b style="min-width:70px">Lapisan</b>
      <label><input type="checkbox" data-l="inh" ${LAYERS.inh?"checked":""}> Inheren</label><label><input type="checkbox" data-l="tgt" ${LAYERS.tgt?"checked":""}> Target</label><label><input type="checkbox" data-l="res" ${LAYERS.res?"checked":""}> Residu</label></div>
-   <div class="lrow"><b style="min-width:70px">Titik</b><span class="k" style="display:inline-flex;gap:6px;align-items:center;color:#6e6e73"><i style="width:17px;height:17px;border-radius:50%;background:#00b0f0;display:inline-block"></i>Inheren</span><span style="display:inline-flex;gap:6px;align-items:center;color:#6e6e73"><i style="width:17px;height:17px;border-radius:50%;background:#7030a0;display:inline-block"></i>Target</span><span style="display:inline-flex;gap:6px;align-items:center;color:#6e6e73"><i style="width:17px;height:17px;border-radius:50%;background:#fff;border:1.6px solid #1d1d1f;display:inline-block"></i>Residu (aktual)</span></div></div></div>`;
+   <div class="lrow"><b style="min-width:70px">Titik</b><span class="k" style="display:inline-flex;gap:6px;align-items:center;color:#6e6e73"><i style="width:17px;height:17px;border-radius:50%;background:#00b0f0;display:inline-block"></i>Inheren</span><span style="display:inline-flex;gap:6px;align-items:center;color:#6e6e73"><i style="width:17px;height:17px;border-radius:50%;background:#7030a0;display:inline-block"></i>Target</span><span style="display:inline-flex;gap:6px;align-items:center;color:#6e6e73"><i style="width:17px;height:17px;border-radius:50%;background:#fff;border:1.6px solid #1d1d1f;display:inline-block"></i>Residu (aktual)</span></div></div>
+   </div></div>
+   <div class="sumtbl"><h3>Ringkasan Pemantauan – ${MON[m-1]}</h3>${tbl}</div>
+  </div>`;
   $("#p-peta").querySelectorAll("input[data-l]").forEach(c=>c.onchange=()=>{LAYERS[c.dataset.l]=c.checked;pageP1();});
   const rel=$("#hmrel");
   function pos(i,key){const b=rel.getBoundingClientRect();const el=[...rel.querySelectorAll(`.dot[data-i="${i}"][data-k="${key}"]`)][0];if(el){const a=el.getBoundingClientRect();return [a.left-b.left+a.width/2,a.top-b.top+a.height/2];}
