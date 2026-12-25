@@ -312,6 +312,7 @@ table.tq.km td:nth-child(2),table.tq.km th:nth-child(2){min-width:105px}
 table.tq.km td:nth-child(3),table.tq.km th:nth-child(3){min-width:150px}
 table.tq.km td:nth-child(4){min-width:160px}
 table.tq.km td:nth-child(5),table.tq.km th:nth-child(5){width:110px}
+.rd{font-size:13px;color:#3a3a3c;background:#f5f5f7;border-radius:12px;padding:9px 12px;margin:0 0 6px;line-height:1.45;min-height:22px}.rd b{font-weight:600;color:#1d1d1f}
 </style>
 </head>
 <body>
@@ -482,7 +483,7 @@ function pageEws(){
 
 /* ---------- charts ---------- */
 function lineChart(vals,labels,opt){ // vals: array of numbers|null
-  const W=opt.W||760,H=opt.H||240,L=44,Rr=14,T=16,Bm=30;const nums=vals.filter(v=>v!=null);
+  const W=opt.W||760,H=opt.H||240,L=44,Rr=14,T=22,Bm=opt.sub?48:30;const nums=vals.filter(v=>v!=null);
   if(!nums.length)return `<div class="hint">Belum ada data.</div>`;
   let hi=Math.max(...nums,opt.ref||0),lo=Math.min(...nums,opt.ref==null?hi:opt.ref);const step=(hi-lo)>140?40:20;
   let mx=Math.ceil(hi/step)*step+(hi%step===0?step:0);const mn=Math.max(0,Math.floor(lo/step)*step-(lo%step===0?step:0));if(opt.max!=null)mx=opt.max;
@@ -491,9 +492,9 @@ function lineChart(vals,labels,opt){ // vals: array of numbers|null
   if(opt.ref!=null)g+=`<line x1="${L}" x2="${W-Rr}" y1="${Y(opt.ref)}" y2="${Y(opt.ref)}" stroke="#34c759" stroke-dasharray="5 4"/><text x="${W-Rr}" y="${Y(opt.ref)-4}" text-anchor="end" font-size="10" fill="#248a3d">${opt.refLabel||""}</text>`;
   let path="",seg=false;vals.forEach((v,i)=>{if(v==null){seg=false;return}path+=(seg?"L":"M")+X(i)+","+Y(v);seg=true;});
   const pts=vals.map((v,i)=>v==null?"":`<circle cx="${X(i)}" cy="${Y(v)}" r="${i===opt.cur?6:4}" fill="${i===opt.cur?"#0071e3":"#fff"}" stroke="#0071e3" stroke-width="2"><title>${labels[i]}: ${Math.round(((opt.raw||vals)[i])*10)/10}${opt.unit||""}</title></circle>`).join("");
-  const xl=labels.map((l,i)=>`<text x="${X(i)}" y="${H-10}" text-anchor="middle" font-size="10.5" fill="${i===opt.cur?"#0071e3":"#8e8e93"}" font-weight="${i===opt.cur?700:400}">${l}</text>`).join("");
+  const xl=labels.map((l,i)=>`<text x="${X(i)}" y="${opt.sub?H-26:H-10}" text-anchor="middle" font-size="10.5" fill="${i===opt.cur?"#0071e3":"#8e8e93"}" font-weight="${i===opt.cur?700:400}">${l}</text>`+(opt.sub?`<text x="${X(i)}" y="${H-10}" text-anchor="middle" font-size="9.5" fill="${i===opt.cur?"#0071e3":"#6e6e73"}" font-weight="${i===opt.cur?700:500}">${opt.sub[i]||"–"}</text>`:"")).join("")+(opt.sub?`<text x="${L-6}" y="${H-10}" text-anchor="end" font-size="9" fill="#8e8e93">${opt.subTitle||""}</text>`:"")+(opt.lbl?vals.map((v,i)=>v==null?"":`<text x="${X(i)}" y="${Y(v)-10}" text-anchor="middle" font-size="9.5" font-weight="700" fill="${i===opt.cur?"#0071e3":"#1d1d1f"}">${Math.round((opt.raw||vals)[i])}%</text>`).join(""):"");
   const cw=(W-L-Rr)/Math.max(1,vals.length-1);
-  const hit=opt.pick?vals.map((v,i)=>`<rect class="hit" data-m="${opt.pick[i]}" x="${X(i)-cw/2}" y="0" width="${cw}" height="${H}" fill="transparent"><title>${labels[i]}: ${v==null?"–":(Math.round(((opt.raw||vals)[i])*10)/10)+(opt.unit||"")} · klik untuk membuka periode</title></rect>`).join(""):"";
+  const hit=opt.pick?vals.map((v,i)=>`<rect class="hit" data-m="${opt.pick[i]}"${opt.rd?` data-rd="${String(opt.rd[i]).replace(/"/g,"&quot;")}"`:""} x="${X(i)-cw/2}" y="0" width="${cw}" height="${H}" fill="transparent"><title>${labels[i]}: ${v==null?"–":(Math.round(((opt.raw||vals)[i])*10)/10)+(opt.unit||"")} · klik untuk membuka periode</title></rect>`).join(""):"";
   return `<svg class="ch" viewBox="0 0 ${W} ${H}">${g}<path d="${path}" fill="none" stroke="#0071e3" stroke-width="2.4"/>${pts}${xl}${hit}</svg>`;
 }
 function barChart(vals,labels,opt){ // risk score bars colored by level
@@ -571,14 +572,18 @@ function detBody(){
   const sr=PERS.map(m=>{const r=rowOf(m,SELR);return r&&r.sr!=null?r.sr:null}),pcs=PERS.map(m=>{const r=rowOf(m,SELR);return r?pcOf(r):null});
   const ci=PERS.indexOf(P),pc=pcOf(cur),es=ewsStatus(pc),ix=R.findIndex(z=>z.id===SELR);
   const tb=PERS.map(m=>{const r=rowOf(m,SELR)||{};const p=pcOf(r),st=ewsStatus(p);return `<tr data-m="${m}"${m===P?' class="cur"':""}><td>${LAB[m-1]}</td><td class="c">${esc(r.tg)||"–"}</td><td class="c">${esc(r.re)||"–"}</td><td class="c">${fpc(p)}</td><td><span class="st ${st}">${st==="NA"?"–":st}</span></td><td>${lvCell(r.si)}</td><td>${lvCell(r.st)}</td><td>${lvCell(r.sr)}</td><td class="c">${esc(r.ch)||"–"}</td></tr>`}).join("");
-  const chart=CHT==="sr"?barChart(sr,lab,{cur:ci,pick:PERS,W:460,H:340}):lineChart(pcs.map(v=>v==null?null:Math.min(Math.max(v,0),KCAP)),lab,{cur:ci,unit:"%",ref:100,refLabel:"target 100%",pick:PERS,W:460,H:340,max:KCAP,raw:pcs});
+  const un=sa=>{sa=String(sa||"");return sa==="Persen"?"%":/^(Hari|Triliun)$/.test(sa)?" "+sa.toLowerCase():sa?" "+sa:""};
+  const fv=t=>{const n=pn(String(t==null?"":t).replace(/,/g,""));return n==null?(t||"–"):nfmt(n)};
+  const rrows=PERS.map(m=>rowOf(m,SELR)||{});
+  const subv=rrows.map(r=>fv(r.re)),rdv=PERS.map((m,i)=>{const r=rrows[i],p=pcOf(r);return `<b>${LAB[m-1].replace(/ \(.*\)/,"")} 2026</b> · Capaian <b>${fpc(p)}</b> · Realisasi <b>${fv(r.re)}${un(x.satuan)}</b> · Target ${fv(r.tg)}${un(x.satuan)}`});
+  const chart=CHT==="sr"?barChart(sr,lab,{cur:ci,pick:PERS,W:460,H:340}):lineChart(pcs.map(v=>v==null?null:Math.min(Math.max(v,0),KCAP)),lab,{cur:ci,unit:"%",ref:100,refLabel:"target 100%",pick:PERS,W:460,H:350,max:KCAP,raw:pcs,sub:subv,subTitle:"",lbl:true,rd:rdv});
   return `<div class="card"><div class="dh"><div><div class="eb">Risiko ${x.id} dari ${R.length}</div><h2>${esc(x.short)}</h2></div>
     <div class="dnav"><span class="st ${es}">${es==="NA"?"–":es}</span><button data-nav="-1" aria-label="Risiko sebelumnya" ${ix<=0?"disabled":""}>‹</button><button data-nav="1" aria-label="Risiko berikutnya" ${ix>=R.length-1?"disabled":""}>›</button></div></div>
     ${hdrTbl(x)}<div class="st4">${st3("Inheren",cur.si)}${st3("Target Residu",cur.st,"","tgt")}${st3("Residu aktual · "+SH[P-1],cur.sr,`<div class="sb">Perubahan: ${chgTxt(cur.ch)}</div>`,"res")}
       <div class="st3 kp" style="--ac:${ESCOL[es]}"><div class="lb">Pencapaian KPI</div><div class="sc" style="color:${ESTX[es]}">${fpc(pc)}</div><div class="lv"><i style="background:${ESCOL[es]}"></i>${es==="NA"?"–":es}</div><div class="sb">Target ${esc(cur.tg)||"–"} · Realisasi ${esc(cur.re)||"–"}</div></div></div>
     <div class="pfm"><div class="pane"><h3>Posisi pada peta risiko</h3>${miniMap()}</div>
-      <div class="pane"><div class="ph"><h3>Tren per bulan</h3><div class="seg"><button data-c="sr" class="${CHT==="sr"?"on":""}">Skala risiko</button><button data-c="kpi" class="${CHT==="kpi"?"on":""}">Pencapaian KPI</button></div></div>${chart}<div class="hint" style="margin:6px 0 0;font-size:12px">Klik bulan pada grafik untuk berpindah periode.${CHT==="kpi"?" Sumbu dibatasi maks "+KCAP+"%.":""}</div></div></div>
-    ${acc("Realisasi level risiko per bulan",`<div class="scroll"><table class="t mo"><thead><tr><th>Periode</th><th class="c">Target KPI</th><th class="c">Realisasi KPI</th><th class="c">Pencapaian</th><th>Status</th><th class="c">Inheren</th><th class="c">Target</th><th class="c">Residu</th><th class="c">Perubahan</th></tr></thead><tbody>${tb}</tbody></table></div>`,true)}${profTables()}</div>`;
+      <div class="pane"><div class="ph"><h3>Tren per bulan</h3><div class="seg"><button data-c="sr" class="${CHT==="sr"?"on":""}">Skala risiko</button><button data-c="kpi" class="${CHT==="kpi"?"on":""}">Pencapaian KPI</button></div></div>${CHT==="kpi"?`<div class="rd" id="rd" data-def="${rdv[ci]?rdv[ci].replace(/"/g,"&quot;"):""}">${rdv[ci]||""}</div>`:""}${chart}<div class="hint" style="margin:6px 0 0;font-size:12px">Klik bulan pada grafik untuk berpindah periode.${CHT==="kpi"?" Sumbu dibatasi maks "+KCAP+"%. Angka di bawah bulan = realisasi KPI ("+(x.satuan||"-")+").":""}</div></div></div>
+    ${profTables()}</div>`;
 }
 function mxBody(){
   let body="";
@@ -616,6 +621,7 @@ function pageP1(){
     const tg=t=>{TH=TH===t?null:t;root.querySelectorAll(".st3.clk").forEach(e=>e.classList.toggle("act",e.dataset.th===TH));drawThread();};
     root.querySelectorAll(".st3.clk").forEach(e=>{e.onclick=()=>tg(e.dataset.th);e.onkeydown=ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();tg(e.dataset.th)}}});
     drawThread();
+    const rd=root.querySelector("#rd");if(rd)root.querySelectorAll(".hit[data-rd]").forEach(h=>{h.onmouseenter=()=>{rd.innerHTML=h.dataset.rd};h.onmouseleave=()=>{rd.innerHTML=rd.dataset.def}});
     const on=root.querySelector(".pli.on");if(on&&on.scrollIntoView)on.scrollIntoView({block:"nearest",inline:"center"});
   }
   $("#p-peta .pills").querySelectorAll("button").forEach(b=>b.onclick=()=>{PSUB=b.dataset.s;pageP1();});
