@@ -212,6 +212,60 @@ table.nv.sm td.no{font-weight:700;background:#fafafc}
 table.nv.sm td.dsc{text-align:left;line-height:1.35;background:#fff}
 table.nv.sm td.lvc{text-align:center;font-weight:700;font-size:12.5px;white-space:nowrap}table.nv.sm td.lvc.sk{width:58px;font-size:14px}
 .sumtbl table.t.nv.sm{width:100%;border-collapse:collapse;table-layout:fixed;border-spacing:0}table.t.nv.sm td,table.t.nv.sm th{border-radius:0}.sumtbl table.nv.sm th:nth-child(1){width:54px}.sumtbl table.nv.sm tr.fm2 th{font-style:normal}.hmw{border:0!important;border-radius:0!important;overflow:visible!important;background:transparent!important}
+
+/* ===== Profil Risiko: master-detail ===== */
+.pf{display:grid;grid-template-columns:250px minmax(0,1fr);gap:20px;align-items:start}
+.pfd{min-width:0;scroll-margin-top:60px}.pfd .card{margin-bottom:0;animation:rise .4s var(--ease) both}
+.pfl{position:sticky;top:60px;background:#f5f5f7;border-radius:24px;padding:10px;display:flex;flex-direction:column;gap:2px}
+.pfl .cap{font-size:11.5px;color:#86868b;padding:8px 10px 6px;line-height:1.35}.pfl .cap.kb{padding-top:10px}
+.pli{font:inherit;display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:transparent;border-radius:14px;padding:8px 10px;cursor:pointer;color:#1d1d1f;transition:background .2s var(--ease),box-shadow .2s var(--ease)}
+.pli:hover{background:#ececf0}.pli.on{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.1)}
+.pli .pn{flex:none;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;border:1px solid rgba(0,0,0,.12)}
+.pli .nm{flex:1;min-width:0;font-size:14px;font-weight:500;line-height:1.2}.pli.on .nm{font-weight:600}
+.pli .pc{font-size:11.5px;font-weight:600;white-space:nowrap}
+.dh{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:18px}
+.dh .eb{font-size:12px;font-weight:600;color:#86868b;text-transform:uppercase;letter-spacing:.07em;margin-bottom:4px}
+.dh h2{margin:0 0 4px}.dh .hint{margin:0}
+.dnav{display:flex;align-items:center;gap:8px;flex:none;padding-top:4px}
+.dnav button{width:34px;height:34px;border-radius:50%;border:0;background:#fff;font:inherit;font-size:20px;line-height:1;cursor:pointer;color:#1d1d1f;box-shadow:0 1px 2px rgba(0,0,0,.1);transition:background .2s var(--ease),transform .2s var(--ease)}
+.dnav button:hover:not(:disabled){background:#e8e8ed}.dnav button:active:not(:disabled){transform:scale(.94)}.dnav button:disabled{opacity:.35;cursor:default}
+.st4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.st3{position:relative;background:#fff;border-radius:18px;padding:19px 16px 14px;overflow:hidden;transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+.st3:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(0,0,0,.07)}
+.st3::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:var(--ac)}
+.st3 .lb{font-size:12.5px;color:#6e6e73;font-weight:500;margin-bottom:6px}
+.st3 .sc{font-size:40px;font-weight:600;letter-spacing:-.03em;line-height:1}
+.st3 .lv{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;margin-top:9px}.st3 .lv i{width:8px;height:8px;border-radius:50%;flex:none}
+.st3 .sb{font-size:12px;color:#6e6e73;margin-top:6px;line-height:1.35}.st3 .sb span{font-weight:600}
+.pfm{display:grid;grid-template-columns:minmax(0,370px) minmax(0,1fr);gap:14px;margin-bottom:4px}
+.pane{background:#fff;border-radius:18px;padding:16px 18px;min-width:0}
+.pane h3{font-size:15px;font-weight:600;margin:0 0 12px;letter-spacing:-.01em}
+.ph{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px}.ph h3{margin:0}
+.seg{display:inline-flex;background:#ececf0;border-radius:999px;padding:2px}
+.seg button{font:inherit;font-size:12.5px;font-weight:600;border:0;background:none;padding:5px 13px;border-radius:999px;cursor:pointer;color:#1d1d1f;transition:background .25s var(--ease),box-shadow .25s var(--ease)}
+.seg button.on{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+svg.ch .hit{cursor:pointer}svg.ch .hit:hover{fill:rgba(0,113,227,.08)}
+.mm{display:grid;grid-template-columns:16px minmax(0,1fr);gap:0 6px}
+.mmy{writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;font-size:11px;color:#86868b;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.mmx{text-align:center;font-size:11px;color:#86868b;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-top:4px}
+.mmg{display:grid;grid-template-columns:18px repeat(5,minmax(0,1fr));gap:3px}
+.mmg .ax{display:flex;align-items:center;justify-content:center;font-size:11px;color:#86868b;font-weight:600}
+.mmc{aspect-ratio:1;border-radius:8px;position:relative;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:3px;padding:3px;transition:opacity .25s var(--ease),transform .25s var(--ease)}
+.mmc .n{position:absolute;left:5px;top:3px;font-size:10px;font-weight:600;opacity:.65}
+.mmc.off{opacity:.45}.mmc.off:hover{opacity:1}.mmc:not(.off){box-shadow:0 0 0 2px #1d1d1f;z-index:1}
+.mmc i{font-style:normal;width:22px;height:22px;border-radius:50%;font-weight:700;font-size:10.5px;display:flex;align-items:center;justify-content:center;border:1.5px solid #fff;flex:none}
+.mml{margin:12px 0 0;font-size:12.5px;color:#6e6e73;display:flex;gap:14px;flex-wrap:wrap}
+details.acc{background:#fff;border-radius:18px;margin-top:12px;overflow:hidden}
+details.acc>summary{list-style:none;cursor:pointer;padding:15px 18px;font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:space-between;transition:background .2s var(--ease)}
+details.acc>summary::-webkit-details-marker{display:none}
+details.acc>summary::after{content:"";width:8px;height:8px;border-right:2px solid #86868b;border-bottom:2px solid #86868b;transform:rotate(45deg);transition:transform .25s var(--ease);margin:0 4px 3px 0}
+details.acc[open]>summary::after{transform:rotate(-135deg);margin-bottom:-3px}
+details.acc>summary:hover{background:#fafafc}
+.accb{padding:0 18px 18px}.accb .hint{margin-top:10px}
+table.mo tbody tr{cursor:pointer;transition:background .15s}table.mo tbody tr:hover{background:#f5f9ff}table.mo tbody tr.cur{background:#eaf3ff}
+@media(max-width:1100px){.pane svg.ch{max-width:640px}.pfm{grid-template-columns:1fr}.pfm .pane:first-child{max-width:420px}}
+@media(max-width:960px){.pf{grid-template-columns:1fr}.pfl{position:static;flex-direction:row;overflow-x:auto;padding:8px;border-radius:18px;scrollbar-width:none}.pfl::-webkit-scrollbar{display:none}.pfl .cap{display:none}.pli{width:auto;flex:none;white-space:nowrap}.pli .pc{display:none}.st4{grid-template-columns:repeat(2,minmax(0,1fr))}.dh{flex-wrap:wrap}.pfd .card{padding:20px 16px}}
+@media(max-width:520px){.st3 .sc{font-size:32px}.pfm .pane{padding:14px}}
 </style>
 </head>
 <body>
@@ -381,7 +435,7 @@ function pageEws(){
 
 /* ---------- charts ---------- */
 function lineChart(vals,labels,opt){ // vals: array of numbers|null
-  const W=760,H=240,L=44,Rr=14,T=16,Bm=30;const nums=vals.filter(v=>v!=null);
+  const W=opt.W||760,H=opt.H||240,L=44,Rr=14,T=16,Bm=30;const nums=vals.filter(v=>v!=null);
   if(!nums.length)return `<div class="hint">Belum ada data.</div>`;
   let hi=Math.max(...nums,opt.ref||0),lo=Math.min(...nums,opt.ref==null?hi:opt.ref);const step=(hi-lo)>140?40:20;
   const mx=Math.ceil(hi/step)*step+(hi%step===0?step:0),mn=Math.max(0,Math.floor(lo/step)*step-(lo%step===0?step:0));
@@ -391,14 +445,17 @@ function lineChart(vals,labels,opt){ // vals: array of numbers|null
   let path="",seg=false;vals.forEach((v,i)=>{if(v==null){seg=false;return}path+=(seg?"L":"M")+X(i)+","+Y(v);seg=true;});
   const pts=vals.map((v,i)=>v==null?"":`<circle cx="${X(i)}" cy="${Y(v)}" r="${i===opt.cur?6:4}" fill="${i===opt.cur?"#0071e3":"#fff"}" stroke="#0071e3" stroke-width="2"><title>${labels[i]}: ${Math.round(v*10)/10}${opt.unit||""}</title></circle>`).join("");
   const xl=labels.map((l,i)=>`<text x="${X(i)}" y="${H-10}" text-anchor="middle" font-size="10.5" fill="${i===opt.cur?"#0071e3":"#8e8e93"}" font-weight="${i===opt.cur?700:400}">${l}</text>`).join("");
-  return `<svg class="ch" viewBox="0 0 ${W} ${H}">${g}<path d="${path}" fill="none" stroke="#0071e3" stroke-width="2.4"/>${pts}${xl}</svg>`;
+  const cw=(W-L-Rr)/Math.max(1,vals.length-1);
+  const hit=opt.pick?vals.map((v,i)=>`<rect class="hit" data-m="${opt.pick[i]}" x="${X(i)-cw/2}" y="0" width="${cw}" height="${H}" fill="transparent"><title>${labels[i]}: ${v==null?"–":(Math.round(v*10)/10)+(opt.unit||"")} · klik untuk membuka periode</title></rect>`).join(""):"";
+  return `<svg class="ch" viewBox="0 0 ${W} ${H}">${g}<path d="${path}" fill="none" stroke="#0071e3" stroke-width="2.4"/>${pts}${xl}${hit}</svg>`;
 }
 function barChart(vals,labels,opt){ // risk score bars colored by level
-  const W=760,H=220,L=36,Rr=10,T=20,Bm=28,mx=25;const n=vals.length,bw=(W-L-Rr)/n;
+  const W=opt.W||760,H=opt.H||220,L=36,Rr=10,T=20,Bm=28,mx=25;const n=vals.length,bw=(W-L-Rr)/n;
   const Y=v=>T+(H-T-Bm)*(1-v/mx);let g="";[5,10,15,20,25].forEach(v=>g+=`<line x1="${L}" x2="${W-Rr}" y1="${Y(v)}" y2="${Y(v)}" stroke="#ececf1"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end" font-size="10" fill="#8e8e93">${v}</text>`);
   const bars=vals.map((v,i)=>{const x=L+i*bw+bw*.15,w=bw*.7;if(v==null)return `<rect x="${x}" y="${Y(0)-2}" width="${w}" height="2" rx="1" fill="#e5e5ea"/><text x="${x+w/2}" y="${H-10}" text-anchor="middle" font-size="10.5" fill="#c7c7cc">${labels[i]}</text>`;
     const lv=lvOf(v),h=Math.max(3,Y(0)-Y(v));return `<rect x="${x}" y="${Y(v)}" width="${w}" height="${h}" rx="4" fill="${HMC[lv]}" ${i===opt.cur?'stroke="#1d1d1f" stroke-width="2.5"':""}><title>${labels[i]}: ${lv} (${v})</title></rect><text x="${x+w/2}" y="${Y(v)-5}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d1d1f">${v}</text><text x="${x+w/2}" y="${H-10}" text-anchor="middle" font-size="10.5" fill="${i===opt.cur?"#0071e3":"#8e8e93"}" font-weight="${i===opt.cur?700:400}">${labels[i]}</text>`}).join("");
-  return `<svg class="ch" viewBox="0 0 ${W} ${H}">${g}${bars}</svg>`;
+  const hit=opt.pick?vals.map((v,i)=>`<rect class="hit" data-m="${opt.pick[i]}" x="${L+i*bw}" y="0" width="${bw}" height="${H}" fill="transparent"><title>${labels[i]}: ${v==null?"–":lvOf(v)+" ("+v+")"} · klik untuk membuka periode</title></rect>`).join(""):"";
+  return `<svg class="ch" viewBox="0 0 ${W} ${H}">${g}${bars}${hit}</svg>`;
 }
 
 /* ---------- Tren ---------- */
@@ -410,11 +467,11 @@ const KK=[["Sangat Jarang Terjadi","Jarang Terjadi","Bisa Terjadi","Sangat Mungk
  ["Persentase",["Probabilitas kejadian Risiko di bawah 20%","Probabilitas kejadian Risiko dari 20% sampai dengan 40%","Probabilitas kejadian Risiko antara 40% sampai dengan 60%","Probabilitas kejadian Risiko antara 60% sampai dengan 80%","Probabilitas kejadian Risiko antara 80% sampai dengan 100%"]]];
 function lvTxt(t){const m=String(t||"").match(/\((\d+)\)/);return m?lvCell(+m[1]):`<div class="lvc" style="background:#f2f2f7;color:#8e8e93">${esc(String(t||"–").replace(/\n/g," "))}</div>`;}
 function nfmt(v){if(v==null||isNaN(v))return"–";const a=Math.abs(v);let t=a>=100?v.toLocaleString("id-ID",{maximumFractionDigits:0}):a>=1?(Math.round(v*100)/100).toString():(+v.toPrecision(4)).toString();return t.replace(".",",");}
-function profTables(){
+function profTablesRaw(){
   const B=((DATA.prof||{})[SELR]||{})[P];if(!B)return `<div class="hint">Data profil bulan ini belum tersedia di Sheet.</div>`;
   const idx=Math.max(0,[6,7,8].indexOf(SELR)),mr=B.main[idx]||B.main[0]||[];
   const mname=LAB[P-1].replace(/ \(.*\)/,"");
-  let h=`<div class="sec">Level Risiko & KRI — ${MON[P-1]}</div><div class="scroll"><table class="t nv"><thead><tr><th rowspan="2">No.</th><th rowspan="2" style="min-width:200px">Deskripsi Risiko</th><th colspan="3">Level Risiko</th><th rowspan="2">Perubahan</th><th colspan="3" class="kri">KRI</th></tr><tr><th>Inheren</th><th>Target</th><th>TW</th><th class="kri">Target</th><th class="kri">Realisasi</th><th class="kri">Pencapaian</th></tr></thead><tbody><tr><td class="c">${SELR}</td><td>${esc(mr[0]||"")}</td><td>${lvTxt(mr[1])}</td><td>${lvTxt(mr[2])}</td><td>${lvTxt(mr[3])}</td><td class="c" style="font-weight:700">${esc(mr[4]||"–")}</td><td class="c">${esc(mr[5]||"–")}</td><td class="c">${esc(mr[6]||"–")}</td><td class="c"><b>${esc(mr[7]||"–")}</b></td></tr></tbody></table></div>`;
+  let h=`<div class="sec">Level Risiko & KRI — ${MON[P-1]}</div><div class="scroll"><table class="t nv"><thead><tr><th rowspan="2">No.</th><th rowspan="2" style="min-width:200px">Deskripsi Risiko</th><th colspan="3">Level Risiko</th><th rowspan="2">Perubahan</th><th colspan="3" class="kri">KRI</th></tr><tr><th>Inheren</th><th>Target</th><th>TW</th><th class="kri">Target</th><th class="kri">Realisasi</th><th class="kri">Pencapaian</th></tr></thead><tbody><tr><td class="c">${SELR}</td><td>${esc(mr[0]||"")}</td><td>${lvTxt(mr[1])}</td><td>${lvTxt(mr[2])}</td><td>${lvTxt(mr[3])}</td><td class="c" style="font-weight:700">${({"►":"● Tetap","▲":"▲ Naik","▼":"▼ Turun"})[mr[4]]||esc(mr[4]||"–")}</td><td class="c">${esc(mr[5]||"–")}</td><td class="c">${esc(mr[6]||"–")}</td><td class="c"><b>${esc(mr[7]||"–")}</b></td></tr></tbody></table></div>`;
   if(B.real.length){h+=`<div class="sec">Realisasi level risiko</div><div class="scroll"><table class="t nv"><thead><tr><th rowspan="2">No.</th><th rowspan="2">Realisasi level risiko</th><th colspan="2">Tingkat Kemungkinan</th><th colspan="2">Tingkat Dampak</th><th colspan="2">Tingkat Risiko</th></tr><tr><th>Nilai</th><th>Skala</th><th>Nilai</th><th>Skala</th><th>Nilai</th><th>Skala</th></tr></thead><tbody>`+
     B.real.map((r,i)=>{const lv=LV.find(l=>l===r[6]);return `<tr><td class="c">${i+1}</td><td>${esc(r[0])}</td><td class="c bl">${esc(r[1])}</td><td class="c bl">${esc(r[2])}</td><td class="c bl">${esc(r[3])}</td><td class="c bl">${esc(r[4])}</td><td class="c bl" style="background:#dbe8f7">${esc(r[5])}</td><td class="c" style="background:${lv?HMC[lv]:"#dbe8f7"};color:${lv&&dark(lv)?"#fff":"#1d1d1f"};font-weight:700">${esc(r[6])}</td></tr>`}).join("")+`</tbody></table></div>`;}
   const cons=(title,hd,h2,rows)=>{if(!rows.length)return"";return `<div class="sec">${title}</div><div class="scroll"><table class="t nv bl2"><thead><tr>${hd.map((x,i)=>`<th${i===6?' style="min-width:280px"':""}>${esc(x)}</th>`).join("")}</tr><tr class="fm"><th></th>${h2.map(x=>`<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>`+rows.map(r=>`<tr>${r.map((x,i)=>i===0?`<td class="c"><b>${esc(x)}</b></td>`:i===6?`<td class="note">${esc(x)||"–"}</td>`:`<td class="c">${esc(x)||"–"}</td>`).join("")}</tr>`).join("")+`</tbody></table></div>`};
@@ -426,20 +483,33 @@ function profTables(){
   h+=`<div class="sec">Kriteria Tingkat Kemungkinan</div><div class="scroll"><table class="t tq"><thead><tr><th rowspan="2" class="c">Parameter</th><th colspan="5" class="c">Skala</th></tr><tr>${KK[0].map((x,i)=>`<th class="c">${i+1}<br>${x}</th>`).join("")}</tr></thead><tbody>`+KK.slice(1).map(r=>`<tr><td><b>${r[0]}</b></td>${r[1].map(x=>`<td style="font-size:12px">${x}</td>`).join("")}</tr>`).join("")+`</tbody></table></div>`;
   return h;
 }
+const acc=(t,inner,op)=>`<details class="acc"${op?" open":""}><summary>${t}</summary><div class="accb">${inner}</div></details>`;
+function profTables(){
+  const raw=profTablesRaw();if(raw.indexOf('<div class="sec">')<0)return raw;
+  return raw.split('<div class="sec">').slice(1).map(part=>{const k=part.indexOf("</div>");const t=part.slice(0,k);return acc(t,part.slice(k+6),!/^Kriteria/.test(t));}).join("");
+}
+let CHT="sr";
+const ESCOL={AMAN:"#34c759",WASPADA:"#ffcc00",BAHAYA:"#ff3b30",NA:"#c7c7cc"},ESTX={AMAN:"#248a3d",WASPADA:"#8a6100",BAHAYA:"#d70015",NA:"#86868b"};
+function st3(lb,sc,extra){const lv=lvOf(sc);return `<div class="st3" style="--ac:${lv?HMC[lv]:"#d2d2d7"}"><div class="lb">${lb}</div><div class="sc">${sc==null?"–":sc}</div><div class="lv"><i style="background:${lv?SOLID[lv]:"#c7c7cc"}"></i>${lv||"–"}</div>${extra||""}</div>`;}
+function chgTxt(c){const t=String(c||"").toLowerCase();if(t.indexOf("turun")>=0)return `<span style="color:#248a3d">▼ Turun</span>`;if(t.indexOf("naik")>=0)return `<span style="color:#d70015">▲ Naik</span>`;return `<span>● ${esc(c)||"Tetap"}</span>`;}
+function riskList(){
+  return `<aside class="pfl"><div class="cap">Pilih risiko · warna nomor = level residu</div>`+R.map(z=>{const r=rowOf(P,z.id)||{},lv=lvOf(r.sr),p=pcOf(r),es=ewsStatus(p);
+    return `<button class="pli${z.id===SELR?" on":""}" data-r="${z.id}"><span class="pn" style="background:${lv?HMC[lv]:"#eee"};color:${lv&&dark(lv)?"#fff":"#1d1d1f"}">${z.id}</span><span class="nm">${esc(z.short)}</span><span class="pc" style="color:${ESTX[es]}">${p==null?"":fpc(p)}</span></button>`}).join("")+`<div class="cap kb">Tip: tombol ← → untuk pindah risiko</div></aside>`;
+}
 function detBody(){
-  let body="";
-    const x=R.find(z=>z.id===SELR),cur=rowOf(P,SELR)||{};
-    const chips=`<div class="chips">${R.map(z=>`<button data-r="${z.id}" class="${z.id===SELR?"on":""}">${z.id}. ${esc(z.short)}</button>`).join("")}</div>`;
-    const lab=PERS.map(m=>SH[m-1]);
-    const sr=PERS.map(m=>{const r=rowOf(m,SELR);return r&&r.sr!=null?r.sr:null}),pcs=PERS.map(m=>{const r=rowOf(m,SELR);return r?pcOf(r):null});
-    const ci=PERS.indexOf(P);
-    const tb=PERS.map(m=>{const r=rowOf(m,SELR)||{};const p=pcOf(r),st=ewsStatus(p);return `<tr${m===P?' style="background:#f0f6ff"':""}><td>${LAB[m-1]}</td><td class="c">${esc(r.tg)||"–"}</td><td class="c">${esc(r.re)||"–"}</td><td class="c">${fpc(p)}</td><td><span class="st ${st}">${st==="NA"?"–":st}</span></td><td>${lvCell(r.si)}</td><td>${lvCell(r.st)}</td><td>${lvCell(r.sr)}</td><td class="c">${esc(r.ch)||"–"}</td></tr>`}).join("");
-    body=`<div class="card"><h2>${x.id} · ${esc(x.short)}</h2><div class="hint">${esc(x.nama)} · satuan ${esc(x.satuan)}</div>
-    <div class="kv"><div class="b"><h4>Inheren</h4>${lvChip(lvOf(cur.si),cur.si)}</div><div class="b"><h4>Target Residu</h4>${lvChip(lvOf(cur.st),cur.st)}</div><div class="b"><h4>Residu (aktual) — ${MON[P-1]}</h4>${lvChip(lvOf(cur.sr),cur.sr)}<div class="sub">Perubahan: ${esc(cur.ch)||"–"}</div></div><div class="b"><h4>Pencapaian KPI</h4><span class="pill" style="--cb:${{AMAN:"#def0e5",WASPADA:"#fff1c9",BAHAYA:"#fde3e3",NA:"#eee"}[ewsStatus(pcOf(cur))]};--cc:${{AMAN:"#34c759",WASPADA:"#ffcc00",BAHAYA:"#ff3b30",NA:"#aaa"}[ewsStatus(pcOf(cur))]}">${ewsStatus(pcOf(cur))==="NA"?"–":ewsStatus(pcOf(cur))} <b>${fpc(pcOf(cur))}</b></span><div class="sub">Target ${esc(cur.tg)||"–"} · Realisasi ${esc(cur.re)||"–"}</div></div></div>
-    ${miniMap()}<div class="chtt">Tren skala risiko residu per bulan</div>${barChart(sr,lab,{cur:ci})}
-    <div class="chtt" style="margin-top:14px">Tren pencapaian KPI per bulan (%)</div>${lineChart(pcs.map(v=>v==null?null:Math.max(v,-0)),lab,{cur:ci,unit:"%",ref:100,refLabel:"target 100%"})}
-    <div class="sec">Realisasi level risiko per bulan</div><div class="scroll"><table class="t"><thead><tr><th>Periode</th><th class="c">Target KPI</th><th class="c">Realisasi KPI</th><th class="c">Pencapaian</th><th>Status</th><th class="c">Inheren</th><th class="c">Target</th><th class="c">Residu</th><th class="c">Perubahan</th></tr></thead><tbody>${tb}</tbody></table></div>${profTables()}</div>`;
-  return body;
+  const x=R.find(z=>z.id===SELR),cur=rowOf(P,SELR)||{};
+  const lab=PERS.map(m=>SH[m-1]);
+  const sr=PERS.map(m=>{const r=rowOf(m,SELR);return r&&r.sr!=null?r.sr:null}),pcs=PERS.map(m=>{const r=rowOf(m,SELR);return r?pcOf(r):null});
+  const ci=PERS.indexOf(P),pc=pcOf(cur),es=ewsStatus(pc),ix=R.findIndex(z=>z.id===SELR);
+  const tb=PERS.map(m=>{const r=rowOf(m,SELR)||{};const p=pcOf(r),st=ewsStatus(p);return `<tr data-m="${m}"${m===P?' class="cur"':""}><td>${LAB[m-1]}</td><td class="c">${esc(r.tg)||"–"}</td><td class="c">${esc(r.re)||"–"}</td><td class="c">${fpc(p)}</td><td><span class="st ${st}">${st==="NA"?"–":st}</span></td><td>${lvCell(r.si)}</td><td>${lvCell(r.st)}</td><td>${lvCell(r.sr)}</td><td class="c">${esc(r.ch)||"–"}</td></tr>`}).join("");
+  const chart=CHT==="sr"?barChart(sr,lab,{cur:ci,pick:PERS,W:460,H:340}):lineChart(pcs.map(v=>v==null?null:Math.max(v,0)),lab,{cur:ci,unit:"%",ref:100,refLabel:"target 100%",pick:PERS,W:460,H:340});
+  return `<div class="card"><div class="dh"><div><div class="eb">Risiko ${x.id} dari ${R.length}</div><h2>${esc(x.short)}</h2><div class="hint">${esc(x.nama)} · satuan ${esc(x.satuan)}</div></div>
+    <div class="dnav"><span class="st ${es}">${es==="NA"?"–":es}</span><button data-nav="-1" aria-label="Risiko sebelumnya" ${ix<=0?"disabled":""}>‹</button><button data-nav="1" aria-label="Risiko berikutnya" ${ix>=R.length-1?"disabled":""}>›</button></div></div>
+    <div class="st4">${st3("Inheren",cur.si)}${st3("Target Residu",cur.st)}${st3("Residu aktual · "+SH[P-1],cur.sr,`<div class="sb">Perubahan: ${chgTxt(cur.ch)}</div>`)}
+      <div class="st3 kp" style="--ac:${ESCOL[es]}"><div class="lb">Pencapaian KPI</div><div class="sc" style="color:${ESTX[es]}">${fpc(pc)}</div><div class="lv"><i style="background:${ESCOL[es]}"></i>${es==="NA"?"–":es}</div><div class="sb">Target ${esc(cur.tg)||"–"} · Realisasi ${esc(cur.re)||"–"}</div></div></div>
+    <div class="pfm"><div class="pane"><h3>Posisi pada peta risiko</h3>${miniMap()}</div>
+      <div class="pane"><div class="ph"><h3>Tren per bulan</h3><div class="seg"><button data-c="sr" class="${CHT==="sr"?"on":""}">Skala risiko</button><button data-c="kpi" class="${CHT==="kpi"?"on":""}">Pencapaian KPI</button></div></div>${chart}<div class="hint" style="margin:6px 0 0;font-size:12px">Klik bulan pada grafik untuk berpindah periode.</div></div></div>
+    ${acc("Realisasi level risiko per bulan",`<div class="scroll"><table class="t mo"><thead><tr><th>Periode</th><th class="c">Target KPI</th><th class="c">Realisasi KPI</th><th class="c">Pencapaian</th><th>Status</th><th class="c">Inheren</th><th class="c">Target</th><th class="c">Residu</th><th class="c">Perubahan</th></tr></thead><tbody>${tb}</tbody></table></div>`,true)}${profTables()}</div>`;
 }
 function mxBody(){
   let body="";
@@ -453,6 +523,14 @@ function mxBody(){
 }
 
 let PSUB="peta";
+function pickRisk(id,keepFocus){const i=R.findIndex(z=>z.id===id);if(i<0)return;SELR=id;pageP1();
+  const t=$(".pfd");if(t&&t.getBoundingClientRect().top<0)t.scrollIntoView({block:"start"});
+  if(keepFocus){const b=$(".pli.on");if(b)b.focus({preventScroll:true});}}
+document.addEventListener("keydown",e=>{if(PAGE!=="peta"||PSUB!=="profil"||e.altKey||e.ctrlKey||e.metaKey)return;
+  const t=e.target&&e.target.tagName;if(t==="SELECT"||t==="INPUT"||t==="TEXTAREA")return;
+  const i=R.findIndex(z=>z.id===SELR);
+  if(e.key==="ArrowRight"&&i<R.length-1){e.preventDefault();pickRisk(R[i+1].id,true)}
+  else if(e.key==="ArrowLeft"&&i>0){e.preventDefault();pickRisk(R[i-1].id,true)}});
 function pageP1(){
   const pills=`<div class="pills"><button data-s="peta" class="${PSUB==="peta"?"on":""}">Peta Risiko</button><button data-s="profil" class="${PSUB==="profil"?"on":""}">Profil Risiko</button></div>`;
   if(PSUB==="peta"){pagePeta();$("#p-peta").insertAdjacentHTML("beforeend",mxBody());
@@ -460,18 +538,28 @@ function pageP1(){
     $("#p-peta").querySelectorAll(".mx tbody tr").forEach((t,i)=>{t.style.cursor="pointer";t.onclick=()=>{SELR=R[i].id;PSUB="profil";pageP1();window.scrollTo(0,0)}});}
   else{
     if(!SELR)SELR=1;
-    $("#p-peta").innerHTML=`<h1 class="pt">Profil Risiko</h1><div class="ps">Detail tiap risiko · Periode ${perLabel(P)}</div>${pills}<div class="chips" id="rbar">${R.map(z=>`<button data-r="${z.id}" class="${z.id===SELR?"on":""}">${z.id}. ${esc(z.short)}</button>`).join("")}</div>${detBody()}`;
-    $("#rbar").querySelectorAll("button").forEach(b=>b.onclick=()=>{SELR=+b.dataset.r;pageP1();});
+    $("#p-peta").innerHTML=`<h1 class="pt">Profil Risiko</h1><div class="ps">Detail tiap risiko · Periode ${perLabel(P)}</div>${pills}<div class="pf">${riskList()}<div class="pfd">${detBody()}</div></div>`;
+    const root=$("#p-peta");
+    root.querySelectorAll(".pli").forEach(b=>b.onclick=()=>pickRisk(+b.dataset.r,true));
+    root.querySelectorAll(".dnav button").forEach(b=>b.onclick=()=>pickRisk(SELR+(+b.dataset.nav),false));
+    root.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{CHT=b.dataset.c;pageP1();});
+    root.querySelectorAll("[data-m]").forEach(e=>e.onclick=()=>{const m=+e.dataset.m;if(m&&m!==P){P=m;$("#per").value=P;render();}});
+    const on=root.querySelector(".pli.on");if(on&&on.scrollIntoView)on.scrollIntoView({block:"nearest",inline:"center"});
   }
   $("#p-peta .pills").querySelectorAll("button").forEach(b=>b.onclick=()=>{PSUB=b.dataset.s;pageP1();});
 }
 let SUBR="peta",MF="all";
 function miniMap(){
-  const r=rowOf(P,SELR)||{};let h=`<div class="chtt">Posisi pada peta risiko — ${MON[P-1]}</div><div class="mini">`;
-  [["E",5],["D",4],["C",3],["B",2],["A",1]].forEach(([k])=>{for(let d=1;d<=5;d++){const z=DATA.skala.find(q=>q.k===k&&q.d===d);
-    const dots=[["inh",r.si,"#00b0f0","I","#03293a","#fff"],["tgt",r.st,"#7030a0","T","#fff","#fff"],["res",r.sr,"#ffffff","R","#1d1d1f","#1d1d1f"]].filter(o=>o[1]===z.s).map(o=>`<i style="background:${o[2]};color:${o[4]};border-color:${o[5]}" title="${{inh:"Inheren",tgt:"Target",res:"Residu"}[o[0]]}">${o[3]}</i>`).join("");
-    h+=`<div style="background:${HMC[z.lv]};color:${dark(z.lv)?"#fff":"#333"}"><span>${z.s}</span>${dots}</div>`;}});
-  return h+`</div><div class="lrow" style="margin:8px 0 4px;font-size:12.5px;color:#6e6e73"><span><i class="mk" style="background:#00b0f0"></i>I = Inheren</span><span><i class="mk" style="background:#7030a0"></i>T = Target</span><span><i class="mk" style="background:#fff;border:1.5px solid #1d1d1f;width:11px;height:11px"></i>R = Residu</span><span>Sumbu: kemungkinan A–E (bawah–atas) × dampak 1–5</span></div>`;
+  const r=rowOf(P,SELR)||{};
+  const kn={E:"Hampir pasti terjadi",D:"Sangat mungkin terjadi",C:"Bisa terjadi",B:"Jarang terjadi",A:"Sangat jarang terjadi"},dn=["Sangat rendah","Rendah","Moderat","Tinggi","Sangat tinggi"];
+  const nm={inh:"Inheren",tgt:"Target",res:"Residu"};
+  let g="";
+  ["E","D","C","B","A"].forEach(k=>{g+=`<b class="ax">${k}</b>`;for(let d=1;d<=5;d++){const z=DATA.skala.find(q=>q.k===k&&q.d===d);
+    const ds=[["inh",r.si,"#00b0f0","I","#03293a","#fff"],["tgt",r.st,"#7030a0","T","#fff","#fff"],["res",r.sr,"#ffffff","R","#1d1d1f","#1d1d1f"]].filter(o=>o[1]===z.s);
+    g+=`<div class="mmc${ds.length?"":" off"}" style="background:${HMC[z.lv]};color:${dark(z.lv)?"#fff":"#333"}" title="${z.lv} ${z.s} · Kemungkinan ${kn[k]} × Dampak ${dn[d-1]}${ds.length?" — "+ds.map(o=>nm[o[0]]).join(", "):""}"><span class="n">${z.s}</span>${ds.map(o=>`<i style="background:${o[2]};color:${o[4]};border-color:${o[5]}" title="${nm[o[0]]}">${o[3]}</i>`).join("")}</div>`;}});
+  g+=`<span></span>`+[1,2,3,4,5].map(d=>`<b class="ax">${d}</b>`).join("");
+  return `<div class="mm"><div class="mmy">Kemungkinan</div><div class="mmg">${g}</div><span></span><div class="mmx">Dampak</div></div>
+  <div class="lrow mml"><span><i class="mk" style="background:#00b0f0"></i>I Inheren</span><span><i class="mk" style="background:#7030a0"></i>T Target</span><span><i class="mk" style="background:#fff;border:1.5px solid #1d1d1f;width:11px;height:11px"></i>R Residu</span></div>`;
 }
 function pageRisk(){SUBR="mit";
   const pills=`<div class="pills"><button data-s="peta" class="${SUBR==="peta"?"on":""}">1. Peta Risiko</button><button data-s="mit" class="${SUBR==="mit"?"on":""}">2. Status Mitigasi</button></div>`;
