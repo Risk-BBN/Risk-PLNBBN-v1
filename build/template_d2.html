@@ -54,23 +54,20 @@ nav.tabs svg{flex:none}
 /* peta */
 .mapgrid{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:18px;align-items:start}
 .hmw{border:1px solid rgba(60,60,67,.28);border-radius:14px;overflow:hidden;background:#fff}
-.hm{display:grid;grid-template-columns:34px 118px repeat(5,minmax(0,1fr));grid-template-rows:repeat(5,minmax(104px,auto)) auto auto 34px;border:1px solid #c9ccd3;border-radius:10px;overflow:hidden;background:#fff}
-.hm .ax{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:12px;font-weight:600;background:#fff;padding:6px;line-height:1.25;color:#1d1d1f}
-.hm .ytt{grid-column:1;grid-row:1/6;writing-mode:vertical-rl;transform:rotate(180deg);font-size:11.5px;font-weight:800;letter-spacing:.14em;color:#3a3a3c;border-right:1px solid #c9ccd3;background:#f5f5f7}
-.hm .yl{grid-column:2;border-right:1px solid #c9ccd3;border-bottom:1px solid #e3e5ea;flex-direction:row;gap:8px;justify-content:flex-start;padding-left:10px;text-align:left}
-.hm .yl b{font-size:15px;min-width:16px;text-align:center}
-.hm .yl span{font-weight:600;color:#3a3a3c}
-.hm .xn{grid-row:6;border-top:1px solid #c9ccd3;font-size:15px;font-weight:800;padding:6px 4px 2px;background:#f5f5f7}
-.hm .xw{grid-row:7;font-size:11.5px;font-weight:600;color:#3a3a3c;padding:2px 4px 8px;background:#f5f5f7}
-.hm .xt{grid-column:1/-1;grid-row:8;display:flex;align-items:center;justify-content:center;border-top:1px solid #c9ccd3;font-size:11.5px;font-weight:800;letter-spacing:.14em;color:#3a3a3c;background:#f5f5f7}
-.hm .xs{grid-column:1/3;background:#f5f5f7}
-.hm .cell{position:relative;border-right:1px solid rgba(255,255,255,.6);border-bottom:1px solid rgba(255,255,255,.6);padding:8px 9px;display:flex;flex-direction:column;justify-content:flex-start}
-.hm .cell .cl{font:400 13px/1.25 Arial,Helvetica,sans-serif;color:#2b2b2b;pointer-events:none}
-.hm .cell .cl b{font-size:15px;font-weight:800;margin-right:3px}
+.hm{display:grid;grid-template-columns:42px 104px 40px repeat(5,minmax(0,1fr));grid-template-rows:repeat(5,minmax(112px,auto)) 22px 30px 34px;gap:3px;background:#fff}
+.hm .ax{display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;font-weight:500;background:#fff;color:#1d1d1f;line-height:1.3;border:1px solid #1d1d1f;padding:4px}
+.hm .ytt{grid-column:1;grid-row:1/6;writing-mode:vertical-rl;transform:rotate(180deg);font-size:12px;font-weight:700;letter-spacing:.08em}
+.hm .yn{grid-column:2}.hm .yk{grid-column:3;font-weight:700;font-size:13px}
+.hm .xn{grid-row:6;border:0;font-size:11px;font-weight:500;padding:0;align-items:flex-end}
+.hm .xw{grid-row:7;font-size:12.5px;font-weight:400}
+.hm .xt{grid-column:4/9;grid-row:8;display:flex;align-items:center;justify-content:center;border:1px solid #1d1d1f;font-size:12px;font-weight:700;letter-spacing:.06em;background:#fff}
+.hm .cell{position:relative;padding:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:7px}
+.hm .cell .cl{font:700 12px/1.3 Arial,Helvetica,sans-serif;color:#111;pointer-events:none}
+.hm .cell .cl i{display:block;font-style:normal;font-weight:700}
 .hm .cell.dk .cl{color:#fff}
-.hm .dots{display:flex;flex-wrap:wrap;gap:3px;justify-content:flex-start;margin-top:7px}
-.dot{width:21px;height:21px;border-radius:50%;font-size:10.5px;font-weight:700;color:#fff;display:flex;align-items:center;justify-content:center;border:1.5px solid #fff;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.35);transition:transform .12s}
-.dot:hover,.dot.sel{transform:scale(1.25);z-index:4}.dot.res{background:#0a84ff}.dot.tgt{background:#7c4dff}.dot.inh{background:#d92d20}
+.hm .dots{display:flex;flex-wrap:wrap;gap:3px;justify-content:center}
+.dot{width:22px;height:22px;border-radius:50%;font-size:10.5px;font-weight:700;display:flex;align-items:center;justify-content:center;border:1.5px solid #fff;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.35);transition:transform .12s}
+.dot:hover,.dot.sel{transform:scale(1.25);z-index:4}.dot.res{background:#fff;color:#1d1d1f;border:1.6px solid #1d1d1f}.dot.tgt{background:#7030a0;color:#fff}.dot.inh{background:#00b0f0;color:#03293a}
 .hmw .xt{grid-column:1/-1;text-align:center;font-size:12px;font-weight:700;letter-spacing:.5px;padding:8px;border-top:1px solid rgba(60,60,67,.18)}
 .ovl{position:absolute;pointer-events:none;left:0;top:0;width:100%;height:100%;z-index:3}
 .hmrel{position:relative}.hmrel.hov .cl{opacity:.22}
@@ -137,7 +134,7 @@ table.tq th{background:#2e75b6;color:#fff;text-align:center;font-size:12.5px}tab
 @media(max-width:960px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.mapgrid{grid-template-columns:1fr}.kv{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.layout{grid-template-columns:1fr}.side{position:fixed;inset:0 auto 0 0;width:260px;z-index:20;transform:translateX(-100%);transition:transform .2s}
  body.menu-open .side{transform:none}.hamb{display:flex;position:fixed;top:12px;right:12px;z-index:30;width:42px;height:42px;border-radius:12px;border:0;background:#2f2f31;color:#fff;font-size:20px;align-items:center;justify-content:center}
- .content{padding:16px 14px 40px}.pt{font-size:26px}.hm{grid-template-columns:22px 40px repeat(5,minmax(0,1fr));grid-template-rows:repeat(5,minmax(84px,auto)) auto auto 30px}.hm .yl span{display:none}.hm .cell .cl{font-size:10.5px}.hm .cell .cl b{font-size:12px}.hm .xw{font-size:9.5px}.dot{width:18px;height:18px;font-size:9.5px}.ewst{grid-template-columns:1fr}}
+ .content{padding:16px 14px 40px}.pt{font-size:26px}.hm{grid-template-columns:24px 0 26px repeat(5,minmax(0,1fr));grid-template-rows:repeat(5,minmax(92px,auto)) 18px 36px 30px}.hm .yn{display:none}.hm .cell .cl{font-size:10px}.hm .xw{font-size:9px;padding:2px}.dot{width:18px;height:18px;font-size:9.5px}.ewst{grid-template-columns:1fr}}
 
 /* ===== tema gaya Apple Store ===== */
 :root{--brand:#0071e3;--link:#0066cc}
@@ -207,6 +204,14 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:4px solid 
 .chip{font-weight:500}
 @media(max-width:960px){.pt{font-size:40px}.ps{font-size:19px}.card h2{font-size:24px}.tile .n{font-size:40px}}
 @media(prefers-reduced-motion:reduce){.page.on{animation:none}.tile:hover{transform:none}}
+
+table.nv.sm th.g-inh{background:#00b0f0;color:#03293a}table.nv.sm th.g-tgt{background:#7030a0;color:#fff}table.nv.sm th.g-res{background:#fff;color:#1d1d1f;border:1px solid #1d1d1f}
+table.nv.sm tr.fm2 th{background:#1f3864;color:#fff!important;font-weight:500;font-size:12px}table.nv.sm td.lvc{color:#111}table.nv.sm td.lvc[style*="#fff"]{color:#fff}
+table.nv.sm td{border:1px solid #d2d2d7;padding:8px 12px;font-size:13.5px}
+table.nv.sm td.no{font-weight:700;background:#fafafc}
+table.nv.sm td.dsc{text-align:left;line-height:1.35;background:#fff}
+table.nv.sm td.lvc{text-align:center;font-weight:700;font-size:12.5px;white-space:nowrap}table.nv.sm td.lvc.sk{width:58px;font-size:14px}
+.sumtbl table.t.nv.sm{width:100%;border-collapse:collapse;table-layout:fixed}.sumtbl table.nv.sm th:nth-child(1){width:54px}.sumtbl table.nv.sm tr.fm2 th{font-style:normal}.hmw{border:0!important;border-radius:0!important;overflow:visible!important;background:transparent!important}
 </style>
 </head>
 <body>
@@ -231,7 +236,8 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:4px solid 
 <script>
 const DATA = /*__DATA__*/null;
 const LV=["Low","Low to Moderate","Moderate","Moderate to High","High"];
-const HMC={"Low":"#58b368","Low to Moderate":"#a9d94e","Moderate":"#ffd84d","Moderate to High":"#ff9a3d","High":"#ee5a51"};
+const HMC={"Low":"#00b050","Low to Moderate":"#92d050","Moderate":"#ffff00","Moderate to High":"#ffc000","High":"#ff0000"};
+const CI={inh:["#00b0f0","#03293a"],tgt:["#7030a0","#fff"],res:["#fff","#1d1d1f"]};
 const LCB={"Low":"#def0e5","Low to Moderate":"#eaf5d0","Moderate":"#fff1c9","Moderate to High":"#ffe3cc","High":"#fde3e3"};
 const SOLID={"Low":"#3aa564","Low to Moderate":"#a9d94e","Moderate":"#f2c200","Moderate to High":"#ff9a3d","High":"#e15554"};
 const MON=DATA.mon, SK={}; DATA.skala.forEach(x=>SK[x.s]=x);
@@ -248,7 +254,7 @@ const esc=s=>String(s==null?"":s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;","
 const pn=s=>{if(s==null)return null;const t=String(s).replace(/,/g,"").replace("%","").trim();if(t===""||isNaN(+t))return null;return +t;};
 const fpc=v=>v==null?"–":(Math.round(v*10)/10).toFixed(1).replace(".",",")+"%";
 const lvOf=sc=>sc!=null&&SK[sc]?SK[sc].lv:null;
-const dark=lv=>lv==="High"||lv==="Low";
+const dark=lv=>lv==="High";
 function pcOf(r){return r?pn(r.pc):null;}
 function ewsStatus(p){if(p==null)return "NA";return p>=100?"AMAN":p>=96?"WASPADA":"BAHAYA";}
 function prevM(m){for(let k=m-1;k>=1;k--) if(hasData(k)) return k;return null;}
@@ -297,17 +303,17 @@ function pagePeta(){
   let hm=`<div class="hm"><div class="ax ytt">TINGKAT KEMUNGKINAN</div>`;
   const YN=[["E","Hampir Pasti Terjadi"],["D","Sangat Mungkin Terjadi"],["C","Bisa Terjadi"],["B","Jarang Terjadi"],["A","Sangat Jarang Terjadi"]];
   const XN=["Sangat Rendah","Rendah","Moderat","Tinggi","Sangat Tinggi"];
-  const LVID={"Low":"Low","Low to Moderate":"Low to Moderat","Moderate":"Moderat","Moderate to High":"Moderat to High","High":"High"};
   YN.forEach(([k,nm],ri)=>{
-    hm+=`<div class="ax yl" style="grid-row:${ri+1}"><b>${k}</b><span>${nm}</span></div>`;
+    hm+=`<div class="ax yn" style="grid-row:${ri+1}">${nm}</div><div class="ax yk" style="grid-row:${ri+1}">${k}</div>`;
     for(let d=1;d<=5;d++){const s=DATA.skala.find(z=>z.k===k&&z.d===d);const lv=s.lv;
       let dots="";
       [["inh","inh"],["tgt","tgt"],["res","res"]].forEach(([key,cl])=>{ if(!LAYERS[key])return; (mk[key][s.s]||[]).forEach(i=>{dots+=`<span class="dot ${cl}" data-i="${i}" data-k="${key}">${i}</span>`;});});
-      hm+=`<div class="cell${dark(lv)?" dk":""}" data-s="${s.s}" style="background:${HMC[lv]};grid-row:${ri+1};grid-column:${d+2}"><span class="cl"><b>${s.s}</b>${LVID[lv]||lv}</span>${dots?`<div class="dots">${dots}</div>`:""}</div>`;}
+      hm+=`<div class="cell${dark(lv)?" dk":""}" data-s="${s.s}" style="background:${HMC[lv]};grid-row:${ri+1};grid-column:${d+3}"><span class="cl">${lv}<i>${s.s}</i></span>${dots?`<div class="dots">${dots}</div>`:""}</div>`;}
   });
-  hm+=`<div class="xs" style="grid-row:6/8;grid-column:1/3;border-top:1px solid #c9ccd3"></div>`+XN.map((n,i)=>`<div class="ax xn" style="grid-column:${i+3}">${i+1}</div><div class="ax xw" style="grid-column:${i+3}">${n}</div>`).join("")+`<div class="xt">TINGKAT DAMPAK</div></div>`;
-  const tbl=`<table class="t"><thead><tr><th>Deskripsi</th><th class="c">Inheren</th><th class="c">Target</th><th class="c">Residu</th></tr></thead><tbody>`+
-    R.map(x=>{const r=rowOf(m,x.id)||{};return `<tr data-i="${x.id}"><td class="dsc"><b>${x.id}</b>${esc(x.nama)}</td><td class="c">${scCell(r.si,1)}</td><td class="c">${scCell(r.st,1)}</td><td class="c">${scCell(r.sr,1)}</td></tr>`}).join("")+`</tbody></table>`;
+  hm+=XN.map((n,i)=>`<div class="ax xn" style="grid-column:${i+4}">${i+1}</div><div class="ax xw" style="grid-column:${i+4}">${n}</div>`).join("")+`<div class="xt">TINGKAT DAMPAK</div></div>`;
+  const lvc=(sc)=>{const lv=lvOf(sc);return lv?[`<td class="lvc" style="background:${HMC[lv]};color:${dark(lv)?"#fff":"#1d1d1f"}">${lv}</td>`,`<td class="lvc sk" style="background:${HMC[lv]};color:${dark(lv)?"#fff":"#1d1d1f"}">${sc}</td>`]:[`<td class="lvc">–</td>`,`<td class="lvc sk">–</td>`]};
+  const tbl=`<div class="scroll"><table class="t nv sm"><colgroup><col style="width:52px"><col>${"<col style=\"width:118px\"><col style=\"width:62px\">".repeat(3)}</colgroup><thead><tr><th rowspan="2" style="width:46px">No.</th><th rowspan="2" style="text-align:left;min-width:300px">Deskripsi Risiko</th><th colspan="2" class="g-inh">Risiko Inheren</th><th colspan="2" class="g-tgt">Risiko Target</th><th colspan="2" class="g-res">Risiko Residu</th></tr><tr class="fm2"><th>Level</th><th>Skor</th><th>Level</th><th>Skor</th><th>Level</th><th>Skor</th></tr></thead><tbody>`+
+    R.map(x=>{const r=rowOf(m,x.id)||{};return `<tr data-i="${x.id}"><td class="c no">${x.id}</td><td class="dsc">${esc(x.nama)}</td>${lvc(r.si).join("")}${lvc(r.st).join("")}${lvc(r.sr).join("")}</tr>`}).join("")+`</tbody></table></div>`;
   const leg=LV.map(l=>`<span class="chip" style="--cb:${LCB[l]};--cc:${SOLID[l]}">${l}</span>`).join("");
   $("#p-peta").innerHTML=`<h1 class="pt">Peta Risiko</h1><div class="ps">Periode ${perLabel(m)} · <b>${perhatian?perhatian+" hal perlu perhatian":"tidak ada risiko level tinggi"}</b></div>
   <div class="tiles">${tiles}</div>
@@ -319,7 +325,7 @@ function pagePeta(){
    <div class="card" style="margin:16px 0 0;background:#f5f5f7"><div style="font-weight:700;margin-bottom:8px">Warna sel</div><div class="leg" style="margin:0 0 12px">${leg}</div>
    <div class="lrow"><b style="min-width:70px">Lapisan</b>
      <label><input type="checkbox" data-l="inh" ${LAYERS.inh?"checked":""}> Inheren</label><label><input type="checkbox" data-l="tgt" ${LAYERS.tgt?"checked":""}> Target</label><label><input type="checkbox" data-l="res" ${LAYERS.res?"checked":""}> Residu</label></div>
-   <div class="lrow"><b style="min-width:70px">Titik</b><span class="k" style="display:inline-flex;gap:6px;align-items:center;color:#6e6e73"><i style="width:17px;height:17px;border-radius:50%;background:#d92d20;display:inline-block"></i>Inheren</span><span style="display:inline-flex;gap:6px;align-items:center;color:#6e6e73"><i style="width:17px;height:17px;border-radius:50%;background:#7c4dff;display:inline-block"></i>Target</span><span style="display:inline-flex;gap:6px;align-items:center;color:#6e6e73"><i style="width:17px;height:17px;border-radius:50%;background:#0a84ff;display:inline-block"></i>Residu (aktual)</span></div></div></div>`;
+   <div class="lrow"><b style="min-width:70px">Titik</b><span class="k" style="display:inline-flex;gap:6px;align-items:center;color:#6e6e73"><i style="width:17px;height:17px;border-radius:50%;background:#00b0f0;display:inline-block"></i>Inheren</span><span style="display:inline-flex;gap:6px;align-items:center;color:#6e6e73"><i style="width:17px;height:17px;border-radius:50%;background:#7030a0;display:inline-block"></i>Target</span><span style="display:inline-flex;gap:6px;align-items:center;color:#6e6e73"><i style="width:17px;height:17px;border-radius:50%;background:#fff;border:1.6px solid #1d1d1f;display:inline-block"></i>Residu (aktual)</span></div></div></div>`;
   $("#p-peta").querySelectorAll("input[data-l]").forEach(c=>c.onchange=()=>{LAYERS[c.dataset.l]=c.checked;pageP1();});
   const rel=$("#hmrel");
   function pos(i,key){const b=rel.getBoundingClientRect();const el=[...rel.querySelectorAll(`.dot[data-i="${i}"][data-k="${key}"]`)][0];if(el){const a=el.getBoundingClientRect();return [a.left-b.left+a.width/2,a.top-b.top+a.height/2];}
@@ -327,7 +333,7 @@ function pagePeta(){
   function show(i){
     const x=R.find(z=>z.id==i),r=rowOf(m,i);const info=$("#info");
     info.innerHTML=`<div class="hd"><span class="no">${i}</span><span>${esc(x.nama)}</span></div>`+
-     [["Inheren",r.si,"#d92d20"],["Target",r.st,"#7c4dff"],["Residu saat ini",r.sr,"#0a84ff"]].map(([n,s,c])=>`<div class="ln"><i style="background:${c};box-shadow:0 0 0 2px #fff inset"></i>${n}<em style="background:${HMC[lvOf(s)]||"#ddd"};color:${dark(lvOf(s)||"")?"#fff":"#1d1d1f"}">${lvOf(s)||"–"} · ${s==null?"–":s}</em></div>`).join("")+
+     [["Inheren",r.si,"#00b0f0"],["Target",r.st,"#7030a0"],["Residu saat ini",r.sr,"#ffffff"]].map(([n,s,c])=>`<div class="ln"><i style="background:${c};box-shadow:0 0 0 2px #fff inset"></i>${n}<em style="background:${HMC[lvOf(s)]||"#ddd"};color:${dark(lvOf(s)||"")?"#fff":"#1d1d1f"}">${lvOf(s)||"–"} · ${s==null?"–":s}</em></div>`).join("")+
      `<div class="ln" style="opacity:.8;margin-top:8px">Pencapaian KPI ${fpc(pcOf(r))} · <b style="margin-left:4px">${ewsStatus(pcOf(r))}</b></div>`;
     info.classList.add("on");rel.classList.add("hov");
     const o=$("#ovl");const pr=pos(i,"res"),pi=pos(i,"inh"),pt=pos(i,"tgt");let h="";
@@ -340,8 +346,8 @@ function pagePeta(){
       return `${gd?`<defs>${gd}</defs>`:""}<path d="${d}" fill="none" stroke="${sc}" stroke-opacity=".2" stroke-width="7" stroke-linecap="round"/><path class="flow" d="${d}" fill="none" stroke="${sc}" stroke-width="2.6" stroke-dasharray="7 6" stroke-linecap="round" marker-end="url(#${mk})"/><circle r="4.2" fill="${c}" stroke="#fff" stroke-width="1.5"><animateMotion dur="1.7s" repeatCount="indefinite" path="${d}"/></circle>`};
     h+=`<defs><marker id="ahA" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L11,6 L1,10.5 L3.6,6 z" fill="#0a84ff"/></marker><marker id="ahB" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L11,6 L1,10.5 L3.6,6 z" fill="#7c4dff"/></marker></defs>`;
     if(pi){ if(pr)h+=line(pi,pr,"#0a84ff","ahA","#d92d20"); if(pt)h+=line(pi,pt,"#7c4dff","ahB"); }
-    const gh=(p,c,t)=>p?`<circle cx="${p[0]}" cy="${p[1]}" r="10.5" fill="${c}" stroke="#fff" stroke-width="1.5"/><text x="${p[0]}" y="${p[1]+3.6}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">${i}</text>`:"";
-    h+=(LAYERS.inh?"":gh(pi,"#d92d20"))+(LAYERS.tgt?"":gh(pt,"#7c4dff"))+(LAYERS.res?"":gh(pr,"#0a84ff"));
+    const gh=(p,c,tc,sc)=>p?`<circle cx="${p[0]}" cy="${p[1]}" r="11" fill="${c}" stroke="${sc||"#fff"}" stroke-width="1.6"/><text x="${p[0]}" y="${p[1]+3.7}" text-anchor="middle" font-size="10.5" font-weight="700" fill="${tc||"#fff"}">${i}</text>`:"";
+    h+=(LAYERS.inh?"":gh(pi,"#00b0f0","#03293a"))+(LAYERS.tgt?"":gh(pt,"#7030a0","#fff"))+(LAYERS.res?"":gh(pr,"#fff","#1d1d1f","#1d1d1f"));
     o.innerHTML=h;
     rel.querySelectorAll(".dot").forEach(d=>d.classList.toggle("sel",d.dataset.i==i));
   }
@@ -462,9 +468,9 @@ let SUBR="peta",MF="all";
 function miniMap(){
   const r=rowOf(P,SELR)||{};let h=`<div class="chtt">Posisi pada peta risiko — ${MON[P-1]}</div><div class="mini">`;
   [["E",5],["D",4],["C",3],["B",2],["A",1]].forEach(([k])=>{for(let d=1;d<=5;d++){const z=DATA.skala.find(q=>q.k===k&&q.d===d);
-    const dots=[["inh",r.si,"#d92d20","I"],["tgt",r.st,"#7c4dff","T"],["res",r.sr,"#0a84ff","R"]].filter(o=>o[1]===z.s).map(o=>`<i style="background:${o[2]}" title="${{inh:"Inheren",tgt:"Target",res:"Residu"}[o[0]]}">${o[3]}</i>`).join("");
+    const dots=[["inh",r.si,"#00b0f0","I","#03293a","#fff"],["tgt",r.st,"#7030a0","T","#fff","#fff"],["res",r.sr,"#ffffff","R","#1d1d1f","#1d1d1f"]].filter(o=>o[1]===z.s).map(o=>`<i style="background:${o[2]};color:${o[4]};border-color:${o[5]}" title="${{inh:"Inheren",tgt:"Target",res:"Residu"}[o[0]]}">${o[3]}</i>`).join("");
     h+=`<div style="background:${HMC[z.lv]};color:${dark(z.lv)?"#fff":"#333"}"><span>${z.s}</span>${dots}</div>`;}});
-  return h+`</div><div class="lrow" style="margin:8px 0 4px;font-size:12.5px;color:#6e6e73"><span><i class="mk" style="background:#d92d20"></i>I = Inheren</span><span><i class="mk" style="background:#7c4dff"></i>T = Target</span><span><i class="mk" style="background:#0a84ff"></i>R = Residu</span><span>Sumbu: kemungkinan A–E (bawah–atas) × dampak 1–5</span></div>`;
+  return h+`</div><div class="lrow" style="margin:8px 0 4px;font-size:12.5px;color:#6e6e73"><span><i class="mk" style="background:#00b0f0"></i>I = Inheren</span><span><i class="mk" style="background:#7030a0"></i>T = Target</span><span><i class="mk" style="background:#fff;border:1.5px solid #1d1d1f;width:11px;height:11px"></i>R = Residu</span><span>Sumbu: kemungkinan A–E (bawah–atas) × dampak 1–5</span></div>`;
 }
 function pageRisk(){SUBR="mit";
   const pills=`<div class="pills"><button data-s="peta" class="${SUBR==="peta"?"on":""}">1. Peta Risiko</button><button data-s="mit" class="${SUBR==="mit"?"on":""}">2. Status Mitigasi</button></div>`;
