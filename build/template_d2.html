@@ -54,14 +54,14 @@ nav.tabs svg{flex:none}
 /* peta */
 .mapgrid{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:18px;align-items:start}
 .hmw{border:1px solid rgba(60,60,67,.28);border-radius:14px;overflow:hidden;background:#fff}
-.hm{display:grid;grid-template-columns:42px 104px 40px repeat(5,minmax(0,1fr));grid-template-rows:repeat(5,minmax(112px,auto)) 22px 30px 34px;gap:3px;background:#fff}
+.hm{display:grid;grid-template-columns:42px 104px 40px repeat(5,minmax(0,1fr));grid-template-rows:repeat(5,auto) 22px 30px 34px;gap:3px;background:#fff}
 .hm .ax{display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;font-weight:500;background:#fff;color:#1d1d1f;line-height:1.3;border:1px solid #1d1d1f;padding:4px}
 .hm .ytt{grid-column:1;grid-row:1/6;writing-mode:vertical-rl;transform:rotate(180deg);font-size:12px;font-weight:700;letter-spacing:.08em}
 .hm .yn{grid-column:2}.hm .yk{grid-column:3;font-weight:700;font-size:13px}
 .hm .xn{grid-row:6;border:0;font-size:11px;font-weight:500;padding:0;align-items:flex-end}
 .hm .xw{grid-row:7;font-size:12.5px;font-weight:400}
 .hm .xt{grid-column:4/9;grid-row:8;display:flex;align-items:center;justify-content:center;border:1px solid #1d1d1f;font-size:12px;font-weight:700;letter-spacing:.06em;background:#fff}
-.hm .cell{position:relative;padding:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:7px}
+.hm .cell{position:relative;aspect-ratio:1/1;min-width:0;padding:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:7px}
 .hm .cell .cl{font:700 12px/1.3 Arial,Helvetica,sans-serif;color:#111;pointer-events:none}
 .hm .cell .cl i{display:block;font-style:normal;font-weight:700}
 .hm .cell.dk .cl{color:#fff}
@@ -134,7 +134,7 @@ table.tq th{background:#2e75b6;color:#fff;text-align:center;font-size:12.5px}tab
 @media(max-width:960px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.mapgrid{grid-template-columns:1fr}.kv{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.layout{grid-template-columns:1fr}.side{position:fixed;inset:0 auto 0 0;width:260px;z-index:20;transform:translateX(-100%);transition:transform .2s}
  body.menu-open .side{transform:none}.hamb{display:flex;position:fixed;top:12px;right:12px;z-index:30;width:42px;height:42px;border-radius:12px;border:0;background:#2f2f31;color:#fff;font-size:20px;align-items:center;justify-content:center}
- .content{padding:16px 14px 40px}.pt{font-size:26px}.hm{grid-template-columns:24px 0 26px repeat(5,minmax(0,1fr));grid-template-rows:repeat(5,minmax(92px,auto)) 18px 36px 30px}.hm .yn{display:none}.hm .cell .cl{font-size:10px}.hm .xw{font-size:9px;padding:2px}.dot{width:18px;height:18px;font-size:9.5px}.ewst{grid-template-columns:1fr}}
+ .content{padding:16px 14px 40px}.pt{font-size:26px}.hm{grid-template-columns:24px 0 26px repeat(5,minmax(0,1fr));grid-template-rows:repeat(5,auto) 18px 36px 30px}.hm .yn{display:none}.hm .cell .cl{font-size:10px}.hm .xw{font-size:9px;padding:2px}.dot{width:18px;height:18px;font-size:9.5px}.ewst{grid-template-columns:1fr}}
 
 /* ===== tema gaya Apple Store ===== */
 :root{--brand:#0071e3;--link:#0066cc}
@@ -179,7 +179,7 @@ a,.link{color:var(--link)}
 :root{--ease:cubic-bezier(.28,.11,.32,1)}
 body{background:#fff}
 .card{background:#f5f5f7}
-.card .card,.card .tile,.card .info{background:#fff}
+.card .card,.card .tile{background:#fff}
 .tile{background:#f5f5f7}
 .card .hintbox,.card .scroll,.card table.t,.card .hmw{background:#fff}
 .card table.t thead th{background:#fff;border-bottom:1px solid #d2d2d7;color:#6e6e73;font-weight:500}
@@ -211,7 +211,7 @@ table.nv.sm td{border:1px solid #d2d2d7;padding:8px 12px;font-size:13.5px}
 table.nv.sm td.no{font-weight:700;background:#fafafc}
 table.nv.sm td.dsc{text-align:left;line-height:1.35;background:#fff}
 table.nv.sm td.lvc{text-align:center;font-weight:700;font-size:12.5px;white-space:nowrap}table.nv.sm td.lvc.sk{width:58px;font-size:14px}
-.sumtbl table.t.nv.sm{width:100%;border-collapse:collapse;table-layout:fixed}.sumtbl table.nv.sm th:nth-child(1){width:54px}.sumtbl table.nv.sm tr.fm2 th{font-style:normal}.hmw{border:0!important;border-radius:0!important;overflow:visible!important;background:transparent!important}
+.sumtbl table.t.nv.sm{width:100%;border-collapse:collapse;table-layout:fixed;border-spacing:0}table.t.nv.sm td,table.t.nv.sm th{border-radius:0}.sumtbl table.nv.sm th:nth-child(1){width:54px}.sumtbl table.nv.sm tr.fm2 th{font-style:normal}.hmw{border:0!important;border-radius:0!important;overflow:visible!important;background:transparent!important}
 </style>
 </head>
 <body>
@@ -308,12 +308,12 @@ function pagePeta(){
     for(let d=1;d<=5;d++){const s=DATA.skala.find(z=>z.k===k&&z.d===d);const lv=s.lv;
       let dots="";
       [["inh","inh"],["tgt","tgt"],["res","res"]].forEach(([key,cl])=>{ if(!LAYERS[key])return; (mk[key][s.s]||[]).forEach(i=>{dots+=`<span class="dot ${cl}" data-i="${i}" data-k="${key}">${i}</span>`;});});
-      hm+=`<div class="cell${dark(lv)?" dk":""}" data-s="${s.s}" style="background:${HMC[lv]};grid-row:${ri+1};grid-column:${d+3}"><span class="cl">${lv}<i>${s.s}</i></span>${dots?`<div class="dots">${dots}</div>`:""}</div>`;}
+      hm+=`<div class="cell${dark(lv)?" dk":""}" data-s="${s.s}" style="background:${HMC[lv]};grid-row:${ri+1};grid-column:${d+3}"><span class="cl">${lv.split(" ").slice(0,-1).join(" ")} <span style="white-space:nowrap">${lv.split(" ").pop()} ${s.s}</span></span>${dots?`<div class="dots">${dots}</div>`:""}</div>`;}
   });
   hm+=XN.map((n,i)=>`<div class="ax xn" style="grid-column:${i+4}">${i+1}</div><div class="ax xw" style="grid-column:${i+4}">${n}</div>`).join("")+`<div class="xt">TINGKAT DAMPAK</div></div>`;
-  const lvc=(sc)=>{const lv=lvOf(sc);return lv?[`<td class="lvc" style="background:${HMC[lv]};color:${dark(lv)?"#fff":"#1d1d1f"}">${lv}</td>`,`<td class="lvc sk" style="background:${HMC[lv]};color:${dark(lv)?"#fff":"#1d1d1f"}">${sc}</td>`]:[`<td class="lvc">–</td>`,`<td class="lvc sk">–</td>`]};
-  const tbl=`<div class="scroll"><table class="t nv sm"><colgroup><col style="width:52px"><col>${"<col style=\"width:118px\"><col style=\"width:62px\">".repeat(3)}</colgroup><thead><tr><th rowspan="2" style="width:46px">No.</th><th rowspan="2" style="text-align:left;min-width:300px">Deskripsi Risiko</th><th colspan="2" class="g-inh">Risiko Inheren</th><th colspan="2" class="g-tgt">Risiko Target</th><th colspan="2" class="g-res">Risiko Residu</th></tr><tr class="fm2"><th>Level</th><th>Skor</th><th>Level</th><th>Skor</th><th>Level</th><th>Skor</th></tr></thead><tbody>`+
-    R.map(x=>{const r=rowOf(m,x.id)||{};return `<tr data-i="${x.id}"><td class="c no">${x.id}</td><td class="dsc">${esc(x.nama)}</td>${lvc(r.si).join("")}${lvc(r.st).join("")}${lvc(r.sr).join("")}</tr>`}).join("")+`</tbody></table></div>`;
+  const lvc=(sc)=>{const lv=lvOf(sc);return lv?`<td class="lvc" style="background:${HMC[lv]};color:${dark(lv)?"#fff":"#1d1d1f"}">${lv} ${sc}</td>`:`<td class="lvc">–</td>`};
+  const tbl=`<div class="scroll"><table class="t nv sm"><colgroup><col style="width:52px"><col><col style="width:178px"><col style="width:178px"><col style="width:178px"></colgroup><thead><tr><th style="width:52px">No.</th><th style="text-align:left">Deskripsi Risiko</th><th class="g-inh">Risiko Inheren</th><th class="g-tgt">Risiko Target</th><th class="g-res">Risiko Residu</th></tr></thead><tbody>`+
+    R.map(x=>{const r=rowOf(m,x.id)||{};return `<tr data-i="${x.id}"><td class="c no">${x.id}</td><td class="dsc">${esc(x.nama)}</td>${lvc(r.si)}${lvc(r.st)}${lvc(r.sr)}</tr>`}).join("")+`</tbody></table></div>`;
   const leg=LV.map(l=>`<span class="chip" style="--cb:${LCB[l]};--cc:${SOLID[l]}">${l}</span>`).join("");
   $("#p-peta").innerHTML=`<h1 class="pt">Peta Risiko</h1><div class="ps">Periode ${perLabel(m)} · <b>${perhatian?perhatian+" hal perlu perhatian":"tidak ada risiko level tinggi"}</b></div>
   <div class="tiles">${tiles}</div>
@@ -343,9 +343,10 @@ function pagePeta(){
       const sx=a[0]+(cx-a[0])/(Math.hypot(cx-a[0],cy-a[1])||1)*11,sy=a[1]+(cy-a[1])/(Math.hypot(cx-a[0],cy-a[1])||1)*11;
       const d=`M${sx},${sy} Q${cx},${cy} ${ex},${ey}`;
       const gid="g"+mk,sc=c0?`url(#${gid})`:c,gd=c0?`<linearGradient id="${gid}" gradientUnits="userSpaceOnUse" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"><stop offset="0" stop-color="${c0}"/><stop offset="1" stop-color="${c}"/></linearGradient>`:"";
-      return `${gd?`<defs>${gd}</defs>`:""}<path d="${d}" fill="none" stroke="${sc}" stroke-opacity=".2" stroke-width="7" stroke-linecap="round"/><path class="flow" d="${d}" fill="none" stroke="${sc}" stroke-width="2.6" stroke-dasharray="7 6" stroke-linecap="round" marker-end="url(#${mk})"/><circle r="4.2" fill="${c}" stroke="#fff" stroke-width="1.5"><animateMotion dur="1.7s" repeatCount="indefinite" path="${d}"/></circle>`};
-    h+=`<defs><marker id="ahA" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L11,6 L1,10.5 L3.6,6 z" fill="#0a84ff"/></marker><marker id="ahB" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L11,6 L1,10.5 L3.6,6 z" fill="#7c4dff"/></marker></defs>`;
-    if(pi){ if(pr)h+=line(pi,pr,"#0a84ff","ahA","#d92d20"); if(pt)h+=line(pi,pt,"#7c4dff","ahB"); }
+      const halo=c==="#ffffff";
+      return `${gd?`<defs>${gd}</defs>`:""}<path d="${d}" fill="none" stroke="${halo?"#1d1d1f":sc}" stroke-opacity="${halo?.65:.2}" stroke-width="${halo?6.5:7}" stroke-linecap="round"/><path class="flow" d="${d}" fill="none" stroke="${sc}" stroke-width="2.6" stroke-dasharray="7 6" stroke-linecap="round" marker-end="url(#${mk})"/><circle r="4.4" fill="${c}" stroke="${halo?"#1d1d1f":"#fff"}" stroke-width="1.5"><animateMotion dur="1.7s" repeatCount="indefinite" path="${d}"/></circle>`};
+    h+=`<defs><marker id="ahA" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L11,6 L1,10.5 L3.6,6 z" fill="#ffffff" stroke="#1d1d1f" stroke-width="1.1"/></marker><marker id="ahB" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L11,6 L1,10.5 L3.6,6 z" fill="#7030a0"/></marker></defs>`;
+    if(pi){ if(pr)h+=line(pi,pr,"#ffffff","ahA"); if(pt)h+=line(pi,pt,"#7030a0","ahB"); }
     const gh=(p,c,tc,sc)=>p?`<circle cx="${p[0]}" cy="${p[1]}" r="11" fill="${c}" stroke="${sc||"#fff"}" stroke-width="1.6"/><text x="${p[0]}" y="${p[1]+3.7}" text-anchor="middle" font-size="10.5" font-weight="700" fill="${tc||"#fff"}">${i}</text>`:"";
     h+=(LAYERS.inh?"":gh(pi,"#00b0f0","#03293a"))+(LAYERS.tgt?"":gh(pt,"#7030a0","#fff"))+(LAYERS.res?"":gh(pr,"#fff","#1d1d1f","#1d1d1f"));
     o.innerHTML=h;
