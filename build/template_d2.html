@@ -503,7 +503,7 @@ function barChart(vals,labels,opt){ // risk score bars colored by level
   const Y=v=>T+(H-T-Bm)*(1-v/mx);let g="";[5,10,15,20,25].forEach(v=>g+=`<line x1="${L}" x2="${W-Rr}" y1="${Y(v)}" y2="${Y(v)}" stroke="#ececf1"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end" font-size="10" fill="#8e8e93">${v}</text>`);
   const bars=vals.map((v,i)=>{const x=L+i*bw+bw*.15,w=bw*.7;if(v==null)return `<rect x="${x}" y="${Y(0)-2}" width="${w}" height="2" rx="1" fill="#e5e5ea"/><text x="${x+w/2}" y="${H-10}" text-anchor="middle" font-size="10.5" fill="#c7c7cc">${labels[i]}</text>`;
     const lv=lvOf(v),h=Math.max(3,Y(0)-Y(v));return `<rect x="${x}" y="${Y(v)}" width="${w}" height="${h}" rx="4" fill="${HMC[lv]}" ${i===opt.cur?'stroke="#1d1d1f" stroke-width="2.5"':""}><title>${labels[i]}: ${lv} (${v})</title></rect><text x="${x+w/2}" y="${Y(v)-5}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d1d1f">${v}</text><text x="${x+w/2}" y="${H-10}" text-anchor="middle" font-size="10.5" fill="${i===opt.cur?"#0071e3":"#8e8e93"}" font-weight="${i===opt.cur?700:400}">${labels[i]}</text>`}).join("");
-  const hit=opt.pick?vals.map((v,i)=>`<rect class="hit" data-m="${opt.pick[i]}" x="${L+i*bw}" y="0" width="${bw}" height="${H}" fill="transparent"><title>${labels[i]}: ${v==null?"–":lvOf(v)+" ("+v+")"} · klik untuk membuka periode</title></rect>`).join(""):"";
+  const hit=opt.pick?vals.map((v,i)=>`<rect class="hit" data-m="${opt.pick[i]}"${opt.rd?` data-rd="${String(opt.rd[i]).replace(/"/g,"&quot;")}"`:""} x="${L+i*bw}" y="0" width="${bw}" height="${H}" fill="transparent">${opt.rd?"":`<title>${labels[i]}: ${v==null?"–":lvOf(v)+" ("+v+")"} · klik untuk membuka periode</title>`}</rect>`).join(""):"";
   return `<svg class="ch" viewBox="0 0 ${W} ${H}">${g}${bars}${hit}</svg>`;
 }
 
@@ -577,13 +577,14 @@ function detBody(){
   const fv=t=>{const n=pn(String(t==null?"":t).replace(/,/g,""));return n==null?(t||"–"):nfmt(n)};
   const rrows=PERS.map(m=>rowOf(m,SELR)||{});
   const subv=rrows.map(r=>fv(r.re)),rdv=PERS.map((m,i)=>{const r=rrows[i],p=pcOf(r);return `<b>${LAB[m-1].replace(/ \(.*\)/,"")} 2026</b><br>Capaian <b>${fpc(p)}</b><br>Realisasi <b>${fv(r.re)}${un(x.satuan)}</b><br>Target ${fv(r.tg)}${un(x.satuan)}`});
-  const chart=CHT==="sr"?barChart(sr,lab,{cur:ci,pick:PERS,W:460,H:340}):lineChart(pcs.map(v=>v==null?null:Math.min(Math.max(v,0),KCAP)),lab,{cur:ci,unit:"%",ref:100,refLabel:"target 100%",pick:PERS,W:460,H:350,max:KCAP,raw:pcs,rd:rdv});
+  const rds=PERS.map((m,i)=>{const v=sr[i],z=v!=null?SK[v]:null;if(!z)return `<b>${LAB[m-1].replace(/ \(.*\)/,"")} 2026</b><br>Belum ada data`;const ki="ABCDE".indexOf(z.k);return `<b>${LAB[m-1].replace(/ \(.*\)/,"")} 2026</b><br>Residu <b>${z.lv} ${v}</b><br>Kemungkinan <b>${z.k} · ${KK[0][ki]||""}</b><br>Dampak <b>${z.d} · ${(KD[z.d-1]||[])[0]||""}</b>`});
+  const chart=CHT==="sr"?barChart(sr,lab,{cur:ci,pick:PERS,W:460,H:340,rd:rds}):lineChart(pcs.map(v=>v==null?null:Math.min(Math.max(v,0),KCAP)),lab,{cur:ci,unit:"%",ref:100,refLabel:"target 100%",pick:PERS,W:460,H:350,max:KCAP,raw:pcs,rd:rdv});
   return `<div class="card"><div class="dh"><div><div class="eb">Risiko ${x.id} dari ${R.length}</div><h2>${esc(x.short)}</h2></div>
     <div class="dnav"><span class="st ${es}">${es==="NA"?"–":es}</span><button data-nav="-1" aria-label="Risiko sebelumnya" ${ix<=0?"disabled":""}>‹</button><button data-nav="1" aria-label="Risiko berikutnya" ${ix>=R.length-1?"disabled":""}>›</button></div></div>
     ${hdrTbl(x)}<div class="st4">${st3("Inheren",cur.si)}${st3("Target Residu",cur.st,"","tgt")}${st3("Residu aktual · "+SH[P-1],cur.sr,`<div class="sb">Perubahan: ${chgTxt(cur.ch)}</div>`,"res")}
       <div class="st3 kp" style="--ac:${ESCOL[es]}"><div class="lb">Pencapaian KPI</div><div class="sc" style="color:${ESTX[es]}">${fpc(pc)}</div><div class="lv"><i style="background:${ESCOL[es]}"></i>${es==="NA"?"–":es}</div><div class="sb">Target ${esc(cur.tg)||"–"} · Realisasi ${esc(cur.re)||"–"}</div></div></div>
     <div class="pfm"><div class="pane"><h3>Posisi pada peta risiko</h3>${miniMap()}</div>
-      <div class="pane"><div class="ph"><h3>Tren per bulan</h3><div class="seg"><button data-c="sr" class="${CHT==="sr"?"on":""}">Skala risiko</button><button data-c="kpi" class="${CHT==="kpi"?"on":""}">Pencapaian KPI</button></div></div>${chart}<div class="hint" style="margin:6px 0 0;font-size:12px">Klik bulan pada grafik untuk berpindah periode.${CHT==="kpi"?" Sumbu dibatasi maks "+KCAP+"%. Arahkan kursor ke bulan untuk melihat capaian dan nilai realisasi.":""}</div></div></div>
+      <div class="pane"><div class="ph"><h3>Tren per bulan</h3><div class="seg"><button data-c="sr" class="${CHT==="sr"?"on":""}">Skala risiko</button><button data-c="kpi" class="${CHT==="kpi"?"on":""}">Pencapaian KPI</button></div></div>${chart}<div class="hint" style="margin:6px 0 0;font-size:12px">Klik bulan pada grafik untuk berpindah periode. Arahkan kursor ke bulan untuk melihat rincian.${CHT==="kpi"?" Sumbu dibatasi maks "+KCAP+"%.":""}</div></div></div>
     ${profTables()}</div>`;
 }
 function mxBody(){
