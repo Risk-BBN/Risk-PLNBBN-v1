@@ -177,6 +177,36 @@ a,.link{color:var(--link)}
 @media(max-width:760px){.layout{display:block}.side{position:sticky;inset:auto;width:auto;transform:none;height:auto;flex-wrap:wrap;padding:6px 12px}.hamb{display:none!important}body.menu-open .side{transform:none}.side-ctl label{display:none}nav.tabs{margin:0 auto 0 0}}
 .sumtbl{margin-top:26px}.sumtbl h3{font-size:22px;font-weight:600;letter-spacing:-.02em;margin:0 0 12px}
 .sumtbl table.t{width:100%}.sumtbl td.dsc{font-size:14px;min-width:360px}.sumtbl td.c .sc.tx{min-width:130px;text-align:center}
+
+/* ===== penyempurnaan Apple: halaman putih, kartu abu muda, gerak halus ===== */
+:root{--ease:cubic-bezier(.28,.11,.32,1)}
+body{background:#fff}
+.card{background:#f5f5f7}
+.card .card,.card .tile,.card .info{background:#fff}
+.tile{background:#f5f5f7}
+.card .hintbox,.card .scroll,.card table.t,.card .hmw{background:#fff}
+.card table.t thead th{background:#fff;border-bottom:1px solid #d2d2d7;color:#6e6e73;font-weight:500}
+.card table.t tbody tr{border-bottom:1px solid #ececf0}
+.card table.t tbody tr:last-child{border-bottom:0}
+.pills{background:#ececf0}
+.pills button{transition:background .25s var(--ease),box-shadow .25s var(--ease)}
+.page.on{animation:rise .6s var(--ease) both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.tile,.card,.dot,nav.tabs button,.pills button{transition:transform .3s var(--ease),box-shadow .3s var(--ease),background .25s var(--ease),opacity .25s var(--ease)}
+.tile:hover{transform:scale(1.015);box-shadow:0 8px 28px rgba(0,0,0,.08)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:4px solid rgba(0,113,227,.4);outline-offset:1px}
+.side{border-bottom:1px solid rgba(255,255,255,.08)}
+.pt{font-size:56px;font-weight:600;letter-spacing:-.04em;line-height:1.05}
+.ps{font-size:24px;line-height:1.25;letter-spacing:-.015em;max-width:760px}
+.card h2{font-size:32px;letter-spacing:-.025em;font-weight:600}
+.card h2 .r{font-size:14px;letter-spacing:0;color:#86868b}
+.tile .n{font-size:56px;font-weight:600;letter-spacing:-.04em}
+.tile .l{font-weight:500;color:#6e6e73}
+.hint,.ps,.hmcap{color:#6e6e73}
+.foot{background:#f5f5f7;box-shadow:0 0 0 100vmax #f5f5f7;clip-path:inset(0 -100vmax);margin:44px 0 -56px;padding:20px 0 28px;border:0;font-size:12px;color:#6e6e73;letter-spacing:0}
+.chip{font-weight:500}
+@media(max-width:960px){.pt{font-size:40px}.ps{font-size:19px}.card h2{font-size:24px}.tile .n{font-size:40px}}
+@media(prefers-reduced-motion:reduce){.page.on{animation:none}.tile:hover{transform:none}}
 </style>
 </head>
 <body>
