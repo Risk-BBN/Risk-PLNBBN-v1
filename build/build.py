@@ -17,7 +17,7 @@ RANGES = {'HTML_Bulanan':'A1:P400','HTML_KPI':'A1:L400','HTML_EWS':'A1:P60','HTM
 RANGES.update({k:'A1:AE600' for k in RISK_SHEETS})
 MON = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember']
 
-def fetch(sheet_id=None, ranges=None):
+def fetch(sheet_id=None, ranges=None, unformatted=False):
     sheet_id = sheet_id or SHEET_ID; ranges = ranges or RANGES
     from google.oauth2 import service_account
     from google.auth.transport.requests import AuthorizedSession
@@ -25,7 +25,7 @@ def fetch(sheet_id=None, ranges=None):
         json.loads(os.environ['GOOGLE_SA_KEY']), scopes=['https://www.googleapis.com/auth/spreadsheets.readonly'])
     s = AuthorizedSession(cred)
     q = '&'.join('ranges=' + requests_quote("'%s'!%s" % (k, v)) for k, v in ranges.items())
-    r = s.get('https://sheets.googleapis.com/v4/spreadsheets/%s/values:batchGet?%s' % (sheet_id, q))
+    r = s.get('https://sheets.googleapis.com/v4/spreadsheets/%s/values:batchGet?%s' % (sheet_id, q + ('&valueRenderOption=UNFORMATTED_VALUE' if unformatted else '')))
     r.raise_for_status()
     raw = {}
     for vr in r.json()['valueRanges']:
@@ -128,7 +128,7 @@ LOGIN_JS = open(os.path.join(HERE, 'login_tail.js')).read()
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--raw'); ap.add_argument('--force', action='store_true'); ap.add_argument('--out', default=os.path.join(ROOT, 'index.html'))
-    ap.add_argument('--dump-raw'); ap.add_argument('--raw1')
+    ap.add_argument('--dump-raw'); ap.add_argument('--raw1'); ap.add_argument('--raw1A')
     a = ap.parse_args()
     raw = json.load(open(a.raw)) if a.raw else fetch()
     if a.dump_raw: json.dump(raw, open(a.dump_raw, 'w'), ensure_ascii=False)
@@ -142,7 +142,8 @@ def main():
     d1_html = d1_blob = None; live = {}
     if pw1:
         raw1 = json.load(open(a.raw1)) if a.raw1 else fetch(d1_live.SHEET_ID, d1_live.RANGES)
-        live = d1_live.parse(raw1)
+        rawA = (json.load(open(a.raw1A)) if a.raw1A else fetch(d1_live.SHEET_ID, d1_live.RANGES_A, True)) if (a.raw1A or not a.raw1) else None
+        live = d1_live.parse(raw1, rawA)
         base = decrypt(json.load(open(os.path.join(HERE, 'd1_base.enc.json'))), pw1)
         d1_html, d1_blob = d1_live.merge(base, live)
     digest = hashlib.sha256((blob + json.dumps(live, sort_keys=True, ensure_ascii=False)).encode()).hexdigest()

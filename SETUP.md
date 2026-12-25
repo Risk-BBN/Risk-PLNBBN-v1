@@ -36,5 +36,5 @@ function kePush() {
 ```
 
 ## Catatan
-- Dashboard 1 live untuk tab Export_Risiko, Export_Kinerja, Mitigasi_Detail, Teks_Laporan, Exec_Summary. Bagian lain tetap dari snapshot terenkripsi `build/d1_base.enc.json` (jangan dihapus; build memerlukan `PW_D1` untuk membukanya).
+- Dashboard 1 live untuk tab Export_Risiko, Export_Kinerja, Mitigasi_Detail, Teks_Laporan, Exec_Summary dan A1-A4 (parser `build/d1_atab.py`). Bagian lain tetap dari snapshot terenkripsi `build/d1_base.enc.json` (jangan dihapus; build memerlukan `PW_D1` untuk membukanya).
 - Mengubah tampilan Dashboard 2: edit `build/template_d2.html`, lalu jalankan workflow dengan *force*.

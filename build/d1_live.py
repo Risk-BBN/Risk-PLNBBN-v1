@@ -5,6 +5,7 @@ import base64, datetime, json, re, os
 SHEET_ID = "1jTHW55eL54RDpUJO64cdnjBoDoglMMQ6PfZlnWX8cNY"
 RANGES = {"Export_Risiko": "A1:Z300", "Export_Kinerja": "A1:Z400", "Mitigasi_Detail": "A1:T201",
           "Teks_Laporan": "A1:G404", "Exec_Summary": "A1:C20"}
+RANGES_A = {"A1": "A1:Z90", "A2": "A1:Z160", "A3": "A1:AR80", "A4": "A1:AB60"}
 STR_RISK = {'Nama_Risiko', 'Sheet_Sumber', 'Periode', 'Bulan', 'Inheren_Level', 'Target_Residu_Level', 'Level_Risiko', 'Status_Data'}
 STR_KIN = {'Indikator_ID', 'Indikator', 'Periode', 'Bulan', 'Status_Data'}
 BLN = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"]
@@ -30,7 +31,7 @@ def _table(vals, strset):
         out.append({h: (str(v).strip() if h in strset else _n(v)) for h, v in zip(H, r)})
     return out
 
-def parse(raw):
+def parse(raw, raw_a=None):
     risiko = _table(raw['Export_Risiko'], STR_RISK)
     for d in risiko:
         for k in ('Risk_ID', 'Bulan_Ke', 'Triwulan'):
@@ -59,7 +60,16 @@ def parse(raw):
     ex = {}
     for r in raw['Exec_Summary'][1:]:
         if len(r) >= 3 and str(r[0]).strip().isdigit() and str(r[2]).strip(): ex[str(int(r[0]))] = r[2].strip()
-    return {'risiko': risiko, 'kinerja': kin, 'mitdet': mit, 'teks': teks, 'execSummary': ex}
+    out = {'risiko': risiko, 'kinerja': kin, 'mitdet': mit, 'teks': teks, 'execSummary': ex}
+    if raw_a:
+        import d1_atab
+        a = d1_atab.parse(raw_a)
+        # lindungi dari perubahan tata letak: pakai hanya bila hasilnya masuk akal
+        if a['a1']['nilai'] and any(v is not None for v in a['a1']['nilai'].values()): out['a1'] = a['a1']
+        if a['a2']['per'] and a['a2']['reg']: out['a2'] = a['a2']
+        if a['a3']['rows'] and a['a3']['ang']: out['a3'] = a['a3']
+        if a['a4']['params'] and a['a4']['m']: out['a4'] = a['a4']
+    return out
 
 def tanggal():
     n = datetime.datetime.utcnow() + datetime.timedelta(hours=7)
