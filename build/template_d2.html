@@ -266,6 +266,7 @@ table.mo tbody tr{cursor:pointer;transition:background .15s}table.mo tbody tr:ho
 @media(max-width:1100px){.pane svg.ch{max-width:640px}.pfm{grid-template-columns:1fr}.pfm .pane:first-child{max-width:420px}}
 @media(max-width:960px){.pf{grid-template-columns:1fr}.pfl{position:static;flex-direction:row;overflow-x:auto;padding:8px;border-radius:18px;scrollbar-width:none}.pfl::-webkit-scrollbar{display:none}.pfl .cap{display:none}.pli{width:auto;flex:none;white-space:nowrap}.pli .pc,.pli .lvt{display:none}.st4{grid-template-columns:repeat(2,minmax(0,1fr))}.dh{flex-wrap:wrap}.pfd .card{padding:20px 16px}}
 @media(max-width:520px){.st3 .sc{font-size:32px}.pfm .pane{padding:14px}}
+.used{background:#fff4b8!important;box-shadow:inset 0 0 0 1.5px #f5d44a}.usedn{display:flex;align-items:center;gap:7px;font-size:12px;color:#6e6e73;margin-top:8px}.usedn i{width:14px;height:14px;border-radius:4px;background:#fff4b8;box-shadow:inset 0 0 0 1.5px #f5d44a}
 </style>
 </head>
 <body>
@@ -369,7 +370,7 @@ function pagePeta(){
   const tbl=`<div class="scroll"><table class="t nv sm"><colgroup><col style="width:52px"><col><col style="width:178px"><col style="width:178px"><col style="width:178px"></colgroup><thead><tr><th style="width:52px">No.</th><th style="text-align:left">Deskripsi Risiko</th><th class="g-inh">Risiko Inheren</th><th class="g-tgt">Risiko Target</th><th class="g-res">Risiko Residu</th></tr></thead><tbody>`+
     R.map(x=>{const r=rowOf(m,x.id)||{};return `<tr data-i="${x.id}"><td class="c no">${x.id}</td><td class="dsc">${esc(x.nama)}</td>${lvc(r.si)}${lvc(r.st)}${lvc(r.sr)}</tr>`}).join("")+`</tbody></table></div>`;
   const leg=LV.map(l=>`<span class="chip" style="--cb:${LCB[l]};--cc:${SOLID[l]}">${l}</span>`).join("");
-  $("#p-peta").innerHTML=`<h1 class="pt">Peta Risiko</h1><div class="ps">Periode ${perLabel(m)} · <b>${perhatian?perhatian+" hal perlu perhatian":"tidak ada risiko level tinggi"}</b></div>
+  $("#p-peta").innerHTML=`<h1 class="pt">Peta Risiko 2026</h1><div class="ps">Periode ${perLabel(m)} · <b>${perhatian?perhatian+" hal perlu perhatian":"tidak ada risiko level tinggi"}</b></div>
   <div class="tiles">${tiles}</div>
   <div class="card"><h2>Peta Risiko<span class="r">Dekatkan kursor ke nomor risiko untuk melihat rincian dan arah benang</span></h2>
    <div class="mapgrid"><div><div class="hmw"><div class="hmrel" id="hmrel">${hm}<svg class="ovl" id="ovl"></svg></div></div></div>
@@ -474,7 +475,7 @@ function profTablesRaw(){
   let h=`<div class="sec">Level Risiko & KRI — ${MON[P-1]}</div><div class="scroll"><table class="t nv"><thead><tr><th rowspan="2">No.</th><th rowspan="2" style="min-width:200px">Deskripsi Risiko</th><th colspan="3">Level Risiko</th><th rowspan="2">Perubahan</th><th colspan="3" class="kri">KRI</th></tr><tr><th>Inheren</th><th>Target</th><th>TW</th><th class="kri">Target</th><th class="kri">Realisasi</th><th class="kri">Pencapaian</th></tr></thead><tbody><tr><td class="c">${SELR}</td><td>${esc(mr[0]||"")}</td><td>${lvTxt(mr[1])}</td><td>${lvTxt(mr[2])}</td><td>${lvTxt(mr[3])}</td><td class="c" style="font-weight:700">${({"►":"● Tetap","▲":"▲ Naik","▼":"▼ Turun"})[mr[4]]||esc(mr[4]||"–")}</td><td class="c">${esc(mr[5]||"–")}</td><td class="c">${esc(mr[6]||"–")}</td><td class="c"><b>${esc(mr[7]||"–")}</b></td></tr></tbody></table></div>`;
   if(B.real.length){h+=`<div class="sec">Realisasi level risiko</div><div class="scroll"><table class="t nv"><thead><tr><th rowspan="2">No.</th><th rowspan="2">Realisasi level risiko</th><th colspan="2">Tingkat Kemungkinan</th><th colspan="2">Tingkat Dampak</th><th colspan="2">Tingkat Risiko</th></tr><tr><th>Nilai</th><th>Skala</th><th>Nilai</th><th>Skala</th><th>Nilai</th><th>Skala</th></tr></thead><tbody>`+
     B.real.map((r,i)=>{const lv=LV.find(l=>l===r[6]);return `<tr><td class="c">${i+1}</td><td>${esc(r[0])}</td><td class="c bl">${esc(r[1])}</td><td class="c bl">${esc(r[2])}</td><td class="c bl">${esc(r[3])}</td><td class="c bl">${esc(r[4])}</td><td class="c bl" style="background:#dbe8f7">${esc(r[5])}</td><td class="c" style="background:${lv?HMC[lv]:"#dbe8f7"};color:${lv&&dark(lv)?"#fff":"#1d1d1f"};font-weight:700">${esc(r[6])}</td></tr>`}).join("")+`</tbody></table></div>`;}
-  const cons=(title,hd,h2,rows)=>{if(!rows.length)return"";return `<div class="sec">${title}</div><div class="scroll"><table class="t nv bl2"><thead><tr>${hd.map((x,i)=>`<th${i===6?' style="min-width:280px"':""}>${esc(x)}</th>`).join("")}</tr><tr class="fm"><th></th>${h2.map(x=>`<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>`+rows.map(r=>`<tr>${r.map((x,i)=>i===0?`<td class="c"><b>${esc(x)}</b></td>`:i===6?`<td class="note">${esc(x)||"–"}</td>`:`<td class="c">${esc(x)||"–"}</td>`).join("")}</tr>`).join("")+`</tbody></table></div>`};
+  const cons=(title,hd,h2,rows)=>{if(!rows.length)return"";return `<div class="sec">${title}</div><div class="scroll"><table class="t nv bl2"><thead><tr>${hd.map((x,i)=>`<th${i===6?' style="min-width:280px"':""}>${esc(x)}</th>`).join("")}</tr><tr class="fm"><th></th>${h2.map(x=>`<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>`+rows.map(r=>{const fv=String(r[5]||"").trim(),us=(fv&&fv!=="–"&&fv!=="-")?5:4;return `<tr>${r.map((x,i)=>i===0?`<td class="c"><b>${esc(x)}</b></td>`:i===6?`<td class="note">${esc(x)||"–"}</td>`:`<td class="c${i===us?" used":""}"${i===us?' title="Angka yang dipakai"':""}>${esc(x)||"–"}</td>`).join("")}</tr>`}).join("")+`</tbody></table></div><div class="usedn"><i></i>Angka yang dipakai pada perhitungan</div>`};
   h+=cons("Pertimbangan Tingkat Kemungkinan",B.kh,B.kh2||[],B.k)+cons("Pertimbangan Tingkat Dampak",B.dh,B.dh2||[],B.d);
   if(B.unit)h+=`<div class="hint" style="margin-top:8px;font-style:italic">* ${esc(B.unit)}</div>`;
   const bt=pn(String(B.batas).replace(/\s/g,""));
@@ -537,13 +538,12 @@ document.addEventListener("keydown",e=>{if(PAGE!=="peta"||PSUB!=="profil"||e.alt
   if(e.key==="ArrowRight"&&i<R.length-1){e.preventDefault();pickRisk(R[i+1].id,true)}
   else if(e.key==="ArrowLeft"&&i>0){e.preventDefault();pickRisk(R[i-1].id,true)}});
 function pageP1(){
-  const pills=`<div class="pills"><button data-s="peta" class="${PSUB==="peta"?"on":""}">Peta Risiko</button><button data-s="profil" class="${PSUB==="profil"?"on":""}">Profil Risiko</button></div>`;
-  if(PSUB==="peta"){pagePeta();$("#p-peta").insertAdjacentHTML("beforeend",mxBody());
-    $("#p-peta .ps").insertAdjacentHTML("afterend",pills);
-    $("#p-peta").querySelectorAll(".mx tbody tr").forEach((t,i)=>{t.style.cursor="pointer";t.onclick=()=>{SELR=R[i].id;PSUB="profil";pageP1();window.scrollTo(0,0)}});}
+  const pills=`<div class="pills"><button data-s="peta" class="${PSUB==="peta"?"on":""}">Summary Risiko</button><button data-s="profil" class="${PSUB==="profil"?"on":""}">Detail Risiko</button></div>`;
+  if(PSUB==="peta"){pagePeta();
+    $("#p-peta .ps").insertAdjacentHTML("afterend",pills);}
   else{
     if(!SELR)SELR=1;
-    $("#p-peta").innerHTML=`<h1 class="pt">Profil Risiko</h1><div class="ps">Detail tiap risiko · Periode ${perLabel(P)}</div>${pills}<div class="pf">${riskList()}<div class="pfd">${detBody()}</div></div>`;
+    $("#p-peta").innerHTML=`<h1 class="pt">Detail Risiko</h1><div class="ps">Detail tiap risiko · Periode ${perLabel(P)}</div>${pills}<div class="pf">${riskList()}<div class="pfd">${detBody()}</div></div>`;
     const root=$("#p-peta");
     root.querySelectorAll(".pli").forEach(b=>b.onclick=()=>pickRisk(+b.dataset.r,true));
     root.querySelectorAll(".dnav button").forEach(b=>b.onclick=()=>pickRisk(SELR+(+b.dataset.nav),false));
