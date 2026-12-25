@@ -272,6 +272,20 @@ table.mo tbody tr{cursor:pointer;transition:background .15s}table.mo tbody tr:ho
 .mmg{position:relative}.mmt{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4;overflow:visible}
 .mmh{font-size:12px;color:#86868b;margin-top:8px;line-height:1.4}.mmh b{color:#1d1d1f;font-weight:600}
 @media(max-width:520px){.st3 .sv{font-size:21px}}
+table.hdt{width:100%;border-collapse:collapse;margin:0 0 16px;background:#fff;border-radius:14px;overflow:hidden;font-size:14px}
+table.hdt th{background:#1f3864;color:#fff;text-align:left;font-weight:600;padding:10px 16px;width:190px;border-bottom:1px solid rgba(255,255,255,.25);white-space:nowrap}
+table.hdt td{padding:10px 16px;font-weight:600;border-bottom:1px solid #e5e8f0}table.hdt tr:last-child th,table.hdt tr:last-child td{border-bottom:0}
+table.hdt .sat{font-weight:400;color:#6e6e73}
+@media(max-width:600px){table.hdt th{width:110px;white-space:normal;padding:9px 10px}table.hdt td{padding:9px 10px}}
+/* lebih lebar + kolom kriteria rapi */
+.content{max-width:1520px}.side{padding-left:max(22px,calc((100vw - 1520px)/2 + 22px));padding-right:max(22px,calc((100vw - 1520px)/2 + 22px))}
+table.tq{table-layout:auto}table.tq th,table.tq td{padding:11px 14px}
+table.tq td:nth-last-child(2),table.tq th:nth-last-child(2){white-space:nowrap}
+table.tq.dm td:nth-child(5),table.tq.dm th:nth-child(5){width:230px;white-space:nowrap}
+table.tq.dm td:nth-child(6),table.tq.dm th:nth-child(6){width:120px;white-space:nowrap}
+table.tq.km td:last-child,table.tq.km th:last-child{width:150px;white-space:nowrap}
+table.tq td:nth-child(1),table.tq th:nth-child(1){width:70px}
+table.tq td:nth-child(2){min-width:130px}
 </style>
 </head>
 <body>
@@ -484,11 +498,11 @@ function profTablesRaw(){
   h+=cons("Pertimbangan Tingkat Kemungkinan",B.kh,B.kh2||[],B.k)+cons("Pertimbangan Tingkat Dampak",B.dh,B.dh2||[],B.d);
   if(B.unit)h+=`<div class="hint" style="margin-top:8px;font-style:italic">* ${esc(B.unit)}</div>`;
   const bt=pn(String(B.batas).replace(/\s/g,""));
-  if(B.crit.length&&bt!=null){h+=`<div class="sec">Kriteria Tingkat Dampak</div><div class="hint"><b style="color:#0071e3;font-size:15px">${nfmt(bt)}</b> &nbsp;<i>Batasan Risiko (Target) — diambil dari target KRI bulanan${B.unit?" ("+esc(B.unit)+")":""}</i></div><div class="scroll"><table class="t tq"><thead><tr><th class="c">Skala</th><th>Kriteria Dampak</th><th>Range Dampak Finansial</th><th>Deskripsi Dampak</th><th class="c">Rentang Nilai${B.unit?" ("+esc(B.unit.replace(/^dalam /,""))+")":""}</th><th class="c">% Batas</th></tr></thead><tbody>`+
+  if(B.crit.length&&bt!=null){h+=`<div class="sec">Kriteria Tingkat Dampak</div><div class="hint"><b style="color:#0071e3;font-size:15px">${nfmt(bt)}</b> &nbsp;<i>Batasan Risiko (Target) — diambil dari target KRI bulanan${B.unit?" ("+esc(B.unit)+")":""}</i></div><div class="scroll"><table class="t tq dm"><thead><tr><th class="c">Skala</th><th>Kriteria Dampak</th><th>Range Dampak Finansial</th><th>Deskripsi Dampak</th><th class="c">Rentang Nilai${B.unit?" ("+esc(B.unit.replace(/^dalam /,""))+")":""}</th><th class="c">% Batas</th></tr></thead><tbody>`+
     KD.map((k,i)=>{const lo=bt*k[3],hi=k[4]==null?null:bt*k[4];const cur=(B.real[0]&&String(B.real[0][4])===String(i+1));return `<tr${cur?' style="background:#fff8d6"':""}><td class="c">${i+1}</td><td class="c">${k[0]}</td><td class="c" style="font-style:italic;font-size:12px">${k[1]}</td><td>${k[2]}</td><td class="c">${hi==null?"> "+nfmt(lo):nfmt(lo)+" – "+nfmt(hi)}</td><td class="c">${k[4]==null?"> 25%":(k[3]*100)+"–"+(k[4]*100)+"%"}</td></tr>`}).join("")+`</tbody></table></div>`;}
   const r0=B.real[0],ks=r0?String(r0[2]):null,PR=["< 20%","20% – 40%","40% – 60%","60% – 80%","80% – 100%"];
   h+=`<div class="sec">Kriteria Tingkat Kemungkinan</div>`+(r0&&r0[1]!=null&&r0[1]!==""?`<div class="hint"><b style="color:#0071e3;font-size:15px">${esc(r0[1])}</b> &nbsp;<i>Nilai tingkat kemungkinan bulan ini — masuk skala ${esc(r0[2])}${KK[0][+ks-1]?" ("+KK[0][+ks-1]+")":""}</i></div>`:"")+
-    `<div class="scroll"><table class="t tq"><thead><tr><th class="c">Skala</th><th class="c">Kriteria Kemungkinan</th><th class="c">Frekuensi Kejadian</th><th>Deskripsi Kemungkinan</th><th class="c">Probabilitas</th></tr></thead><tbody>`+
+    `<div class="scroll"><table class="t tq km"><thead><tr><th class="c">Skala</th><th class="c">Kriteria Kemungkinan</th><th class="c">Frekuensi Kejadian</th><th>Deskripsi Kemungkinan</th><th class="c">Probabilitas</th></tr></thead><tbody>`+
     KK[0].map((n,i)=>`<tr${ks===String(i+1)?' style="background:#fff8d6"':""}><td class="c">${i+1}</td><td class="c">${n}</td><td class="c" style="font-style:italic;font-size:12px">${KK[2][1][i]}</td><td>${KK[1][1][i]}</td><td class="c">${PR[i]}</td></tr>`).join("")+`</tbody></table></div>`;
   return h;
 }
@@ -498,6 +512,8 @@ function profTables(){
   return raw.split('<div class="sec">').slice(1).map(part=>{const k=part.indexOf("</div>");const t=part.slice(0,k);return acc(t,part.slice(k+6),true);}).join("");
 }
 let CHT="sr";
+function hdrTbl(x){const h=(DATA.hdr||{})[x.id]||{};const rows=[["ID Risiko :",h.id||x.id],["Deskripsi Risiko :",h.desk||x.nama],["Sasaran Kinerja",h.sasaran||""]];
+  return `<table class="hdt"><tbody>${rows.filter(r=>r[1]).map(r=>`<tr><th>${r[0]}</th><td>${esc(r[1])}${r[0]==="Sasaran Kinerja"&&x.satuan?` <span class="sat">· satuan ${esc(x.satuan)}</span>`:""}</td></tr>`).join("")}</tbody></table>`;}
 const ESCOL={AMAN:"#34c759",WASPADA:"#ffcc00",BAHAYA:"#ff3b30",NA:"#c7c7cc"},ESTX={AMAN:"#248a3d",WASPADA:"#8a6100",BAHAYA:"#d70015",NA:"#86868b"};
 function st3(lb,sc,extra,th){const lv=lvOf(sc);return `<div class="st3${th?" clk"+(TH===th?" act":""):""}" ${th?`data-th="${th}" role="button" tabindex="0" title="Klik untuk menampilkan arah benang di peta risiko"`:""} style="--ac:${lv?HMC[lv]:"#d2d2d7"}"><div class="lb">${lb}</div><div class="sv">${lv?lv+" <b>"+sc+"</b>":"–"}</div>${extra||""}</div>`;}
 let TH=null;
@@ -527,9 +543,9 @@ function detBody(){
   const ci=PERS.indexOf(P),pc=pcOf(cur),es=ewsStatus(pc),ix=R.findIndex(z=>z.id===SELR);
   const tb=PERS.map(m=>{const r=rowOf(m,SELR)||{};const p=pcOf(r),st=ewsStatus(p);return `<tr data-m="${m}"${m===P?' class="cur"':""}><td>${LAB[m-1]}</td><td class="c">${esc(r.tg)||"–"}</td><td class="c">${esc(r.re)||"–"}</td><td class="c">${fpc(p)}</td><td><span class="st ${st}">${st==="NA"?"–":st}</span></td><td>${lvCell(r.si)}</td><td>${lvCell(r.st)}</td><td>${lvCell(r.sr)}</td><td class="c">${esc(r.ch)||"–"}</td></tr>`}).join("");
   const chart=CHT==="sr"?barChart(sr,lab,{cur:ci,pick:PERS,W:460,H:340}):lineChart(pcs.map(v=>v==null?null:Math.min(Math.max(v,0),KCAP)),lab,{cur:ci,unit:"%",ref:100,refLabel:"target 100%",pick:PERS,W:460,H:340,max:KCAP,raw:pcs});
-  return `<div class="card"><div class="dh"><div><div class="eb">Risiko ${x.id} dari ${R.length}</div><h2>${esc(x.short)}</h2><div class="hint">${esc(x.nama)} · satuan ${esc(x.satuan)}</div></div>
+  return `<div class="card"><div class="dh"><div><div class="eb">Risiko ${x.id} dari ${R.length}</div><h2>${esc(x.short)}</h2></div>
     <div class="dnav"><span class="st ${es}">${es==="NA"?"–":es}</span><button data-nav="-1" aria-label="Risiko sebelumnya" ${ix<=0?"disabled":""}>‹</button><button data-nav="1" aria-label="Risiko berikutnya" ${ix>=R.length-1?"disabled":""}>›</button></div></div>
-    <div class="st4">${st3("Inheren",cur.si)}${st3("Target Residu",cur.st,"","tgt")}${st3("Residu aktual · "+SH[P-1],cur.sr,`<div class="sb">Perubahan: ${chgTxt(cur.ch)}</div>`,"res")}
+    ${hdrTbl(x)}<div class="st4">${st3("Inheren",cur.si)}${st3("Target Residu",cur.st,"","tgt")}${st3("Residu aktual · "+SH[P-1],cur.sr,`<div class="sb">Perubahan: ${chgTxt(cur.ch)}</div>`,"res")}
       <div class="st3 kp" style="--ac:${ESCOL[es]}"><div class="lb">Pencapaian KPI</div><div class="sc" style="color:${ESTX[es]}">${fpc(pc)}</div><div class="lv"><i style="background:${ESCOL[es]}"></i>${es==="NA"?"–":es}</div><div class="sb">Target ${esc(cur.tg)||"–"} · Realisasi ${esc(cur.re)||"–"}</div></div></div>
     <div class="pfm"><div class="pane"><h3>Posisi pada peta risiko</h3>${miniMap()}</div>
       <div class="pane"><div class="ph"><h3>Tren per bulan</h3><div class="seg"><button data-c="sr" class="${CHT==="sr"?"on":""}">Skala risiko</button><button data-c="kpi" class="${CHT==="kpi"?"on":""}">Pencapaian KPI</button></div></div>${chart}<div class="hint" style="margin:6px 0 0;font-size:12px">Klik bulan pada grafik untuk berpindah periode.${CHT==="kpi"?" Sumbu dibatasi maks "+KCAP+"%.":""}</div></div></div>

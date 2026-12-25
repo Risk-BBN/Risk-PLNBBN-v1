@@ -105,6 +105,24 @@ def parse_prof(raw):
             for rid in ids: out.setdefault(rid, {})[m] = B
     return {str(k): {str(m): v for m, v in d.items()} for k, d in out.items()}
 
+def parse_hdr(raw):
+    out = {}
+    for sh, ids in RISK_SHEETS.items():
+        rows = raw.get(sh, [])[:12]; h = {}
+        for r in rows:
+            k = g(r, 1).rstrip(':').strip().lower(); v = (r[3] if len(r) > 3 else '').strip()
+            if k == 'id risiko': h['id'] = v
+            elif k == 'deskripsi risiko': h['desk'] = v
+            elif k == 'sasaran kinerja': h['sasaran'] = v
+        for rid in ids:
+            d = h.get('desk', '')
+            if len(ids) > 1:
+                ln = [x.strip() for x in d.split('\n') if x.strip()]
+                m = next((x for x in ln if re.match(r'%d\s*\.' % rid, x)), None)
+                if m: d = re.sub(r'^\d+\s*\.\s*', '', m)
+            out[str(rid)] = {'id': str(rid), 'desk': d, 'sasaran': h.get('sasaran', '')}
+    return out
+
 def decrypt(E, pw):
     from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
     from cryptography.hazmat.primitives import hashes
@@ -132,7 +150,7 @@ def main():
     a = ap.parse_args()
     raw = json.load(open(a.raw)) if a.raw else fetch()
     if a.dump_raw: json.dump(raw, open(a.dump_raw, 'w'), ensure_ascii=False)
-    data = parse_main(raw); data['prof'] = parse_prof(raw)
+    data = parse_main(raw); data['prof'] = parse_prof(raw); data['hdr'] = parse_hdr(raw)
     n_rows = sum(len(v) for v in data['rows'].values())
     if n_rows < 50 or len(data['prof']) < 11: sys.exit('Data tidak lengkap (rows=%d, prof=%d); build dibatalkan' % (n_rows, len(data['prof'])))
     blob = json.dumps(data, ensure_ascii=False, separators=(',', ':'))
