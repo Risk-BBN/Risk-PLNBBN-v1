@@ -422,7 +422,7 @@ function renderNav(){
   $("#nav").innerHTML=TABS.map(([k,t])=>`<button role="tab" data-t="${k}" aria-selected="${k===PAGE}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">${ICONS[k]}</svg>${t}${k==="mit"?`<span class="bdg">${nb||""}</span>`:""}</button>`).join("");
   $("#nav").querySelectorAll("button").forEach(b=>b.onclick=()=>{PAGE=b.dataset.t;document.body.classList.remove("menu-open");render();window.scrollTo(0,0)});
 }
-function countBahaya(){return R.filter(x=>ewsStatus(pcOf(rowOf(P,x.id)))==="BAHAYA").length;}
+function countBahaya(){return R.filter(x=>(sheetSt(P,x.id)||ewsStatus(pcOf(rowOf(P,x.id))))==="BAHAYA").length;}
 
 /* ---------- Peta ---------- */
 function marks(m){
@@ -504,19 +504,20 @@ function pagePeta(){
 }
 
 /* ---------- EWS ---------- */
+function sheetSt(m,id){const e=DATA.ews;if(!e||e.periode!==MON[m-1])return null;const o=e.rows.find(z=>z.no===id);const v=o&&String(o.st||"").trim().toUpperCase();return v&&["AMAN","WASPADA","BAHAYA"].includes(v)?v:null;}
 function pageEws(){
   const m=P,pm=prevM(m);
-  const rows=R.map(x=>{const r=rowOf(m,x.id)||{},p=pcOf(r),pp=pm?pcOf(rowOf(pm,x.id)):null,st=ewsStatus(p),tr=trend(m,x.id);
+  const rows=R.map(x=>{const r=rowOf(m,x.id)||{},p=pcOf(r),pp=pm?pcOf(rowOf(pm,x.id)):null,st=sheetSt(m,x.id)||ewsStatus(p),tr=trend(m,x.id);
     return {x,r,p,pp,st,tr};});
   const cn={AMAN:0,WASPADA:0,BAHAYA:0};rows.forEach(o=>{if(cn[o.st]!=null)cn[o.st]++;});
   const icn={AMAN:"🟢",WASPADA:"🟡",BAHAYA:"🔴"},ds={AMAN:"Hijau (≥100%) – risiko terkendali",WASPADA:"Kuning (96–<100%) – mendekati ambang, perlu perhatian",BAHAYA:"Merah (<96%) – target berpotensi tidak tercapai, perlu tindakan korektif segera"};
   const rek={AMAN:"Terkendali",WASPADA:"Mendekati ambang – perlu perhatian",BAHAYA:"Bahaya - tindakan korektif segera",NA:"Data belum tersedia"};
   const bar=(p)=>{const w=p==null?0:Math.max(2,Math.min(100,p));const c=p==null?"#ccc":p>=100?"#34c759":p>=96?"#ffcc00":"#ff3b30";return `<div class="pcb"><span style="min-width:52px">${fpc(p)}</span><div class="b"><i style="width:${w}%;background:${c}"></i></div></div>`};
-  const body=rows.map(({x,r,p,st})=>`<tr><td class="c no">${x.id}</td><td class="nm">${esc(x.nama)}</td><td class="kp2"><b>${esc(x.short)}</b><small>${esc(x.satuan)}</small></td><td class="num">${esc(r.tg)||"–"}</td><td class="num">${esc(r.re)||"–"}</td><td class="c pcv" style="color:${p==null?"#8e8e93":p>=100?"#1f8f3a":p>=96?"#b07d00":"#d70015"}">${fpc(p)}</td><td class="c">${lvCell(r.sr)}</td><td class="c"><span class="st ${st}">${st==="NA"?"–":icn[st]+" "+st}</span></td></tr>`).join("");
+  const body=rows.map(({x,r,p,st})=>`<tr><td class="c no">${x.id}</td><td class="nm">${esc(x.nama)}</td><td class="kp2"><b>${esc(x.short)}</b><small>${esc(x.satuan)}</small></td><td class="num">${esc(r.tg)||"–"}</td><td class="num">${esc(r.re)||"–"}</td><td class="c pcv" style="color:${{AMAN:"#1f8f3a",WASPADA:"#b07d00",BAHAYA:"#d70015"}[st]||"#8e8e93"}">${fpc(p)}</td><td class="c">${lvCell(r.sr)}</td><td class="c"><span class="st ${st}">${st==="NA"?"–":icn[st]+" "+st}</span></td></tr>`).join("");
   $("#p-ews").innerHTML=`<h1 class="pt">Status Mitigasi</h1><div class="ps">Early Warning System · deteksi potensi terjadinya risiko berdasarkan kinerja KPI · <b>${cn.BAHAYA} bahaya, ${cn.WASPADA} waspada</b></div>
   <div class="ewst">${["AMAN","WASPADA","BAHAYA"].map(k=>`<div class="tile ${k}"><div class="l" style="margin:0">${icn[k]} ${k}</div><div class="n">${cn[k]}</div><div class="none" style="margin-top:8px">${ds[k]}</div></div>`).join("")}</div>
-  <div class="card"><h2>Monitoring KPI & Status EWS — ${MON[m-1]}</h2><div class="hint">Status berdasarkan pencapaian KPI bulan berjalan terhadap target. </div>
-  <div class="scroll"><table class="t ew"><thead><tr><th class="c">No.</th><th>Deskripsi Risiko</th><th>KPI</th><th class="r">Target</th><th class="r">Realisasi</th><th>Pencapaian ${MON[m-1]}</th><th class="c">Level Residu</th><th class="c">Status EWS</th></tr></thead><tbody>${body}</tbody></table></div></div>
+  <div class="card"><h2>Monitoring Mitigasi Risiko — ${MON[m-1]}</h2><div class="hint">Status KRI mengikuti kolom Status EWS pada Google Sheet (tab HTML_EWS). </div>
+  <div class="scroll"><table class="t ew"><thead><tr><th class="c">No.</th><th>Deskripsi Risiko</th><th>KPI</th><th class="r">Target</th><th class="r">Realisasi</th><th>Pencapaian ${MON[m-1]}</th><th class="c">Level Residu</th><th class="c">Status KRI</th></tr></thead><tbody>${body}</tbody></table></div></div>
 `;
 }
 
