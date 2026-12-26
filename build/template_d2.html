@@ -555,6 +555,7 @@ table.mt2 td.pe .pn{background:#f2f2f7;color:#515154;width:26px;height:26px;bord
 .ewst .tile.AMAN{border-top-color:#e8e8ed}.ewst .tile.WASPADA{border-top-color:#e8e8ed}.ewst .tile.BAHAYA{border-top-color:#e8e8ed}
 .ewst .tile .sd{width:11px;height:11px}
 table.t.ew td.num{font-size:14px;line-height:1.4}
+.cmpt{display:inline-block;font-size:12.5px;font-weight:600;color:#515154;background:#f2f2f7;border-radius:999px;padding:4px 11px;cursor:help;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -735,6 +736,7 @@ function mitSection(rows,m){
       <table class="mt2"><thead><tr><th>Penyebab Risiko</th><th>Mitigasi</th><th>Action Plan</th><th>Pemantauan</th></tr></thead><tbody>${rowsM}</tbody></table></div></details>`}).join("");
   return `<div class="msec" id="s-mit"><h2 class="mh2">Rencana Mitigasi</h2>${list.length?cards:`<div class="mempty ok"><b>Tidak ada risiko Waspada atau Bahaya</b><span>Semua risiko terkendali pada ${MON[m-1]}.</span></div>`}</div>`;
 }
+function cmp(t){t=String(t||"").trim();if(!t)return "–";const p=t.split(";");return p.length>1?`<span class="cmpt" title="${esc(t)}">${p.length} komponen</span>`:esc(t)}
 function pageEws(){
   const m=P,pm=prevM(m);
   const rows=R.map(x=>{const r=rowOf(m,x.id)||{},p=pcOf(r),pp=pm?pcOf(rowOf(pm,x.id)):null,st=sheetSt(m,x.id)||ewsStatus(p),tr=trend(m,x.id);
@@ -743,7 +745,7 @@ function pageEws(){
   const icn={AMAN:"<i class=\"sd\"></i>",WASPADA:"<i class=\"sd\"></i>",BAHAYA:"<i class=\"sd\"></i>"},ds={AMAN:"Hijau (≥100%) – risiko terkendali",WASPADA:"Kuning (96–<100%) – mendekati ambang, perlu perhatian",BAHAYA:"Merah (<96%) – target berpotensi tidak tercapai, perlu tindakan korektif segera"};
   const rek={AMAN:"Terkendali",WASPADA:"Mendekati ambang – perlu perhatian",BAHAYA:"Bahaya - tindakan korektif segera",NA:"Data belum tersedia"};
   const bar=(p)=>{const w=p==null?0:Math.max(2,Math.min(100,p));const c=p==null?"#ccc":p>=100?"#34c759":p>=96?"#ffcc00":"#ff3b30";return `<div class="pcb"><span style="min-width:52px">${fpc(p)}</span><div class="b"><i style="width:${w}%;background:${c}"></i></div></div>`};
-  const body=rows.map(({x,r,p,st})=>`<tr><td class="c no">${x.id}</td><td class="nm">${esc(x.nama)}</td><td class="kp2"><b>${esc(x.short)}</b><small>${esc(x.satuan)}</small></td><td class="num">${esc(r.tg)||"–"}</td><td class="num">${esc(r.re)||"–"}</td><td class="c pcv" style="color:${{AMAN:"#3f7d58",WASPADA:"#9a7a1f",BAHAYA:"#b5544d"}[st]||"#8e8e93"}">${fpc(p)}</td><td class="c">${lvCell(r.sr)}</td><td class="c"><span class="st ${st}">${st==="NA"?"–":icn[st]+" "+st}</span></td></tr>`).join("");
+  const body=rows.map(({x,r,p,st})=>`<tr><td class="c no">${x.id}</td><td class="nm">${esc(x.nama)}</td><td class="kp2"><b>${esc(x.short)}</b><small>${esc(x.satuan)}</small></td><td class="num">${cmp(r.tg)}</td><td class="num">${cmp(r.re)}</td><td class="c pcv" style="color:${{AMAN:"#3f7d58",WASPADA:"#9a7a1f",BAHAYA:"#b5544d"}[st]||"#8e8e93"}">${fpc(p)}</td><td class="c">${lvCell(r.sr)}</td><td class="c"><span class="st ${st}">${st==="NA"?"–":icn[st]+" "+st}</span></td></tr>`).join("");
   $("#p-ews").innerHTML=`<h1 class="pt">Status Mitigasi</h1>
   <nav class="anav"><a href="#s-kri">Status KRI</a><a href="#s-mon">Monitoring</a><a href="#s-mit">Rencana Mitigasi</a></nav>
   ${kriMatrix(m)}
