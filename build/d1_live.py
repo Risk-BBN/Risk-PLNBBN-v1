@@ -8,7 +8,7 @@ RANGES = {"Export_Risiko": "A1:Z300", "Export_Kinerja": "A1:Z400", "Mitigasi_Det
 RISK_TABS = ['1.EBITDA', '2.BOPO', '3.Kualitas', '4. ISP', '5. Blending', '678. Pasokan BB', '9. Beyond kWh', '10.COP', '11. ICOFR']
 RANGES_B = {t: "A1:AO500" for t in RISK_TABS}                      # diambil FORMATTED (teks tabel apa adanya)
 RANGES_C = {"DASHBOARD LMR": "A1:AQ120", "Data target": "A1:AX120", "Ambang Batas": "A1:AJ60",
-            "Export_Komposit": "A1:Z60"}                           # diambil UNFORMATTED (angka mentah)
+            "Export_Komposit_Detail": "A1:Z60"}                           # diambil UNFORMATTED (angka mentah)
 RANGES_A = {"A1": "A1:Z90", "A2": "A1:Z160", "A3": "A1:AR80", "A4": "A1:AB60"}
 STR_RISK = {'Nama_Risiko', 'Sheet_Sumber', 'Periode', 'Bulan', 'Inheren_Level', 'Target_Residu_Level', 'Level_Risiko', 'Status_Data'}
 STR_KIN = {'Indikator_ID', 'Indikator', 'Periode', 'Bulan', 'Status_Data'}
@@ -103,8 +103,8 @@ def extras(D, raw_b, raw_c):
             if len(inp) >= 9: D['lmr']['input'] = inp
             if ews.get('aman') and ews.get('waspada'): D['lmr']['ews'] = ews
         else: notes.append('lmr')
-    if raw_c and raw_c.get('Export_Komposit'):
-        k = d1_misc.parse_komposit(raw_c['Export_Komposit'], D.get('komposit', {}))
+    if raw_c and raw_c.get('Export_Komposit_Detail'):
+        k = d1_misc.parse_komposit(raw_c['Export_Komposit_Detail'], D.get('komposit', {}))
         if k and len(k['tw']) >= 3: D['komposit'] = k
         else: notes.append('komposit')
     if notes: print('Dashboard 1: bagian memakai snapshot ->', ', '.join(notes))
