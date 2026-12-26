@@ -9,7 +9,7 @@ on:
         description: "Paksa bangun ulang walau data tidak berubah"
         type: boolean
         default: false
-  repository_dispatch:           # dipanggil Apps Script saat Sheet diedit
+  repository_dispatch:           # dipanggil Apps Script saat data Sheet berubah
     types: [sheet-updated]
 
 permissions:
