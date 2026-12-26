@@ -475,6 +475,21 @@ table.mt2 td.pe{font-size:14.5px}
 #p-ews .st{display:inline-flex;align-items:center;gap:6px;font-weight:600}
 #p-ews .lvc{filter:saturate(.62) brightness(1.06)}
 .ewst .tile.AMAN{border-top-color:#7bc496}.ewst .tile.WASPADA{border-top-color:#e9c46a}.ewst .tile.BAHAYA{border-top-color:#e57f78}
+
+.cg{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;background:#f2f2f7;color:#6e6e73}
+.cg b{font-size:14px;line-height:1}
+.cg.dn{background:#e6f2ea;color:#3f7d58}.cg.up{background:#f8e4e2;color:#b5544d}
+details.mit>summary{padding:18px 26px}
+details.mit>summary .mrk{font-size:18px}
+table.mt1{table-layout:fixed;border-color:#e3e7ef}
+table.mt1 th:nth-child(2){width:26%}table.mt1 tr.sub th{width:10.5%}
+table.mt1 th:nth-child(7){width:11%}table.mt1 th:nth-child(8){width:100px}table.mt1 th:nth-child(9){width:120px}
+table.mt1 td{padding:16px 10px;border-right:0;border-top:1px solid #eef0f5}
+table.mt1 thead th{border-right:0}
+table.mt1 .lvc{min-width:84px;max-width:104px;padding:7px 8px;font-size:12px;line-height:1.25;border-radius:10px}
+table.mt1 .pcc{font-size:17px;font-weight:700}
+table.mt1 td:nth-child(7){font-weight:600}
+.mscr{padding:16px}
 </style>
 </head>
 <body>
@@ -630,7 +645,7 @@ function kriMatrix(m){
   const ic={AMAN:"#7bc496",WASPADA:"#e9c46a",BAHAYA:"#e57f78"};
   const head=MON.map((n,i)=>`<th class="c${i+1===m?" cur":""}">${n}</th>`).join("");
   const body=X.map(o=>`<tr><td class="c no">${o.no}</td><td class="mn">${esc(o.nama)}</td>${o.m.map((v,i)=>`<td class="c${i+1===m?" cur":""}">${v?`<span class="dot ${PERS.includes(i+1)?"go":""}" data-pm="${i+1}" style="background:${ic[v]};box-shadow:inset 0 0 0 1px #0000000d" title="${esc(o.nama)} · ${MON[i]} · ${v}"></span>`:`<span class="mu">–</span>`}</td>`).join("")}</tr>`).join("");
-  return `<div class="card kmx" id="s-kri"><div class="eb">01 · Ringkasan</div><h2>Status KRI</h2><div class="hint">Ringkasan status KRI seluruh risiko sepanjang 2026. Klik lingkaran untuk membuka bulan tersebut.</div>
+  return `<div class="card kmx" id="s-kri"><h2>Status KRI</h2>
   <div class="scroll"><table class="t mxt"><thead><tr><th class="c">No.</th><th>Risiko</th>${head}</tr></thead><tbody>${body}</tbody></table></div>
   <div class="mleg"><span><i style="background:#7bc496"></i>AMAN</span><span><i style="background:#e9c46a"></i>WASPADA</span><span><i style="background:#e57f78"></i>BAHAYA</span><span class="mu">– belum ada data</span></div></div>`;
 }
@@ -640,6 +655,7 @@ function mitSection(rows,m){
   const sc=t=>{const q=/\((\d+)\)/.exec(t||"");return q?+q[1]:null};
   const chip=(lab,t)=>{const v=sc(t);return t?lvCell(v):"<span class=\"mu\">–</span>"};
   const txt=t=>t?esc(t).replace(/\n/g,"<br>"):`<span class="mu">–</span>`;
+  const chg=t=>{t=String(t||"").trim();if(!t)return `<span class="mu">–</span>`;const d=t.includes("↓")?"dn":t.includes("↑")?"up":"eq";const lb={dn:"Turun",up:"Naik",eq:"Tetap"}[d],ar={dn:"↓",up:"↑",eq:"→"}[d];return `<span class="cg ${d}"><b>${ar}</b>${lb}</span>`};
   const pcCol={AMAN:"#ebf4ee",WASPADA:"#fbf3da",BAHAYA:"#f8e6e4"},pcTx={AMAN:"#3f7d58",WASPADA:"#8a6d1c",BAHAYA:"#b5544d"};
   const cards=list.map(({x,r,p,st})=>{
     const b=pmM[String(x.id)]||{items:[]};
@@ -647,12 +663,12 @@ function mitSection(rows,m){
       return ms.map((z,i)=>`<tr>${i===0?`<td class="pe" rowspan="${ms.length}"><span class="pn">${esc(it.no)}</span><div>${txt(it.penyebab)}</div></td>`:""}<td>${txt(z.mitigasi)}</td><td>${txt(z.action)}</td><td>${txt(z.pantau)}</td></tr>`).join("")}).join("")
       :`<tr><td colspan="4" class="mempty2">Mitigasi belum diisi — lengkapi pada tab “Pemantauan Mitigasi” di Google Sheet untuk ${MON[m-1]}; tabel ini terisi otomatis.</td></tr>`;
     const cur=b.cur||(r.sr!=null?"Residu ("+r.sr+")":"");
-    return `<details class="mit ${st}" open><summary><b>${MON[m-1]}</b><span class="mrk">${x.id}. ${esc(b.kri||x.short)}</span><span class="rg">Ringkasan</span><i class="chev"></i></summary>
+    return `<details class="mit ${st}" open><summary><b>${MON[m-1]}</b><span class="mrk">${x.id}. ${esc(b.kri||x.short)}</span><i class="chev"></i></summary>
       <div class="mscr"><table class="mt1"><thead><tr><th rowspan="2" class="c">No.</th><th rowspan="2">Deskripsi Risiko</th><th colspan="4" class="c">Level Risiko</th><th rowspan="2" class="c">KRI</th><th rowspan="2" class="c">Pencapaian</th><th rowspan="2" class="c">Status KRI</th></tr>
       <tr class="sub"><th class="c">Inheren</th><th class="c">Target</th><th class="c">${MON[m-1]}</th><th class="c">Perubahan</th></tr></thead>
-      <tbody><tr><td class="c">${x.id}</td><td class="ds">${esc(x.nama)}</td><td class="c">${chip("",b.inh)}</td><td class="c">${chip("",b.tgt)}</td><td class="c">${chip("",cur)}</td><td class="c chg2">${esc(b.chg)||"–"}</td><td class="c"><b>${esc(b.kri||x.short)}</b></td><td class="c pcc" style="background:${pcCol[st]};color:${pcTx[st]}">${esc(b.pc||fpc(p))}</td><td class="c" style="background:${pcCol[st]}"><span class="st ${st}"><i class="sd"></i> ${st}</span></td></tr></tbody></table>
+      <tbody><tr><td class="c">${x.id}</td><td class="ds">${esc(x.nama)}</td><td class="c">${chip("",b.inh)}</td><td class="c">${chip("",b.tgt)}</td><td class="c">${chip("",cur)}</td><td class="c">${chg(b.chg)}</td><td class="c"><b>${esc(b.kri||x.short)}</b></td><td class="c pcc" style="color:${pcTx[st]}">${esc(b.pc||fpc(p))}</td><td class="c"><span class="st ${st}"><i class="sd"></i> ${st}</span></td></tr></tbody></table>
       <table class="mt2"><thead><tr><th>Penyebab Risiko</th><th>Mitigasi</th><th>Action Plan</th><th>Pemantauan</th></tr></thead><tbody>${rowsM}</tbody></table></div></details>`}).join("");
-  return `<div class="msec" id="s-mit"><div class="eb">03 · Tindak lanjut</div><h2 class="mh2">Rencana Mitigasi</h2><div class="ps2">Risiko berstatus Waspada dan Bahaya pada ${MON[m-1]} ditampilkan otomatis dari tab “Pemantauan Mitigasi”.</div>${list.length?cards:`<div class="mempty ok"><b>Tidak ada risiko Waspada atau Bahaya</b><span>Semua risiko terkendali pada ${MON[m-1]}.</span></div>`}</div>`;
+  return `<div class="msec" id="s-mit"><h2 class="mh2">Rencana Mitigasi</h2>${list.length?cards:`<div class="mempty ok"><b>Tidak ada risiko Waspada atau Bahaya</b><span>Semua risiko terkendali pada ${MON[m-1]}.</span></div>`}</div>`;
 }
 function pageEws(){
   const m=P,pm=prevM(m);
@@ -663,11 +679,11 @@ function pageEws(){
   const rek={AMAN:"Terkendali",WASPADA:"Mendekati ambang – perlu perhatian",BAHAYA:"Bahaya - tindakan korektif segera",NA:"Data belum tersedia"};
   const bar=(p)=>{const w=p==null?0:Math.max(2,Math.min(100,p));const c=p==null?"#ccc":p>=100?"#34c759":p>=96?"#ffcc00":"#ff3b30";return `<div class="pcb"><span style="min-width:52px">${fpc(p)}</span><div class="b"><i style="width:${w}%;background:${c}"></i></div></div>`};
   const body=rows.map(({x,r,p,st})=>`<tr><td class="c no">${x.id}</td><td class="nm">${esc(x.nama)}</td><td class="kp2"><b>${esc(x.short)}</b><small>${esc(x.satuan)}</small></td><td class="num">${esc(r.tg)||"–"}</td><td class="num">${esc(r.re)||"–"}</td><td class="c pcv" style="color:${{AMAN:"#3f7d58",WASPADA:"#9a7a1f",BAHAYA:"#b5544d"}[st]||"#8e8e93"}">${fpc(p)}</td><td class="c">${lvCell(r.sr)}</td><td class="c"><span class="st ${st}">${st==="NA"?"–":icn[st]+" "+st}</span></td></tr>`).join("");
-  $("#p-ews").innerHTML=`<h1 class="pt">Status Mitigasi</h1><div class="ps">Early Warning System · deteksi potensi terjadinya risiko berdasarkan kinerja KPI · <b>${cn.BAHAYA} bahaya, ${cn.WASPADA} waspada</b></div>
+  $("#p-ews").innerHTML=`<h1 class="pt">Status Mitigasi</h1>
   <nav class="anav"><a href="#s-kri">Status KRI</a><a href="#s-mon">Monitoring</a><a href="#s-mit">Rencana Mitigasi</a></nav>
   ${kriMatrix(m)}
   <div class="ewst">${["AMAN","WASPADA","BAHAYA"].map(k=>`<div class="tile ${k}"><div class="l" style="margin:0">${icn[k]} ${k}</div><div class="n">${cn[k]}</div><div class="none" style="margin-top:8px">${ds[k]}</div></div>`).join("")}</div>
-  <div class="card" id="s-mon"><div class="eb">02 · Pemantauan bulan berjalan</div><h2>Monitoring Mitigasi Risiko — ${MON[m-1]}</h2><div class="hint">Status KRI mengikuti kolom Status EWS pada Google Sheet (tab HTML_EWS). </div>
+  <div class="card" id="s-mon"><h2>Monitoring Mitigasi Risiko — ${MON[m-1]}</h2>
   <div class="scroll"><table class="t ew"><thead><tr><th class="c">No.</th><th>Deskripsi Risiko</th><th>KPI</th><th class="r">Target</th><th class="r">Realisasi</th><th>Pencapaian ${MON[m-1]}</th><th class="c">Level Residu</th><th class="c">Status KRI</th></tr></thead><tbody>${body}</tbody></table></div></div>
 ${mitSection(rows,m)}`;
   document.querySelectorAll("#p-ews [data-pm]").forEach(e=>e.onclick=()=>{const k=+e.dataset.pm;if(PERS.includes(k)&&k!==P){P=k;$("#per").value=P;render();}});
