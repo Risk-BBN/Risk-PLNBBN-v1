@@ -146,7 +146,7 @@ LOGIN_JS = open(os.path.join(HERE, 'login_tail.js')).read()
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--raw'); ap.add_argument('--force', action='store_true'); ap.add_argument('--out', default=os.path.join(ROOT, 'index.html'))
-    ap.add_argument('--dump-raw'); ap.add_argument('--raw1'); ap.add_argument('--raw1A')
+    ap.add_argument('--dump-raw'); ap.add_argument('--raw1'); ap.add_argument('--raw1A'); ap.add_argument('--raw1B'); ap.add_argument('--raw1C')
     a = ap.parse_args()
     raw = json.load(open(a.raw)) if a.raw else fetch()
     if a.dump_raw: json.dump(raw, open(a.dump_raw, 'w'), ensure_ascii=False)
@@ -161,7 +161,9 @@ def main():
     if pw1:
         raw1 = json.load(open(a.raw1)) if a.raw1 else fetch(d1_live.SHEET_ID, d1_live.RANGES)
         rawA = (json.load(open(a.raw1A)) if a.raw1A else fetch(d1_live.SHEET_ID, d1_live.RANGES_A, True)) if (a.raw1A or not a.raw1) else None
-        live = d1_live.parse(raw1, rawA)
+        rawB = json.load(open(a.raw1B)) if a.raw1B else (None if a.raw1 else fetch(d1_live.SHEET_ID, d1_live.RANGES_B))
+        rawC = json.load(open(a.raw1C)) if a.raw1C else (None if a.raw1 else fetch(d1_live.SHEET_ID, d1_live.RANGES_C, True))
+        live = d1_live.parse(raw1, rawA, rawB, rawC)
         base = decrypt(json.load(open(os.path.join(HERE, 'd1_base.enc.json'))), pw1)
         d1_html, d1_blob = d1_live.merge(base, live)
     digest = hashlib.sha256((blob + json.dumps(live, sort_keys=True, ensure_ascii=False)).encode()).hexdigest()

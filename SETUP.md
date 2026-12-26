@@ -34,7 +34,7 @@ Dari perubahan sampai tampil di dashboard sekitar 5-8 menit (maks. 5 menit menun
 ```js
 const REPO = 'Risk-BBN/Risk-PLNBBN-v1';
 const SHEETS = {
-  '1jTHW55eL54RDpUJO64cdnjBoDoglMMQ6PfZlnWX8cNY': ['Export_Risiko','Export_Kinerja','Mitigasi_Detail','Teks_Laporan','Exec_Summary','A1','A2','A3','A4'],
+  '1jTHW55eL54RDpUJO64cdnjBoDoglMMQ6PfZlnWX8cNY': ['Export_Risiko','Export_Kinerja','Mitigasi_Detail','Teks_Laporan','Exec_Summary','A1','A2','A3','A4','1.EBITDA','2.BOPO','3.Kualitas','4. ISP','5. Blending','678. Pasokan BB','9. Beyond kWh','10.COP','11. ICOFR','DASHBOARD LMR','Data target','Ambang Batas','Export_Komposit'],
   '1mqo6Wc1Awr1AAmS7GW44SqlCBuHhKEql-3-pDKMVtwA': ['HTML_Bulanan','HTML_KPI','HTML_EWS','HTML_Mitigasi','HTML_PetaRisiko',
     '1.EBITDA','2.BOPO','3.Kualitas','4. ISP','5. Blending','678. Pasokan BB','9. Beyond kWh','10.COP','11. ICOFR']
 };
@@ -66,5 +66,5 @@ Jika sebuah tab belum ada, tulisan `tidak-ada` ikut di-hash dan tidak menyebabka
 Jadwal per jam di workflow tetap menjadi cadangan.
 
 ## Catatan
-- Dashboard 1 live untuk tab Export_Risiko, Export_Kinerja, Mitigasi_Detail, Teks_Laporan, Exec_Summary dan A1-A4 (parser `build/d1_atab.py`). Bagian lain tetap dari snapshot terenkripsi `build/d1_base.enc.json` (jangan dihapus; build memerlukan `PW_D1` untuk membukanya).
+- Dashboard 1 sepenuhnya live: tab Export_*, A1-A4, sembilan sheet risiko (`build/d1_detail.py`), DASHBOARD LMR, Data target, Ambang Batas dan Export_Komposit (`build/d1_misc.py`). Hanya konfigurasi tetap (nama/bobot komposit, matriks) dan desain halaman dari snapshot terenkripsi `build/d1_base.enc.json` (jangan dihapus; build memerlukan `PW_D1` untuk membukanya). Bagian yang gagal pemeriksaan otomatis memakai snapshot.
 - Mengubah tampilan Dashboard 2: edit `build/template_d2.html`, lalu jalankan workflow dengan *force*.

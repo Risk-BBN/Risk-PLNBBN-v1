@@ -65,7 +65,7 @@ Untuk **kedua** Sheet (EPI dan RISKPLNBBN Based on Kinerja Bulanan):
 ```js
 const REPO = 'Risk-BBN/Risk-PLNBBN-v1';
 const SHEETS = {
-  '1jTHW55eL54RDpUJO64cdnjBoDoglMMQ6PfZlnWX8cNY': ['Export_Risiko','Export_Kinerja','Mitigasi_Detail','Teks_Laporan','Exec_Summary','A1','A2','A3','A4'],
+  '1jTHW55eL54RDpUJO64cdnjBoDoglMMQ6PfZlnWX8cNY': ['Export_Risiko','Export_Kinerja','Mitigasi_Detail','Teks_Laporan','Exec_Summary','A1','A2','A3','A4','1.EBITDA','2.BOPO','3.Kualitas','4. ISP','5. Blending','678. Pasokan BB','9. Beyond kWh','10.COP','11. ICOFR','DASHBOARD LMR','Data target','Ambang Batas','Export_Komposit'],
   '1mqo6Wc1Awr1AAmS7GW44SqlCBuHhKEql-3-pDKMVtwA': ['HTML_Bulanan','HTML_KPI','HTML_EWS','HTML_Mitigasi','HTML_PetaRisiko',
     '1.EBITDA','2.BOPO','3.Kualitas','4. ISP','5. Blending','678. Pasokan BB','9. Beyond kWh','10.COP','11. ICOFR']
 };
@@ -109,9 +109,11 @@ function cekPerubahan() {
 
 ## Yang ikut berubah otomatis
 - **Dashboard 2**: seluruh tab HTML_* dan sembilan sheet risiko (peta, profil, tabel perhitungan, KPI, EWS).
-- **Dashboard 1**: tab Export_Risiko, Export_Kinerja, Mitigasi_Detail, Teks_Laporan, Exec_Summary dan A1-A4.
-- **Dashboard 1 yang masih tetap (dari snapshot)**: sheet detail per risiko, Data target, DASHBOARD LMR,
-  ambang dan konfigurasi komposit. Perubahan di sana belum tampil sampai parser tambahannya dibuat.
+- **Dashboard 1 (seluruhnya)**: Export_Risiko, Export_Kinerja, Mitigasi_Detail, Teks_Laporan, Exec_Summary, A1-A4,
+  sembilan sheet risiko (tabel pertimbangan kemungkinan/dampak), DASHBOARD LMR, Data target, Ambang Batas dan
+  Export_Komposit. Hanya teks/konfigurasi tetap (nama kriteria komposit, matriks, desain halaman) yang berasal
+  dari snapshot `build/d1_base.enc.json`. Bila satu bagian gagal lolos pemeriksaan, bagian itu memakai snapshot
+  dan pesan "bagian memakai snapshot" muncul di log build.
 
 ## Masalah umum
 | Gejala | Penyebab | Solusi |
