@@ -429,6 +429,41 @@ table.mxt td.mn{min-width:200px}
 table.mt1 th:nth-child(2){width:24%}
 table.mt1 th:nth-child(7){width:12%}table.mt1 th:nth-child(8){width:92px}table.mt1 th:nth-child(9){width:116px}
 table.mt1 tr.sub th{width:9%}
+
+/* ===== keterbacaan halaman Status Mitigasi ===== */
+#p-ews{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+.anav{position:sticky;top:56px;z-index:20;display:flex;gap:6px;margin:0 0 22px;padding:8px 0;background:rgba(255,255,255,.82);backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);border-bottom:1px solid #e8e8ed}
+.anav a{font-size:13.5px;font-weight:500;color:#1d1d1f;text-decoration:none;padding:7px 16px;border-radius:999px;transition:background .15s}
+.anav a:hover{background:#f2f2f7;color:#0071e3}
+#p-ews .eb{font-size:13px;font-weight:600;color:#0071e3;letter-spacing:.2px;margin-bottom:6px}
+#p-ews .card{padding:34px 34px 30px;margin-bottom:28px;border-radius:30px}
+#p-ews .card h2,#p-ews .mh2{font-size:34px;font-weight:600;letter-spacing:-.025em;line-height:1.12;margin:0 0 8px}
+#p-ews .card h2::before{display:none}
+#p-ews .hint,#p-ews .ps2{font-size:16px;line-height:1.5;color:#6e6e73;margin:0 0 22px;max-width:760px}
+#p-ews .msec{margin-top:52px}
+.ewst{gap:16px;margin-bottom:28px}
+.ewst .tile{padding:22px 24px;border-radius:24px}
+.ewst .tile .n{font-size:56px;font-weight:600;letter-spacing:-.03em;margin-top:14px}
+.ewst .tile .l{font-size:15px;font-weight:600}
+.ewst .tile .none{font-size:13.5px;line-height:1.45;margin-top:12px}
+table.t.ew tbody td{padding:18px 14px;font-size:15px}
+table.t.ew td.nm{font-size:15px;line-height:1.45}
+table.t.ew td.kp2 b{font-size:14px}table.t.ew td.kp2 small{font-size:12.5px}
+table.t.ew thead th{font-size:12.5px;padding:14px}
+table.t.ew td.pcv{font-size:16px}
+table.mxt td{padding:12px 6px}.dot{width:24px;height:24px}
+table.mxt td.mn{font-size:15px}table.mxt thead th{font-size:12.5px;padding:12px 6px}
+table.mxt td.cur,table.mxt thead th.cur{background:#eaf3ff}
+.mleg{font-size:13.5px;margin-top:16px}
+details.mit{margin-bottom:22px}
+details.mit>summary{padding:16px 26px}
+.mscr{padding:18px 18px 20px}
+table.mt1{font-size:14.5px}table.mt1 td.ds{font-size:15px}
+table.mt2{font-size:14.5px;line-height:1.65}table.mt2 td{padding:18px 18px}
+table.mt2 th{font-size:13px;padding:13px}
+table.mt2 td.pe{font-size:14.5px}
+@media(max-width:900px){#p-ews .card{padding:22px 18px}#p-ews .card h2,#p-ews .mh2{font-size:26px}.anav{top:48px;overflow-x:auto}.ewst .tile .n{font-size:42px}}
 </style>
 </head>
 <body>
@@ -584,7 +619,7 @@ function kriMatrix(m){
   const ic={AMAN:"#34c759",WASPADA:"#ffcc00",BAHAYA:"#ff3b30"};
   const head=MON.map((n,i)=>`<th class="c${i+1===m?" cur":""}">${n}</th>`).join("");
   const body=X.map(o=>`<tr><td class="c no">${o.no}</td><td class="mn">${esc(o.nama)}</td>${o.m.map((v,i)=>`<td class="c${i+1===m?" cur":""}">${v?`<span class="dot ${PERS.includes(i+1)?"go":""}" data-pm="${i+1}" style="background:radial-gradient(circle at 35% 30%,#fff9,${ic[v]} 55%);box-shadow:0 0 0 1px ${ic[v]}66" title="${esc(o.nama)} · ${MON[i]} · ${v}"></span>`:`<span class="mu">–</span>`}</td>`).join("")}</tr>`).join("");
-  return `<div class="card kmx"><h2>Status KRI</h2><div class="hint">Ringkasan status KRI seluruh risiko sepanjang 2026. Klik lingkaran untuk membuka bulan tersebut.</div>
+  return `<div class="card kmx" id="s-kri"><div class="eb">01 · Ringkasan</div><h2>Status KRI</h2><div class="hint">Ringkasan status KRI seluruh risiko sepanjang 2026. Klik lingkaran untuk membuka bulan tersebut.</div>
   <div class="scroll"><table class="t mxt"><thead><tr><th class="c">No.</th><th>Risiko</th>${head}</tr></thead><tbody>${body}</tbody></table></div>
   <div class="mleg"><span><i style="background:#34c759"></i>AMAN</span><span><i style="background:#ffcc00"></i>WASPADA</span><span><i style="background:#ff3b30"></i>BAHAYA</span><span class="mu">– belum ada data</span></div></div>`;
 }
@@ -606,7 +641,7 @@ function mitSection(rows,m){
       <tr class="sub"><th class="c">Inheren</th><th class="c">Target</th><th class="c">${MON[m-1]}</th><th class="c">Perubahan</th></tr></thead>
       <tbody><tr><td class="c">${x.id}</td><td class="ds">${esc(x.nama)}</td><td class="c">${chip("",b.inh)}</td><td class="c">${chip("",b.tgt)}</td><td class="c">${chip("",cur)}</td><td class="c chg2">${esc(b.chg)||"–"}</td><td class="c"><b>${esc(b.kri||x.short)}</b></td><td class="c pcc" style="background:${pcCol[st]};color:${pcTx[st]}">${esc(b.pc||fpc(p))}</td><td class="c" style="background:${pcCol[st]}"><span class="st ${st}">${st==="BAHAYA"?"🔴":"🟡"} ${st}</span></td></tr></tbody></table>
       <table class="mt2"><thead><tr><th>Penyebab Risiko</th><th>Mitigasi</th><th>Action Plan</th><th>Pemantauan</th></tr></thead><tbody>${rowsM}</tbody></table></div></details>`}).join("");
-  return `<div class="msec"><h2 class="mh2">Rencana Mitigasi</h2><div class="ps2">Risiko berstatus Waspada dan Bahaya pada ${MON[m-1]} ditampilkan otomatis dari tab “Pemantauan Mitigasi”.</div>${list.length?cards:`<div class="mempty ok"><b>Tidak ada risiko Waspada atau Bahaya</b><span>Semua risiko terkendali pada ${MON[m-1]}.</span></div>`}</div>`;
+  return `<div class="msec" id="s-mit"><div class="eb">03 · Tindak lanjut</div><h2 class="mh2">Rencana Mitigasi</h2><div class="ps2">Risiko berstatus Waspada dan Bahaya pada ${MON[m-1]} ditampilkan otomatis dari tab “Pemantauan Mitigasi”.</div>${list.length?cards:`<div class="mempty ok"><b>Tidak ada risiko Waspada atau Bahaya</b><span>Semua risiko terkendali pada ${MON[m-1]}.</span></div>`}</div>`;
 }
 function pageEws(){
   const m=P,pm=prevM(m);
@@ -618,9 +653,10 @@ function pageEws(){
   const bar=(p)=>{const w=p==null?0:Math.max(2,Math.min(100,p));const c=p==null?"#ccc":p>=100?"#34c759":p>=96?"#ffcc00":"#ff3b30";return `<div class="pcb"><span style="min-width:52px">${fpc(p)}</span><div class="b"><i style="width:${w}%;background:${c}"></i></div></div>`};
   const body=rows.map(({x,r,p,st})=>`<tr><td class="c no">${x.id}</td><td class="nm">${esc(x.nama)}</td><td class="kp2"><b>${esc(x.short)}</b><small>${esc(x.satuan)}</small></td><td class="num">${esc(r.tg)||"–"}</td><td class="num">${esc(r.re)||"–"}</td><td class="c pcv" style="color:${{AMAN:"#1f8f3a",WASPADA:"#b07d00",BAHAYA:"#d70015"}[st]||"#8e8e93"}">${fpc(p)}</td><td class="c">${lvCell(r.sr)}</td><td class="c"><span class="st ${st}">${st==="NA"?"–":icn[st]+" "+st}</span></td></tr>`).join("");
   $("#p-ews").innerHTML=`<h1 class="pt">Status Mitigasi</h1><div class="ps">Early Warning System · deteksi potensi terjadinya risiko berdasarkan kinerja KPI · <b>${cn.BAHAYA} bahaya, ${cn.WASPADA} waspada</b></div>
+  <nav class="anav"><a href="#s-kri">Status KRI</a><a href="#s-mon">Monitoring</a><a href="#s-mit">Rencana Mitigasi</a></nav>
   ${kriMatrix(m)}
   <div class="ewst">${["AMAN","WASPADA","BAHAYA"].map(k=>`<div class="tile ${k}"><div class="l" style="margin:0">${icn[k]} ${k}</div><div class="n">${cn[k]}</div><div class="none" style="margin-top:8px">${ds[k]}</div></div>`).join("")}</div>
-  <div class="card"><h2>Monitoring Mitigasi Risiko — ${MON[m-1]}</h2><div class="hint">Status KRI mengikuti kolom Status EWS pada Google Sheet (tab HTML_EWS). </div>
+  <div class="card" id="s-mon"><div class="eb">02 · Pemantauan bulan berjalan</div><h2>Monitoring Mitigasi Risiko — ${MON[m-1]}</h2><div class="hint">Status KRI mengikuti kolom Status EWS pada Google Sheet (tab HTML_EWS). </div>
   <div class="scroll"><table class="t ew"><thead><tr><th class="c">No.</th><th>Deskripsi Risiko</th><th>KPI</th><th class="r">Target</th><th class="r">Realisasi</th><th>Pencapaian ${MON[m-1]}</th><th class="c">Level Residu</th><th class="c">Status KRI</th></tr></thead><tbody>${body}</tbody></table></div></div>
 ${mitSection(rows,m)}`;
   document.querySelectorAll("#p-ews [data-pm]").forEach(e=>e.onclick=()=>{const k=+e.dataset.pm;if(PERS.includes(k)&&k!==P){P=k;$("#per").value=P;render();}});
