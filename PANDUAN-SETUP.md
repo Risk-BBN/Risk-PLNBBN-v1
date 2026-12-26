@@ -2,9 +2,9 @@
 
 Hasil akhir: setiap data di Sheet **EPI** (Dashboard 1) atau **RISKPLNBBN Based on Kinerja Bulanan**
 (Dashboard 2) berubah, dashboard di https://risk-bbn.github.io/Risk-PLNBBN-v1/ ikut berubah
-dalam sekitar 5-8 menit. Data tetap terenkripsi dan login password tidak berubah.
+paling lambat sekitar 20 menit kemudian. Data tetap terenkripsi dan login password tidak berubah.
 
-Alur: Apps Script (cek tiap 5 menit) -> GitHub Actions (membaca Sheet lewat service account,
+Alur: Apps Script (cek tiap 15 menit) -> GitHub Actions (membaca Sheet lewat service account,
 membangun `index.html` terenkripsi) -> GitHub Pages.
 
 Waktu pengerjaan: sekitar 20-30 menit, hanya sekali.
@@ -45,7 +45,7 @@ Untuk **kedua** Sheet (EPI dan RISKPLNBBN Based on Kinerja Bulanan):
 
 1. Tab **Actions** -> workflow **Bangun dashboard dari Google Sheet** -> **Run workflow**
    -> centang **force** -> Run.
-2. Tunggu ~1 menit. Hasil yang benar: tanda centang hijau, dan ada commit baru oleh `github-actions`.
+2. Tunggu ~1 menit. Hasil yang benar: tanda centang hijau, dan ada commit baru oleh `dashboard-bot`.
 3. Jika merah, klik run -> job **build** -> langkah **Bangun index.html** -> baca pesannya (lihat bagian Masalah umum).
 4. Buka dashboard, tekan **Ctrl+F5**, login dengan masing-masing password.
 
@@ -98,10 +98,11 @@ function cekPerubahan() {
 4. Kembali ke editor, pilih fungsi `cekPerubahan` -> **Run** -> **Review permissions** -> pilih akun -> Advanced -> Go to ... -> Allow.
    (Peringatan "belum diverifikasi" normal untuk skrip milikmu sendiri.)
 5. Ikon jam **Triggers** -> **Add Trigger**: fungsi `cekPerubahan`, event source **Time-driven**,
-   type **Minutes timer**, **Every 5 minutes** -> Save.
+   type **Minutes timer**, **Every 15 minutes** -> Save.
+   (Jangan 5 menit: sekali cek butuh sekitar 40 detik, sedangkan akun Gmail biasa hanya punya kuota trigger 90 menit per hari.)
 
 ## BAGIAN F - Uji dari ujung ke ujung
-1. Ubah satu angka di Sheet (misal realisasi suatu KPI), tunggu 5-8 menit.
+1. Ubah satu angka di Sheet (misal realisasi suatu KPI), tunggu paling lama sekitar 20 menit.
 2. Tab Actions: harus ada run baru bertipe `repository_dispatch` berhasil hijau + commit baru.
 3. Buka dashboard, **Ctrl+F5**, angka berubah. Kembalikan angka aslinya.
 
@@ -111,7 +112,7 @@ function cekPerubahan() {
 - **Dashboard 2**: seluruh tab HTML_* dan sembilan sheet risiko (peta, profil, tabel perhitungan, KPI, EWS).
 - **Dashboard 1 (seluruhnya)**: Export_Risiko, Export_Kinerja, Mitigasi_Detail, Teks_Laporan, Exec_Summary, A1-A4,
   sembilan sheet risiko (tabel pertimbangan kemungkinan/dampak), DASHBOARD LMR, Data target, Ambang Batas dan
-  Export_Komposit. Hanya teks/konfigurasi tetap (nama kriteria komposit, matriks, desain halaman) yang berasal
+  Export_Komposit_Detail. Hanya teks/konfigurasi tetap (nama kriteria komposit, matriks, desain halaman) yang berasal
   dari snapshot `build/d1_base.enc.json`. Bila satu bagian gagal lolos pemeriksaan, bagian itu memakai snapshot
   dan pesan "bagian memakai snapshot" muncul di log build.
 
@@ -155,5 +156,5 @@ Aturan:
 Tujuan: Google Sheets API aktif, akun layanan dashboard-reader dibuat dan kedua Sheet
 (EPI dan RISKPLNBBN Based on Kinerja Bulanan) dibagikan ke emailnya sebagai Viewer, tiga secret GitHub
 terisi, run manual workflow "Bangun dashboard dari Google Sheet" (force) berhasil hijau, lalu Apps Script
-cekPerubahan terpasang dengan trigger tiap 5 menit. Laporkan hasil tiap bagian dengan ringkas.
+cekPerubahan terpasang dengan trigger tiap 15 menit. Laporkan hasil tiap bagian dengan ringkas.
 ```
