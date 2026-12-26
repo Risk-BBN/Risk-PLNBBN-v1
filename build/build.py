@@ -70,7 +70,7 @@ def parse_main(raw):
            for r in M if r[0].isdigit()]
     return {'mon': MON, 'risks': [risks[i] for i in sorted(risks)],
             'rows': {str(m): {str(i): v for i, v in d.items()} for m, d in rows.items()},
-            'skala': skala, 'kpi': list(kp.values()), 'ews': ews, 'mit': mit, 'pm': parse_pm(raw), 'src': 'RISKPLNBBN Based on Kinerja Bulanan'}
+            'skala': skala, 'kpi': list(kp.values()), 'ews': ews, 'mit': mit, 'pm': parse_pm(raw), 'pmx': parse_pmx(raw), 'src': 'RISKPLNBBN Based on Kinerja Bulanan'}
 
 def parse_pm(raw):
     """Tab 'Pemantauan Mitigasi': per bulan, 11 blok risiko berdampingan (lebar 15 kolom)."""
@@ -98,6 +98,19 @@ def parse_pm(raw):
                     cur = {'no': g(i, b), 'penyebab': pe, 'm': []}; blk['items'].append(cur)
                 if mi or ap or pm_: cur['m'].append({'mitigasi': mi, 'action': ap, 'pantau': pm_})
             out.setdefault(str(mo), {})[str(k + 1)] = blk
+    return out
+
+def parse_pmx(raw):
+    """Ringkasan status KRI per bulan (tabel No./Risiko/Januari..Desember) di tab Pemantauan Mitigasi."""
+    rows = raw.get('Pemantauan Mitigasi') or []
+    out = []
+    for r in rows[:21]:
+        r = list(r) + [''] * 15
+        if str(r[1]).strip().isdigit() and str(r[2]).strip() and any(str(x).strip() for x in r[3:15]):
+            def f(x):
+                x = str(x)
+                return 'AMAN' if '\U0001F7E2' in x else 'WASPADA' if '\U0001F7E1' in x else 'BAHAYA' if '\U0001F534' in x else ''
+            out.append({'no': int(str(r[1]).strip()), 'nama': str(r[2]).strip(), 'm': [f(x) for x in r[3:15]]})
     return out
 
 def parse_prof(raw):
