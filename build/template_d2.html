@@ -556,6 +556,32 @@ table.mt2 td.pe .pn{background:#f2f2f7;color:#515154;width:26px;height:26px;bord
 .ewst .tile .sd{width:11px;height:11px}
 table.t.ew td.num{font-size:14px;line-height:1.4}
 .cmpt{display:inline-block;font-size:12.5px;font-weight:600;color:#515154;background:#f2f2f7;border-radius:999px;padding:4px 11px;cursor:help;white-space:nowrap}
+
+/* ===== segmen berwarna + jarak seragam ===== */
+#p-ews>.card,#p-ews>.ewst,#p-ews>.msec{margin:0 0 32px}
+#p-ews>.ewst{gap:20px}
+#p-ews .card h2{margin:0 0 24px}
+/* 1 Status KRI: biru muda */
+#p-ews .card.kmx{background:#f1f6fe;border-color:#dfe9f8}
+#p-ews .kmx table.mxt td{border-bottom-color:#dde7f6}
+#p-ews .kmx table.mxt thead th{border-bottom-color:#c9d8ee}
+#p-ews .kmx table.mxt td.cur,#p-ews .kmx table.mxt thead th.cur{background:#e2ecfb}
+#p-ews .kmx h2{color:#0b3a75}
+/* 2 Kartu ringkasan: nuansa status */
+.ewst .tile.AMAN{background:#eff8f2;border-color:#d8ecdf}
+.ewst .tile.WASPADA{background:#fdf7e4;border-color:#f3e6b8}
+.ewst .tile.BAHAYA{background:#fceeed;border-color:#f3d4d1}
+.ewst .tile.AMAN .n,.ewst .tile.AMAN .l{color:#2f6b47}
+.ewst .tile.WASPADA .n,.ewst .tile.WASPADA .l{color:#7a5e12}
+.ewst .tile.BAHAYA .n,.ewst .tile.BAHAYA .l{color:#a3433c}
+.ewst .tile .none{color:#6e6e73}
+/* 3 Monitoring: putih */
+/* 4 Rencana Mitigasi: panel abu */
+#p-ews .msec{background:#f5f5f7;border-radius:32px;padding:40px 36px 20px}
+#p-ews .msec .mh2{margin:0 0 26px}
+#p-ews .msec details.mit{border:0;box-shadow:0 1px 2px rgba(0,0,0,.04);margin-bottom:20px}
+#p-ews .msec .mempty.ok{background:#e9f7ee}
+@media(max-width:900px){#p-ews .msec{padding:24px 14px 6px;border-radius:24px}#p-ews>.card,#p-ews>.ewst,#p-ews>.msec{margin-bottom:22px}}
 </style>
 </head>
 <body>
