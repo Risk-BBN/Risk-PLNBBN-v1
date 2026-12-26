@@ -354,6 +354,9 @@ table.t.ew th:nth-child(4),table.t.ew th:nth-child(5){width:12%}table.t.ew th:nt
 table.t.ew th:nth-child(7){width:100px}table.t.ew th:nth-child(8){width:126px}
 table.t.ew td.pcv{font-weight:700;font-size:15px;font-variant-numeric:tabular-nums}
 table.t.ew thead th:nth-child(6){text-align:center;white-space:normal}
+
+table.t.ew th:nth-child(2){width:37%}table.t.ew th:nth-child(3){width:11%}
+table.t.ew td.kp2 b{font-size:13px;line-height:1.3}
 </style>
 </head>
 <body>
@@ -513,7 +516,7 @@ function pageEws(){
   $("#p-ews").innerHTML=`<h1 class="pt">Status Mitigasi</h1><div class="ps">Early Warning System · deteksi potensi terjadinya risiko berdasarkan kinerja KPI · <b>${cn.BAHAYA} bahaya, ${cn.WASPADA} waspada</b></div>
   <div class="ewst">${["AMAN","WASPADA","BAHAYA"].map(k=>`<div class="tile ${k}"><div class="l" style="margin:0">${icn[k]} ${k}</div><div class="n">${cn[k]}</div><div class="none" style="margin-top:8px">${ds[k]}</div></div>`).join("")}</div>
   <div class="card"><h2>Monitoring KPI & Status EWS — ${MON[m-1]}</h2><div class="hint">Status berdasarkan pencapaian KPI bulan berjalan terhadap target. </div>
-  <div class="scroll"><table class="t ew"><thead><tr><th class="c">No.</th><th>Risiko</th><th>KPI</th><th class="r">Target</th><th class="r">Realisasi</th><th>Pencapaian ${MON[m-1]}</th><th class="c">Level Residu</th><th class="c">Status EWS</th></tr></thead><tbody>${body}</tbody></table></div></div>
+  <div class="scroll"><table class="t ew"><thead><tr><th class="c">No.</th><th>Deskripsi Risiko</th><th>KPI</th><th class="r">Target</th><th class="r">Realisasi</th><th>Pencapaian ${MON[m-1]}</th><th class="c">Level Residu</th><th class="c">Status EWS</th></tr></thead><tbody>${body}</tbody></table></div></div>
 `;
 }
 
