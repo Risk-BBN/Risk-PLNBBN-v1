@@ -322,6 +322,32 @@ table.tq.km td:nth-child(5),table.tq.km th:nth-child(5){width:110px}
 .tpill .t2{font-size:11px;color:#6e6e73;line-height:1.35}.tpill .t2 b{font-weight:600;color:#3a3a3c}
 .ctip{display:block!important;opacity:0;transition:opacity .15s var(--ease);padding:5px 10px!important;border-radius:10px!important;background:rgba(255,255,255,.88)!important;-webkit-backdrop-filter:saturate(180%) blur(12px);backdrop-filter:saturate(180%) blur(12px);box-shadow:0 4px 16px rgba(0,0,0,.12),0 0 0 1px rgba(0,0,0,.06)!important;line-height:1.35!important}
 .ctip.on{opacity:1}.ctip .t1{font-size:12px;color:#1d1d1f}.ctip .t1 b{font-weight:600}.ctip .t2{font-size:11px;color:#6e6e73}.ctip .t2 b{font-weight:600;color:#3a3a3c}
+
+table.t.ew{border-collapse:separate;border-spacing:0;width:100%}
+table.t.ew thead th{position:sticky;top:0;background:#fbfbfd;color:#6e6e73;font-size:12px;font-weight:600;letter-spacing:.2px;padding:12px 14px;border-bottom:1px solid #e5e5ea;white-space:nowrap}
+table.t.ew thead th.r,table.t.ew td.num{text-align:right}
+table.t.ew tbody td{padding:14px;border-bottom:1px solid #f0f0f3;vertical-align:middle;font-size:14px}
+table.t.ew tbody tr:last-child td{border-bottom:0}
+table.t.ew tbody tr:hover td{background:#f7f9fc}
+table.t.ew td.no{color:#8e8e93;font-weight:600;width:44px}
+table.t.ew td.nm{min-width:240px;max-width:340px;line-height:1.35;font-weight:500}
+table.t.ew td.kp2 b{display:block;font-weight:600;font-size:13.5px}
+table.t.ew td.kp2 small{display:block;color:#8e8e93;font-size:11.5px;margin-top:2px}
+table.t.ew td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+table.t.ew td.pcw{min-width:170px}
+table.t.ew .pcb{display:flex;align-items:center;gap:10px}
+table.t.ew .pcb>span{min-width:54px;font-weight:600;font-variant-numeric:tabular-nums}
+table.t.ew .pcb .b{flex:1;height:7px;border-radius:4px;background:#ececf1;overflow:hidden;min-width:70px}
+table.t.ew .pcb .b i{display:block;height:100%;border-radius:4px}
+
+table.t.ew{table-layout:fixed;min-width:0}
+table.t.ew th:nth-child(1){width:52px}table.t.ew th:nth-child(2){width:27%}table.t.ew th:nth-child(3){width:13%}
+table.t.ew th:nth-child(4),table.t.ew th:nth-child(5){width:13%}table.t.ew th:nth-child(6){width:17%}
+table.t.ew th:nth-child(7){width:96px}table.t.ew th:nth-child(8){width:118px}
+table.t.ew td.num{white-space:normal;word-break:break-word;font-size:13.5px;line-height:1.35}
+table.t.ew td.nm{max-width:none;min-width:0}
+table.t.ew td.pcw{min-width:0}
+table.t.ew .pcb .b{min-width:40px}
 </style>
 </head>
 <body>
@@ -477,16 +503,11 @@ function pageEws(){
   const icn={AMAN:"🟢",WASPADA:"🟡",BAHAYA:"🔴"},ds={AMAN:"Hijau (≥100%) – risiko terkendali",WASPADA:"Kuning (96–<100%) – mendekati ambang, perlu perhatian",BAHAYA:"Merah (<96%) – target berpotensi tidak tercapai, perlu tindakan korektif segera"};
   const rek={AMAN:"Terkendali",WASPADA:"Mendekati ambang – perlu perhatian",BAHAYA:"Bahaya - tindakan korektif segera",NA:"Data belum tersedia"};
   const bar=(p)=>{const w=p==null?0:Math.max(2,Math.min(100,p));const c=p==null?"#ccc":p>=100?"#34c759":p>=96?"#ffcc00":"#ff3b30";return `<div class="pcb"><span style="min-width:52px">${fpc(p)}</span><div class="b"><i style="width:${w}%;background:${c}"></i></div></div>`};
-  const body=rows.map(({x,r,p,pp,st,tr})=>`<tr><td class="c">${x.id}</td><td class="nm">${esc(x.nama)}</td><td>${esc(x.short)}<div style="font-size:11px;color:#8e8e93">${esc(x.satuan)}</div></td><td class="c">${esc(r.tg)||"–"}</td><td class="c">${esc(r.re)||"–"}</td><td>${bar(pp)}</td><td>${bar(p)}</td><td><span class="tr ${tr.c}">${tr.ic} ${tr.t}</span></td><td>${lvCell(r.sr)}</td><td><span class="st ${st}">${st==="NA"?"–":icn[st]+" "+st}</span></td><td style="min-width:120px">${rek[st]}</td></tr>`).join("");
-  const bad=rows.filter(o=>o.st==="BAHAYA"||o.st==="WASPADA");
-  const mt=DATA.mit,isNov=(m===11);
-  const mrows=bad.length?bad.map(({x,r,p,st})=>{const d=isNov?mt.find(z=>+z.no&&z.kpi===x.short):null;
-    const E=v=>v?esc(v):`<span class="em">belum diisi di Sheet</span>`;
-    return `<tr class="mtg"><td class="c">${x.id}</td><td class="nm">${esc(x.nama)}</td><td>${esc(x.short)}</td><td class="c">${fpc(p)}</td><td><span class="st ${st}">${icn[st]} ${st}</span></td><td class="${d&&d.penyebab?"":"em"}">${d&&d.penyebab?esc(d.penyebab):"belum diisi di Sheet"}</td><td class="${d&&d.rencana?"":"em"}">${d&&d.rencana?esc(d.rencana):"belum diisi di Sheet"}</td><td class="${d&&d.pic?"":"em"}">${d&&d.pic?esc(d.pic):"–"}</td><td class="${d&&d.waktu?"":"em"}">${d&&d.waktu?esc(d.waktu):"–"}</td></tr>`}).join(""):`<tr><td colspan="9" style="color:#6e6e73;padding:16px">Tidak ada risiko berstatus BAHAYA / WASPADA pada periode ini.</td></tr>`;
-  $("#p-ews").innerHTML=`<h1 class="pt">Status Mitigasi</h1><div class="ps">Early Warning System · deteksi potensi terjadinya risiko berdasarkan kinerja KPI${pm?` (perbandingan ${MON[pm-1]} → ${MON[m-1]})`:""} · <b>${cn.BAHAYA} bahaya, ${cn.WASPADA} waspada</b></div>
+  const body=rows.map(({x,r,p,st})=>`<tr><td class="c no">${x.id}</td><td class="nm">${esc(x.nama)}</td><td class="kp2"><b>${esc(x.short)}</b><small>${esc(x.satuan)}</small></td><td class="num">${esc(r.tg)||"–"}</td><td class="num">${esc(r.re)||"–"}</td><td class="pcw">${bar(p)}</td><td class="c">${lvCell(r.sr)}</td><td class="c"><span class="st ${st}">${st==="NA"?"–":icn[st]+" "+st}</span></td></tr>`).join("");
+  $("#p-ews").innerHTML=`<h1 class="pt">Status Mitigasi</h1><div class="ps">Early Warning System · deteksi potensi terjadinya risiko berdasarkan kinerja KPI · <b>${cn.BAHAYA} bahaya, ${cn.WASPADA} waspada</b></div>
   <div class="ewst">${["AMAN","WASPADA","BAHAYA"].map(k=>`<div class="tile ${k}"><div class="l" style="margin:0">${icn[k]} ${k}</div><div class="n">${cn[k]}</div><div class="none" style="margin-top:8px">${ds[k]}</div></div>`).join("")}</div>
-  <div class="card"><h2>Monitoring KPI & Status EWS — ${MON[m-1]}</h2><div class="hint">Status berdasarkan pencapaian KPI bulan berjalan terhadap target. Tren dibandingkan dengan ${pm?MON[pm-1]:"bulan sebelumnya"}.</div>
-  <div class="scroll"><table class="t"><thead><tr><th class="c">No.</th><th>Risiko</th><th>KPI</th><th class="c">Target</th><th class="c">Realisasi</th><th>Pencapaian ${pm?MON[pm-1]:"lalu"}</th><th>Pencapaian ${MON[m-1]}</th><th>Tren</th><th class="c">Level Residu</th><th>Status EWS</th><th>Rekomendasi</th></tr></thead><tbody>${body}</tbody></table></div></div>
+  <div class="card"><h2>Monitoring KPI & Status EWS — ${MON[m-1]}</h2><div class="hint">Status berdasarkan pencapaian KPI bulan berjalan terhadap target. </div>
+  <div class="scroll"><table class="t ew"><thead><tr><th class="c">No.</th><th>Risiko</th><th>KPI</th><th class="r">Target</th><th class="r">Realisasi</th><th>Pencapaian ${MON[m-1]}</th><th class="c">Level Residu</th><th class="c">Status EWS</th></tr></thead><tbody>${body}</tbody></table></div></div>
 `;
 }
 
@@ -687,10 +708,10 @@ function trChart(t,r,ms){
 
 /* ---------- main ---------- */
 function render(){
-  const on=PAGE==="peta"?["p-peta"]:["p-ews","p-risk"];
+  const on=PAGE==="peta"?["p-peta"]:["p-ews"];
   document.querySelectorAll(".page").forEach(p=>p.classList.toggle("on",on.includes(p.id)));
   renderNav();
-  if(PAGE==="peta")pageP1();else{pageEws();pageRisk();}
+  if(PAGE==="peta")pageP1();else pageEws();
 }
 $("#per").innerHTML=PERS.map(m=>`<option value="${m}">${LAB[m-1].replace(" (TW I)","").replace(" (TW II)","")} 2026</option>`).join("");
 $("#per").value=P;
