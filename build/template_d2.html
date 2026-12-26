@@ -616,12 +616,12 @@ function sheetSt(m,id){const e=DATA.ews;if(!e||e.periode!==MON[m-1])return null;
 
 function kriMatrix(m){
   const X=DATA.pmx||[];if(!X.length)return "";
-  const ic={AMAN:"#34c759",WASPADA:"#ffcc00",BAHAYA:"#ff3b30"};
+  const ic={AMAN:"#7bc496",WASPADA:"#e9c46a",BAHAYA:"#e57f78"};
   const head=MON.map((n,i)=>`<th class="c${i+1===m?" cur":""}">${n}</th>`).join("");
-  const body=X.map(o=>`<tr><td class="c no">${o.no}</td><td class="mn">${esc(o.nama)}</td>${o.m.map((v,i)=>`<td class="c${i+1===m?" cur":""}">${v?`<span class="dot ${PERS.includes(i+1)?"go":""}" data-pm="${i+1}" style="background:radial-gradient(circle at 35% 30%,#fff9,${ic[v]} 55%);box-shadow:0 0 0 1px ${ic[v]}66" title="${esc(o.nama)} · ${MON[i]} · ${v}"></span>`:`<span class="mu">–</span>`}</td>`).join("")}</tr>`).join("");
+  const body=X.map(o=>`<tr><td class="c no">${o.no}</td><td class="mn">${esc(o.nama)}</td>${o.m.map((v,i)=>`<td class="c${i+1===m?" cur":""}">${v?`<span class="dot ${PERS.includes(i+1)?"go":""}" data-pm="${i+1}" style="background:${ic[v]};box-shadow:inset 0 0 0 1px #0000000d" title="${esc(o.nama)} · ${MON[i]} · ${v}"></span>`:`<span class="mu">–</span>`}</td>`).join("")}</tr>`).join("");
   return `<div class="card kmx" id="s-kri"><div class="eb">01 · Ringkasan</div><h2>Status KRI</h2><div class="hint">Ringkasan status KRI seluruh risiko sepanjang 2026. Klik lingkaran untuk membuka bulan tersebut.</div>
   <div class="scroll"><table class="t mxt"><thead><tr><th class="c">No.</th><th>Risiko</th>${head}</tr></thead><tbody>${body}</tbody></table></div>
-  <div class="mleg"><span><i style="background:#34c759"></i>AMAN</span><span><i style="background:#ffcc00"></i>WASPADA</span><span><i style="background:#ff3b30"></i>BAHAYA</span><span class="mu">– belum ada data</span></div></div>`;
+  <div class="mleg"><span><i style="background:#7bc496"></i>AMAN</span><span><i style="background:#e9c46a"></i>WASPADA</span><span><i style="background:#e57f78"></i>BAHAYA</span><span class="mu">– belum ada data</span></div></div>`;
 }
 function mitSection(rows,m){
   const pmM=(DATA.pm||{})[String(m)]||{};
