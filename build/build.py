@@ -13,7 +13,7 @@ ROOT = os.path.dirname(HERE)
 SHEET_ID = "1mqo6Wc1Awr1AAmS7GW44SqlCBuHhKEql-3-pDKMVtwA"
 RISK_SHEETS = {'1.EBITDA':[1],'2.BOPO':[2],'3.Kualitas':[3],'4. ISP':[4],'5. Blending':[5],
                '678. Pasokan BB':[6,7,8],'9. Beyond kWh':[9],'10.COP':[10],'11. ICOFR':[11]}
-RANGES = {'HTML_Bulanan':'A1:P400','HTML_KPI':'A1:L400','HTML_EWS':'A1:P60','HTML_Mitigasi':'A1:I60','HTML_PetaRisiko':'A1:K60'}
+RANGES = {'HTML_Bulanan':'A1:P400','HTML_KPI':'A1:L400','HTML_EWS':'A1:P60','HTML_Mitigasi':'A1:I60','HTML_PetaRisiko':'A1:K60','Pemantauan Mitigasi':'A1:FJ400'}
 RANGES.update({k:'A1:AE600' for k in RISK_SHEETS})
 MON = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember']
 
@@ -70,7 +70,35 @@ def parse_main(raw):
            for r in M if r[0].isdigit()]
     return {'mon': MON, 'risks': [risks[i] for i in sorted(risks)],
             'rows': {str(m): {str(i): v for i, v in d.items()} for m, d in rows.items()},
-            'skala': skala, 'kpi': list(kp.values()), 'ews': ews, 'mit': mit, 'src': 'RISKPLNBBN Based on Kinerja Bulanan'}
+            'skala': skala, 'kpi': list(kp.values()), 'ews': ews, 'mit': mit, 'pm': parse_pm(raw), 'src': 'RISKPLNBBN Based on Kinerja Bulanan'}
+
+def parse_pm(raw):
+    """Tab 'Pemantauan Mitigasi': per bulan, 11 blok risiko berdampingan (lebar 15 kolom)."""
+    rows = raw.get('Pemantauan Mitigasi') or []
+    g = lambda r, c: (str(rows[r][c]).strip() if r < len(rows) and c < len(rows[r]) and rows[r][c] is not None else '')
+    heads = [i for i in range(len(rows)) if g(i, 1) in MON and g(i, 13) == '\u2191 Ringkasan']
+    out = {}
+    for hi, r0 in enumerate(heads):
+        mo = MON.index(g(r0, 1)) + 1
+        end = heads[hi + 1] if hi + 1 < len(heads) else len(rows)
+        for k in range(11):
+            b = 1 + 15 * k
+            if g(r0, b) != g(r0, 1) or not g(r0, b + 2): continue
+            d = r0 + 3
+            stx = g(d, b + 12)
+            st = 'BAHAYA' if 'BAHAYA' in stx.upper() else 'WASPADA' if 'WASPADA' in stx.upper() else 'AMAN' if 'AMAN' in stx.upper() else ''
+            lv = lambda c: ' '.join(g(d, c).split())
+            blk = {'inh': lv(b + 2), 'tgt': lv(b + 3), 'cur': lv(b + 4), 'chg': g(d, b + 5), 'kri': g(d, b + 6),
+                   'pc': g(d, b + 10), 'st': st, 'items': []}
+            cur = None
+            for i in range(r0 + 6, end):
+                pe, mi, ap, pm_ = g(i, b + 1), g(i, b + 2), g(i, b + 5), g(i, b + 10)
+                if not (pe or mi or ap or pm_): continue
+                if pe or cur is None:
+                    cur = {'no': g(i, b), 'penyebab': pe, 'm': []}; blk['items'].append(cur)
+                if mi or ap or pm_: cur['m'].append({'mitigasi': mi, 'action': ap, 'pantau': pm_})
+            out.setdefault(str(mo), {})[str(k + 1)] = blk
+    return out
 
 def parse_prof(raw):
     out = {}

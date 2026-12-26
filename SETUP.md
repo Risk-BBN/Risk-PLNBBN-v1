@@ -35,7 +35,7 @@ Dari perubahan sampai tampil di dashboard sekitar 5-8 menit (maks. 5 menit menun
 const REPO = 'Risk-BBN/Risk-PLNBBN-v1';
 const SHEETS = {
   '1jTHW55eL54RDpUJO64cdnjBoDoglMMQ6PfZlnWX8cNY': ['Export_Risiko','Export_Kinerja','Mitigasi_Detail','Teks_Laporan','Exec_Summary','A1','A2','A3','A4','1.EBITDA','2.BOPO','3.Kualitas','4. ISP','5. Blending','678. Pasokan BB','9. Beyond kWh','10.COP','11. ICOFR','DASHBOARD LMR','Data target','Ambang Batas','Export_Komposit'],
-  '1mqo6Wc1Awr1AAmS7GW44SqlCBuHhKEql-3-pDKMVtwA': ['HTML_Bulanan','HTML_KPI','HTML_EWS','HTML_Mitigasi','HTML_PetaRisiko',
+  '1mqo6Wc1Awr1AAmS7GW44SqlCBuHhKEql-3-pDKMVtwA': ['HTML_Bulanan','HTML_KPI','HTML_EWS','HTML_Mitigasi','HTML_PetaRisiko','Pemantauan Mitigasi',
     '1.EBITDA','2.BOPO','3.Kualitas','4. ISP','5. Blending','678. Pasokan BB','9. Beyond kWh','10.COP','11. ICOFR']
 };
 
