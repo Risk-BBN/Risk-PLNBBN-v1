@@ -677,7 +677,9 @@ function kriMatrix(m){
 }
 function mitSection(rows,m){
   const pmM=(DATA.pm||{})[String(m)]||{};
-  const list=rows.filter(o=>o.st==="WASPADA"||o.st==="BAHAYA").sort((a,b)=>(a.st===b.st?a.x.id-b.x.id:a.st==="BAHAYA"?-1:1));
+  const dash=t=>!t||/^[\s\-–—]*$/.test(String(t));
+  const kosong=id=>{const b=pmM[String(id)];return !!(b&&b.items&&b.items.length&&b.items.every(it=>dash(it.penyebab)&&(it.m||[]).every(z=>dash(z.mitigasi)&&dash(z.action)&&dash(z.pantau))))};
+  const list=rows.filter(o=>(o.st==="WASPADA"||o.st==="BAHAYA")&&!kosong(o.x.id)).sort((a,b)=>(a.st===b.st?a.x.id-b.x.id:a.st==="BAHAYA"?-1:1));
   const sc=t=>{const q=/\((\d+)\)/.exec(t||"");return q?+q[1]:null};
   const chip=(lab,t)=>{const v=sc(t);return t?lvCell(v):"<span class=\"mu\">–</span>"};
   const txt=t=>t?esc(t).replace(/\n/g,"<br>"):`<span class="mu">–</span>`;
