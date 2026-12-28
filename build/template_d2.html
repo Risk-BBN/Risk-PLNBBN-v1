@@ -524,6 +524,30 @@ section.acc>.acch{margin:0;padding:16px 18px 6px;font-weight:600;font-size:15px}
 #p-peta .info .ln em{box-shadow:none}
 #p-peta .info .ln[style*="opacity"]{color:#6e6e73;opacity:1!important}
 #p-peta .info .ln[style*="opacity"] b{color:#1d1d1f}
+
+/* ===== batas antar blok lebih jelas: panel abu sedang + garis tepi, isi putih + garis tepi ===== */
+:root{--panel:#e8eaf0;--edge:#c4c9d4;--edge2:#d6dae2}
+.card,.tile,.pfl,.kv .b,.ewst .tile,.msec>.card{background:var(--panel);border:1px solid var(--edge);box-shadow:none}
+.card .card,.card .tile,.hdc,.hdr .hdc,section.acc,details.acc,.card .hintbox,.card .scroll,.hintbox,.info,#p-peta .tiles+.card .legc,.pli.on,.kv .b{background:#fff;border:1px solid var(--edge)}
+.card .tile{background:#fff}
+.pfl{padding:10px}
+.pli{border:1px solid transparent}
+.pli:hover{background:#f4f5f8}
+.pli.on{border-color:var(--edge);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.pli .pn{background:#d3d7e0}
+.pills{background:#d9dde6;border:1px solid var(--edge)}
+.hdc .hr{border-bottom:1px solid var(--edge2)}
+.card table.t thead th{background:#f1f3f7;border-bottom:1px solid #aab0bd;color:#4a4f5c;font-weight:600}
+.card table.t tbody tr{border-bottom:1px solid var(--edge2)}
+.card table.t td,.card table.t th{border-left:1px solid var(--edge2)}
+.card table.t td:first-child,.card table.t th:first-child{border-left:0}
+.card table.t{border:1px solid var(--edge)}
+.sec,.accb .sec{border-bottom:1px solid var(--edge)}
+.anav{border-bottom:1px solid var(--edge)}
+details.mit{border:1px solid var(--edge)}
+#p-peta .tiles+.card{border:1px solid var(--edge)}
+#p-peta table.t.nv.sm{border:1px solid #86868b}
+#p-peta table.t.nv.sm td,#p-peta table.t.nv.sm th{border:1px solid #c7c7cc}
 </style>
 </head>
 <body>
