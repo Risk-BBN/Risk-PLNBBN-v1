@@ -123,7 +123,9 @@ def parse_prof(raw):
             label = g(rows[s], 1)
             m = next((k + 1 for k, n in enumerate(MON) if label.startswith(n)), None)
             B = {'lbl': label, 'main': [], 'real': [], 'k': [], 'd': [], 'unit': '', 'crit': [],
-                 'batas': g(rows[s + 1], 23) if s + 1 < len(rows) else '', 'kh': [], 'dh': []}
+                 'batas': g(rows[s + 1], 23) if s + 1 < len(rows) else '', 'kh': [], 'dh': [],
+                 'critN': g(rows[s + 1], 24) if s + 1 < len(rows) else '',
+                 'critH': [g(rows[s + 2], j) for j in range(23, 32)] if s + 2 < len(rows) else []}
             mode = None; stage = 0; rmode = False
             for i in range(s, e):
                 r = rows[i]; c1 = g(r, 1)
@@ -142,7 +144,7 @@ def parse_prof(raw):
                     if c13 == 'Indikator': B[mode + 'h'] = [g(r, j) for j in range(13, 20)]; stage = 1
                     elif stage == 1 and g(r, 14) == 'a': B[mode + 'h2'] = [g(r, j) for j in range(14, 20)]; stage = 2
                     elif stage == 2 and c13: B[mode].append([g(r, j) for j in range(13, 20)])
-                if isnum(g(r, 23)) and g(r, 24) and g(r, 25): B['crit'].append([g(r, 23), g(r, 24), g(r, 25).replace('\n', ' ')])
+                if isnum(g(r, 23)) and g(r, 24) and g(r, 25): B['crit'].append([g(r, j).replace('\n', ' ') for j in range(23, 32)])
             for rid in ids: out.setdefault(rid, {})[m] = B
     return {str(k): {str(m): v for m, v in d.items()} for k, d in out.items()}
 

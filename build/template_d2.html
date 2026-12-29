@@ -548,6 +548,7 @@ details.mit{border:1px solid var(--edge)}
 #p-peta .tiles+.card{border:1px solid var(--edge)}
 #p-peta table.t.nv.sm{border:1px solid #86868b}
 #p-peta table.t.nv.sm td,#p-peta table.t.nv.sm th{border:1px solid #c7c7cc}
+table.sdm th,table.sdm td{padding-left:8px;padding-right:8px}table.sdm{min-width:0;width:100%}table.sdm td{font-size:13px}
 </style>
 </head>
 <body>
@@ -796,12 +797,24 @@ function profTablesRaw(){
   if(B.unit)h+=`<div class="hint" style="margin-top:8px;font-style:italic">* ${esc(B.unit)}</div>`;
   let bt=pn(String(B.batas).replace(/\s/g,""));
   let fbk=false;
-  if(!(B.crit.length&&bt!=null&&bt>0)&&(SELR===10||SELR===11)){
+  const sdm=(SELR===10||SELR===11)&&B.crit.length>0&&(B.critH||[]).some(x=>x);
+  if(sdm){
+    const hd=B.critH,cols=[];hd.forEach((t,j)=>{if(t)cols.push(j)});
+    const un=B.unit?B.unit.replace(/^dalam /,""):"";
+    const cur0=B.real[0]?String(B.real[0][4]):"";
+    h+=`<div class="sec">Kriteria Tingkat Dampak</div><div class="hint"><b style="color:#0071e3;font-size:15px">${esc(B.batas)}</b> &nbsp;<i>${esc(B.critN||"")}${B.unit?" ("+esc(B.unit)+")":""}</i></div><div class="scroll"><table class="t tq dm sdm"><thead><tr>`+
+      cols.map((j,i)=>`<th${i===3?"":' class="c"'}>${/Nilai Batas/i.test(hd[j])?"Rentang Nilai"+(un?" ("+esc(un)+")":""):esc(hd[j])}</th>`).join("")+`</tr></thead><tbody>`+
+      B.crit.map(r=>`<tr${r[0]===cur0?' style="background:#fff8d6"':""}>`+cols.map((j,i)=>{
+        let v=r[j]||"";
+        if(/Nilai Batas/i.test(hd[j])){const hi=r[j+1]||"";v=/dst/i.test(hi)?"> "+v:v+" – "+hi;}
+        return `<td${i===3?"":' class="c"'}${i===2?' style="font-style:italic;font-size:12px"':""}>${esc(v)}</td>`}).join("")+`</tr>`).join("")+`</tbody></table></div>`;
+  }
+  if(!sdm&&!(B.crit.length&&bt!=null&&bt>0)&&(SELR===10||SELR===11)){
     const PR_=DATA.prof[SELR]||{};
     const cand=[pn(String(mr[5]||"").replace(/\s/g,""))].concat(Object.keys(PR_).sort((a,b)=>Math.abs(a-P)-Math.abs(b-P)).map(m=>pn(String(PR_[m].batas).replace(/\s/g,"")))).find(v=>v!=null&&v>0);
     if(cand!=null){bt=cand;fbk=true;}
   }
-  if((B.crit.length||fbk)&&bt!=null){h+=`<div class="sec">Kriteria Tingkat Dampak</div><div class="hint"><b style="color:#0071e3;font-size:15px">${nfmt(bt)}</b> &nbsp;<i>Batasan Risiko (Target) — diambil dari target KRI bulanan${B.unit?" ("+esc(B.unit)+")":""}</i></div><div class="scroll"><table class="t tq dm"><thead><tr><th class="c">Skala</th><th>Kriteria Dampak</th><th>Range Dampak Finansial</th><th>Deskripsi Dampak</th><th class="c">Rentang Nilai${B.unit?" ("+esc(B.unit.replace(/^dalam /,""))+")":""}</th><th class="c">% Batas</th></tr></thead><tbody>`+
+  if(!sdm&&(B.crit.length||fbk)&&bt!=null){h+=`<div class="sec">Kriteria Tingkat Dampak</div><div class="hint"><b style="color:#0071e3;font-size:15px">${nfmt(bt)}</b> &nbsp;<i>Batasan Risiko (Target) — diambil dari target KRI bulanan${B.unit?" ("+esc(B.unit)+")":""}</i></div><div class="scroll"><table class="t tq dm"><thead><tr><th class="c">Skala</th><th>Kriteria Dampak</th><th>Range Dampak Finansial</th><th>Deskripsi Dampak</th><th class="c">Rentang Nilai${B.unit?" ("+esc(B.unit.replace(/^dalam /,""))+")":""}</th><th class="c">% Batas</th></tr></thead><tbody>`+
     KD.map((k,i)=>{const lo=bt*k[3],hi=k[4]==null?null:bt*k[4];const cur=(B.real[0]&&String(B.real[0][4])===String(i+1));return `<tr${cur?' style="background:#fff8d6"':""}><td class="c">${i+1}</td><td class="c">${k[0]}</td><td class="c" style="font-style:italic;font-size:12px">${k[1]}</td><td>${k[2]}</td><td class="c">${hi==null?"> "+nfmt(lo):nfmt(lo)+" – "+nfmt(hi)}</td><td class="c">${k[4]==null?"> 25%":(k[3]*100)+"–"+(k[4]*100)+"%"}</td></tr>`}).join("")+`</tbody></table></div>`+(fbk?`<div class="hint" style="margin-top:6px;font-style:italic">* Skala standar (10% / 15% / 20% / 25% dari Batasan Risiko). Tabel kriteria dampak belum tersedia di Sheet untuk periode ini.</div>`:"");}
   const r0=B.real[0],ks=r0?String(r0[2]):null,PR=["< 20%","20% – 40%","40% – 60%","60% – 80%","80% – 100%"];
   h+=`<div class="sec">Kriteria Tingkat Kemungkinan</div>`+(r0&&r0[1]!=null&&r0[1]!==""?`<div class="hint"><b style="color:#0071e3;font-size:15px">${esc(r0[1])}</b> &nbsp;<i>Nilai tingkat kemungkinan bulan ini — masuk skala ${esc(r0[2])}${KK[0][+ks-1]?" ("+KK[0][+ks-1]+")":""}</i></div>`:"")+
