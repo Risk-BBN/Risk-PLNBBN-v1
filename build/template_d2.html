@@ -593,7 +593,7 @@ const fpc=v=>v==null?"–":(Math.round(v*10)/10).toFixed(1).replace(".",",")+"%"
 const lvOf=sc=>sc!=null&&SK[sc]?SK[sc].lv:null;
 const dark=lv=>lv==="High";
 function pcOf(r){return r?pn(r.pc):null;}
-function ewsStatus(p){if(p==null)return "NA";return p>=100?"AMAN":p>=96?"WASPADA":"BAHAYA";}
+function ewsStatus(p){if(p==null)return "NA";return p>=100?"AMAN":p>=95?"WASPADA":"BAHAYA";}
 function prevM(m){for(let k=m-1;k>=1;k--) if(hasData(k)) return k;return null;}
 function trend(m,i){const a=pcOf(rowOf(m,i)),pm=prevM(m),b=pm?pcOf(rowOf(pm,i)):null;
   if(a==null||b==null)return {t:"Stabil",c:"eq",ic:"→"};const d=a-b;
@@ -610,11 +610,11 @@ const ICONS={peta:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v
  risk:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>'};
 const TABS=[["peta","Peta Risiko"],["mit","Status Mitigasi"]];
 function renderNav(){
-  const nb=countBahaya();
+  const nb=countPerhatian(P);
   $("#nav").innerHTML=TABS.map(([k,t])=>`<button role="tab" data-t="${k}" aria-selected="${k===PAGE}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">${ICONS[k]}</svg>${t}${k==="mit"?`<span class="bdg">${nb||""}</span>`:""}</button>`).join("");
   $("#nav").querySelectorAll("button").forEach(b=>b.onclick=()=>{PAGE=b.dataset.t;document.body.classList.remove("menu-open");render();window.scrollTo(0,0)});
 }
-function countBahaya(){return R.filter(x=>(sheetSt(P,x.id)||ewsStatus(pcOf(rowOf(P,x.id))))==="BAHAYA").length;}
+function countPerhatian(m){return R.filter(x=>["WASPADA","BAHAYA"].includes(sheetSt(m,x.id)||ewsStatus(pcOf(rowOf(m,x.id))))).length;}
 
 /* ---------- Peta ---------- */
 function marks(m){
@@ -629,7 +629,7 @@ function pagePeta(){
   const cnt={};LV.forEach(l=>cnt[l]=[]);rs.forEach(o=>cnt[lvOf(o.r.sr)].push(o.x.id));
   const pm=prevM(m);const pc={};LV.forEach(l=>pc[l]=0);
   if(pm)R.forEach(x=>{const r=rowOf(pm,x.id);if(r&&r.sr!=null)pc[lvOf(r.sr)]++;});
-  const perhatian=cnt["High"].length+cnt["Moderate to High"].length;
+  const perhatian=countPerhatian(m);
   const tiles=[...LV].reverse().map(l=>{const n=cnt[l].length,d=pm?n-pc[l]:0;
     const bad=(l==="High"||l==="Moderate to High");
     const cls=!pm||d===0?"":((d>0)===bad?"up":"dn");
@@ -652,7 +652,7 @@ function pagePeta(){
   const tbl=`<div class="scroll"><table class="t nv sm"><colgroup><col style="width:52px"><col><col style="width:178px"><col style="width:178px"><col style="width:178px"></colgroup><thead><tr><th style="width:52px">No.</th><th style="text-align:left">Deskripsi Risiko</th><th class="g-inh">Risiko Inheren</th><th class="g-tgt">Risiko Target</th><th class="g-res">Risiko Residu</th></tr></thead><tbody>`+
     R.map(x=>{const r=rowOf(m,x.id)||{};return `<tr data-i="${x.id}"><td class="c no">${x.id}</td><td class="dsc">${esc(x.nama)}</td>${lvc(r.si)}${lvc(r.st)}${lvc(r.sr)}</tr>`}).join("")+`</tbody></table></div>`;
   const leg=LV.map(l=>`<span class="chip" style="--cb:${LCB[l]};--cc:${SOLID[l]}">${l}</span>`).join("");
-  $("#p-peta").innerHTML=`<h1 class="pt">Peta Risiko 2026</h1><div class="ps">Periode ${perLabel(m)} · <b>${perhatian?perhatian+" hal perlu perhatian":"tidak ada risiko level tinggi"}</b></div>
+  $("#p-peta").innerHTML=`<h1 class="pt">Peta Risiko 2026</h1><div class="ps">Periode ${perLabel(m)} · <b>${perhatian?perhatian+" hal perlu perhatian":"semua KRI berstatus aman"}</b></div>
   <div class="tiles">${tiles}</div>
   <div class="card"><h2>Peta Risiko<span class="r">Dekatkan kursor ke nomor risiko untuk melihat rincian dan arah benang</span></h2>
    <div class="mapgrid"><div><div class="hmw"><div class="hmrel" id="hmrel">${hm}<svg class="ovl" id="ovl"></svg></div></div></div>
@@ -737,9 +737,9 @@ function pageEws(){
   const rows=R.map(x=>{const r=rowOf(m,x.id)||{},p=pcOf(r),pp=pm?pcOf(rowOf(pm,x.id)):null,st=sheetSt(m,x.id)||ewsStatus(p),tr=trend(m,x.id);
     return {x,r,p,pp,st,tr};});
   const cn={AMAN:0,WASPADA:0,BAHAYA:0};rows.forEach(o=>{if(cn[o.st]!=null)cn[o.st]++;});
-  const icn={AMAN:"<i class=\"sd\"></i>",WASPADA:"<i class=\"sd\"></i>",BAHAYA:"<i class=\"sd\"></i>"},ds={AMAN:"Hijau (≥100%) – risiko terkendali",WASPADA:"Kuning (96–<100%) – mendekati ambang, perlu perhatian",BAHAYA:"Merah (<96%) – target berpotensi tidak tercapai, perlu tindakan korektif segera"};
+  const icn={AMAN:"<i class=\"sd\"></i>",WASPADA:"<i class=\"sd\"></i>",BAHAYA:"<i class=\"sd\"></i>"},ds={AMAN:"Hijau (≥100%) – risiko terkendali",WASPADA:"Kuning (95–<100%) – mendekati ambang, perlu perhatian",BAHAYA:"Merah (<95%) – target berpotensi tidak tercapai, perlu tindakan korektif segera"};
   const rek={AMAN:"Terkendali",WASPADA:"Mendekati ambang – perlu perhatian",BAHAYA:"Bahaya - tindakan korektif segera",NA:"Data belum tersedia"};
-  const bar=(p)=>{const w=p==null?0:Math.max(2,Math.min(100,p));const c=p==null?"#ccc":p>=100?"#34c759":p>=96?"#ffcc00":"#ff3b30";return `<div class="pcb"><span style="min-width:52px">${fpc(p)}</span><div class="b"><i style="width:${w}%;background:${c}"></i></div></div>`};
+  const bar=(p)=>{const w=p==null?0:Math.max(2,Math.min(100,p));const c=p==null?"#ccc":p>=100?"#34c759":p>=95?"#ffcc00":"#ff3b30";return `<div class="pcb"><span style="min-width:52px">${fpc(p)}</span><div class="b"><i style="width:${w}%;background:${c}"></i></div></div>`};
   const body=rows.map(({x,r,p,st})=>`<tr><td class="c no">${x.id}</td><td class="nm">${esc(x.nama)}</td><td class="kp2"><b>${esc(x.short)}</b><small>${esc(x.satuan)}</small></td><td class="num">${cmp(r.tg)}</td><td class="num">${cmp(r.re)}</td><td class="c pcv" style="color:${{AMAN:"#3f7d58",WASPADA:"#9a7a1f",BAHAYA:"#b5544d"}[st]||"#8e8e93"}">${fpc(p)}</td><td class="c">${lvCell(r.sr)}</td><td class="c"><span class="st ${st}">${st==="NA"?"–":icn[st]+" "+st}</span></td></tr>`).join("");
   $("#p-ews").innerHTML=`<h1 class="pt">Status Mitigasi</h1>
   <nav class="anav"><a href="#s-kri">Status KRI</a><a href="#s-mon">Monitoring</a><a href="#s-mit">Rencana Mitigasi</a></nav>
@@ -944,7 +944,7 @@ function pageRisk(){SUBR="mit";
     const f=[["all","Semua"],["BAHAYA","🔴 Bahaya"],["WASPADA","🟡 Waspada"],["AMAN","🟢 Aman"]].map(([k,t])=>`<button data-f="${k}" class="${MF===k?"on":""}">${t} (${cn[k]})</button>`).join("");
     const em=v=>v?esc(v):`<span class="em">belum diisi</span>`;
     const rows=list.map(({x,r,p,st,d})=>`<tr class="mtg"><td class="c">${x.id}</td><td class="nm">${esc(x.nama)}<div style="font-size:11px;color:#8e8e93">${esc(x.short)}</div></td><td class="c">${fpc(p)}</td><td><span class="st ${st}">${st==="NA"?"–":icn[st]+" "+st}</span></td><td>${lvCell(r.sr)}</td><td>${st==="AMAN"?'<span class="em">tidak perlu mitigasi</span>':em(d&&d.penyebab)}</td><td>${st==="AMAN"?'<span class="em">–</span>':em(d&&d.rencana)}</td><td>${st==="AMAN"?"–":em(d&&d.pic)}</td><td>${st==="AMAN"?"–":em(d&&d.waktu)}</td></tr>`).join("")||`<tr><td colspan="9" style="padding:16px;color:#6e6e73">Tidak ada risiko pada filter ini.</td></tr>`;
-    body=`<div class="card"><h2>Status Mitigasi Risiko — ${MON[P-1]}</h2><div class="hint">Status mengikuti pencapaian KPI (AMAN ≥100%, WASPADA 96–&lt;100%, BAHAYA &lt;96%). Penyebab, rencana mitigasi, PIC, dan target waktu diambil dari tab HTML_Mitigasi pada Google Sheet.</div>
+    body=`<div class="card"><h2>Status Mitigasi Risiko — ${MON[P-1]}</h2><div class="hint">Status mengikuti pencapaian KPI (AMAN ≥100%, WASPADA 95–&lt;100%, BAHAYA &lt;95%). Penyebab, rencana mitigasi, PIC, dan target waktu diambil dari tab HTML_Mitigasi pada Google Sheet.</div>
     <div class="chips">${f}</div><div class="scroll"><table class="t"><thead><tr><th class="c">No.</th><th>Risiko</th><th class="c">Pencapaian</th><th>Status</th><th class="c">Level Residu</th><th>Penyebab</th><th>Rencana Mitigasi</th><th>PIC</th><th>Target Waktu</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
   }
   $("#p-risk").innerHTML=body;
